@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard tiến độ &amp; Quản lý 10 chương | Java 17 OOP</title>
-  <meta name="description" content="Dashboard theo dõi tiến độ học, ghi chú chương học, đồng hồ lớp học, trình xem trực tiếp chuong1-java-oop.html đến chuong10-capstone-project.html và kiểm tra liên kết GitHub Pages.">
+  <title>Dashboard tiến độ &amp; Quản lý 13 buổi | React Native TypeScript</title>
+  <meta name="description" content="Dashboard theo dõi tiến độ học, ghi chú buổi học, đồng hồ lớp học, trình xem trực tiếp baigiangbuoi1.html đến baigiangbuoi13.html và kiểm tra liên kết.">
   <style>
 :root {
   --bg: #f3f6fb;
@@ -331,8 +331,9 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   white-space: nowrap;
 }
 .pill-g0 { background: var(--primary-soft); color: var(--primary); }
-.pill-g1 { background: var(--indigo-soft); color: var(--indigo); }
-.pill-g2 { background: var(--teal-soft); color: var(--teal); }
+.pill-g1 { background: var(--teal-soft); color: var(--teal); }
+.pill-g2 { background: var(--indigo-soft); color: var(--indigo); }
+.pill-g3 { background: var(--amber-soft); color: var(--amber); }
 .pill-done { background: var(--teal-soft); color: var(--teal); }
 .pill-todo { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
 .pill-warn { background: var(--amber-soft); color: var(--amber); }
@@ -377,6 +378,25 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   color: var(--text);
 }
 .search-box .input { width: 100%; padding-left: 38px; }
+.chips {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.chip:hover { border-color: var(--primary); color: var(--primary); }
+.chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
 /* Alerts / Notes */
 .callout {
@@ -397,7 +417,159 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   border-color: rgba(7, 142, 103, 0.28);
 }
 
-/* Overview Donut & Groups */
+/* Modal Preview Viewer */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(8, 16, 30, 0.72);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-shell {
+  width: min(1280px, 100%);
+  height: min(90vh, 920px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.modal-shell.fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  border: 0;
+}
+.modal-backdrop.has-fs { padding: 0; }
+.modal-head {
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.modal-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.modal-frame-wrap {
+  position: relative;
+  flex: 1;
+  background: #fff;
+}
+.modal-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #fff;
+}
+.modal-foot {
+  padding: 7px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Table */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+}
+table { width: 100%; border-collapse: collapse; min-width: 760px; }
+th, td {
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  font-size: 13.5px;
+}
+th {
+  background: var(--surface-alt);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--surface-hover); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 300;
+  background: #132033;
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.22s, transform 0.22s;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 20px;
+  font-size: 13px;
+  text-align: center;
+}
+footer a { font-weight: 600; }
+
+/* Responsive */
+@media (max-width: 720px) {
+  .hero { padding: 28px 16px 36px; }
+  .wrap { padding: 18px 14px 36px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); margin-top: -18px; }
+  .stat-val { font-size: 24px; }
+  .topbar-inner { padding: 10px 14px; }
+}
+@media print {
+  .topbar, .hero-actions, .toolbar, .chips, .no-print, .modal-backdrop, .toast { display: none !important; }
+  .hero { background: none !important; color: #000 !important; padding: 10px 0 !important; }
+  .hero-sub, .hero-badge { color: #333 !important; border-color: #999 !important; }
+  .card, .stat-card, .table-wrap { box-shadow: none !important; border-color: #ccc !important; }
+  .stats-grid { margin-top: 8px !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
+
 .overview-grid {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -432,8 +604,11 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 .donut-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
 .groups-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
+}
+@media (max-width: 560px) {
+  .groups-grid { grid-template-columns: 1fr; }
 }
 .grp-card {
   background: var(--surface);
@@ -495,34 +670,6 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   background: #fff;
 }
 
-/* Table */
-.table-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow-x: auto;
-  box-shadow: var(--shadow-sm);
-}
-table { width: 100%; border-collapse: collapse; min-width: 780px; }
-th, td {
-  padding: 12px 13px;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  vertical-align: top;
-  font-size: 13.5px;
-}
-th {
-  background: var(--surface-alt);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  font-weight: 700;
-  white-space: nowrap;
-}
-tr:last-child td { border-bottom: 0; }
-tbody tr:hover { background: var(--surface-hover); }
-
 /* Status toggle button */
 .status-btn {
   display: inline-flex;
@@ -557,9 +704,10 @@ tbody tr:hover { background: var(--surface-hover); }
 }
 .note-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 2px var(--primary-soft); }
 .ts-meta { font-size: 11px; color: var(--muted); margin-top: 4px; display: block; }
+.diag-badge { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; display: inline-block; }
 .diag-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
   gap: 8px;
   margin-top: 12px;
 }
@@ -574,95 +722,22 @@ tbody tr:hover { background: var(--surface-hover); }
   background: var(--surface-alt);
   font-size: 12px;
 }
-
-/* Custom Confirm Modal */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 250;
-  background: rgba(8, 16, 30, 0.68);
-  backdrop-filter: blur(4px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.modal-backdrop.open { display: flex; }
-.confirm-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px;
-  max-width: 440px;
-  width: 100%;
-  box-shadow: var(--shadow-md);
-}
-.confirm-card h3 { margin: 0 0 8px; font-size: 18px; }
-.confirm-card p { margin: 0 0 18px; font-size: 14px; color: var(--text-soft); }
-.confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
-
-/* Toast */
-.toast {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 300;
-  background: #132033;
-  color: #fff;
-  padding: 11px 16px;
-  border-radius: 12px;
-  font-size: 13.5px;
-  font-weight: 600;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-  transition: opacity 0.22s, transform 0.22s;
-}
-.toast.show { opacity: 1; transform: translateY(0); }
-
-footer {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  padding: 20px;
-  font-size: 13px;
-  text-align: center;
-}
-footer a { font-weight: 600; }
-
-/* Responsive */
-@media (max-width: 720px) {
-  .hero { padding: 28px 16px 36px; }
-  .wrap { padding: 18px 14px 36px; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); margin-top: -18px; }
-  .stat-val { font-size: 24px; }
-  .topbar-inner { padding: 10px 14px; }
-}
-@media print {
-  .topbar, .hero-actions, .toolbar, .no-print, .modal-backdrop, .toast { display: none !important; }
-  .hero { background: none !important; color: #000 !important; padding: 10px 0 !important; }
-  .hero-sub, .hero-badge { color: #333 !important; border-color: #999 !important; }
-  .card, .stat-card, .table-wrap { box-shadow: none !important; border-color: #ccc !important; }
-  .stats-grid { margin-top: 8px !important; }
-  body { background: #fff !important; color: #000 !important; }
-}
 </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <span class="brand-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+        <span class="brand-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/><circle cx="12" cy="9" r="2.2"/></svg></span>
         <span>
-          Java 17 OOP
+          LTDD Nâng Cao
           <span class="brand-sub">Dashboard tiến độ &amp; Giảng dạy</span>
         </span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng chính">
         <a class="nav-link" href="index.html">Trang chủ</a>
         <a class="nav-link active" href="dashboard.html" aria-current="page">Dashboard</a>
-        <a class="nav-link" href="#manage">Quản lý chương</a>
+        <a class="nav-link" href="#manage">Quản lý buổi học</a>
         <a class="nav-link" href="#diagnostics">Kiểm tra file</a>
         <button class="icon-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Đổi giao diện sáng tối">&#9790; Tối</button>
       </nav>
@@ -674,13 +749,13 @@ footer a { font-weight: 600; }
       <div class="hero-badge">&#9679; ĐỒNG BỘ TỰ ĐỘNG VỚI index.html · localStorage</div>
       <h1>Dashboard tiến độ học &amp; giảng dạy</h1>
       <p class="hero-sub">
-        Theo dõi toàn bộ 10 chương <strong>Lập trình Hướng đối tượng với Java (Java 17)</strong> (<span style="font-family:var(--mono);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px">chuong1-java-oop.html</span> →
-        <span style="font-family:var(--mono);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px">chuong10-capstone-project.html</span>),
-        ghi chú trực tiếp từng chương, xem bài giảng ngay trong Dashboard và sao lưu JSON/CSV.
+        Theo dõi toàn bộ 13 buổi React Native TypeScript (<span style="font-family:var(--mono);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px">baigiangbuoi1.html</span> →
+        <span style="font-family:var(--mono);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px">baigiangbuoi13.html</span>),
+        ghi chú trực tiếp từng buổi, xem bài giảng ngay trong Dashboard và sao lưu JSON/CSV.
       </p>
       <div class="hero-actions">
         <a class="btn btn-white" href="index.html">← Về trang chủ (index.html)</a>
-        <a class="btn btn-glass" id="nextBtn" href="chuong1-java-oop.html" onclick="markOpened(nextLesson().n)">Chương tiếp theo</a>
+        <a class="btn btn-glass" id="nextBtn" href="baigiangbuoi1.html" onclick="markOpened(nextLesson().n)">Bài tiếp theo</a>
         <button class="btn btn-glass" type="button" onclick="loadViewer(nextLesson().n, true)">Mở trình xem trực tiếp</button>
       </div>
     </div>
@@ -689,19 +764,19 @@ footer a { font-weight: 600; }
   <main class="wrap">
     <section class="stats-grid" aria-label="Chỉ số tổng quan">
       <div class="stat-card">
-        <span class="stat-label">Tổng số chương</span>
-        <span class="stat-val">10</span>
-        <span class="stat-note">4 phần chuẩn LMS mỗi chương</span>
+        <span class="stat-label">Tổng số bài</span>
+        <span class="stat-val">13</span>
+        <span class="stat-note">Dung lượng: 3.35 MB HTML</span>
       </div>
       <div class="stat-card">
         <span class="stat-label">Đã hoàn thành</span>
         <span class="stat-val" id="doneCount" style="color:var(--teal)">0</span>
-        <span class="stat-note" id="todoCountNote">10 chương chưa học</span>
+        <span class="stat-note" id="todoCountNote">13 buổi chưa học</span>
       </div>
       <div class="stat-card">
         <span class="stat-label">Còn lại</span>
-        <span class="stat-val" id="todoCount" style="color:var(--amber)">10</span>
-        <span class="stat-note">Gồm lý thuyết, Live Demo &amp; 9 bài tập</span>
+        <span class="stat-val" id="todoCount" style="color:var(--amber)">13</span>
+        <span class="stat-note">Mỗi buổi gồm lý thuyết &amp; thực hành</span>
       </div>
       <div class="stat-card">
         <span class="stat-label">Ghi chú đã lưu</span>
@@ -726,11 +801,11 @@ footer a { font-weight: 600; }
           </svg>
           <div class="donut-center">
             <span class="donut-pct" id="percent">0%</span>
-            <span class="donut-sub" id="donutFraction">0 / 10 chương</span>
+            <span class="donut-sub" id="donutFraction">0 / 13 buổi</span>
           </div>
         </div>
         <div class="progress-track" style="width:100%"><div class="progress-fill" id="mainBar"></div></div>
-        <span class="stat-note" id="goalMsg">Chọn chương đầu tiên để bắt đầu!</span>
+        <span class="stat-note" id="goalMsg">Chọn buổi đầu tiên để bắt đầu!</span>
       </div>
 
       <div class="groups-grid" id="groupsGrid"></div>
@@ -762,7 +837,7 @@ footer a { font-weight: 600; }
         <div class="stat-label" style="margin-bottom:8px">Sao lưu, xuất dữ liệu &amp; thao tác nhanh</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-teal btn-sm" type="button" onclick="markAll(true)">Đánh dấu tất cả</button>
-          <button class="btn btn-danger btn-sm" type="button" onclick="openResetModal()">Đặt lại tiến độ</button>
+          <button class="btn btn-danger btn-sm" type="button" onclick="markAll(false)">Đặt lại tiến độ</button>
           <button class="btn btn-outline btn-sm" type="button" onclick="exportJSON()">Xuất JSON</button>
           <label class="btn btn-outline btn-sm" style="cursor:pointer">
             Nhập JSON
@@ -780,13 +855,13 @@ footer a { font-weight: 600; }
     <!-- Inline Lecture Viewer -->
     <section class="card viewer-card no-print" id="viewerCard">
       <div class="viewer-bar">
-        <div style="font-weight:700;font-size:14px" id="viewerTitle">Đang xem: Chương 1</div>
+        <div style="font-weight:700;font-size:14px" id="viewerTitle">Đang xem: Buổi 1</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
           <button class="btn btn-soft btn-sm" type="button" onclick="stepViewer(-1)">← Trước</button>
-          <select class="select" id="viewerSelect" style="padding:6px 8px;font-size:13px" onchange="loadViewer(Number(this.value), false)" aria-label="Chọn chương để xem"></select>
+          <select class="select" id="viewerSelect" style="padding:6px 8px;font-size:13px" onchange="loadViewer(Number(this.value), false)" aria-label="Chọn bài giảng để xem"></select>
           <button class="btn btn-soft btn-sm" type="button" onclick="stepViewer(1)">Sau →</button>
           <button class="btn btn-teal btn-sm" id="viewerDoneBtn" type="button" onclick="toggleViewerDone()">Đánh dấu đã học</button>
-          <a class="btn btn-sm" id="viewerTabLink" href="chuong1-java-oop.html" target="_blank" rel="noopener">Tab mới ↗</a>
+          <a class="btn btn-sm" id="viewerTabLink" href="baigiangbuoi1.html" target="_blank" rel="noopener">Tab mới ↗</a>
           <button class="btn btn-danger btn-sm" type="button" onclick="closeViewer()">Ẩn khung xem</button>
         </div>
       </div>
@@ -796,7 +871,7 @@ footer a { font-weight: 600; }
     <!-- Management Table -->
     <div class="section-head" id="manage">
       <div>
-        <h2>Bảng quản lý 10 chương học</h2>
+        <h2>Bảng quản lý 13 bài giảng</h2>
         <p>Nhấp vào trạng thái để chuyển Đã học/Chưa học, hoặc nhập ghi chú giảng dạy/ôn tập ngay trên bảng.</p>
       </div>
     </div>
@@ -804,10 +879,10 @@ footer a { font-weight: 600; }
     <div class="toolbar no-print">
       <div class="search-box">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input class="input" id="search" type="search" placeholder="Tìm theo tên chương, file, từ khóa (Stream, Encapsulation, File...) hoặc ghi chú..." oninput="renderTable()">
+        <input class="input" id="search" type="search" placeholder="Tìm theo tên bài, file, từ khóa hoặc ghi chú..." oninput="renderTable()">
       </div>
       <select class="select" id="groupFilter" onchange="renderTable()" aria-label="Lọc nhóm">
-        <option value="-1">Tất cả nhóm (3)</option>
+        <option value="-1">Tất cả nhóm (4)</option>
       </select>
       <select class="select" id="statusFilter" onchange="renderTable()" aria-label="Lọc trạng thái">
         <option value="all">Tất cả trạng thái</option>
@@ -815,9 +890,10 @@ footer a { font-weight: 600; }
         <option value="done">Đã học</option>
       </select>
       <select class="select" id="sortBy" onchange="renderTable()" aria-label="Sắp xếp">
-        <option value="n-asc">Chương: 1 → 10</option>
-        <option value="n-desc">Chương: 10 → 1</option>
+        <option value="n-asc">Buổi: 1 → 13</option>
+        <option value="n-desc">Buổi: 13 → 1</option>
         <option value="todo-first">Ưu tiên chưa học</option>
+        <option value="size-desc">Dung lượng giảm dần</option>
       </select>
     </div>
 
@@ -825,9 +901,9 @@ footer a { font-weight: 600; }
       <table>
         <thead>
           <tr>
-            <th>Chương</th>
-            <th>Tên chương &amp; từ khóa</th>
-            <th>File HTML</th>
+            <th>Buổi</th>
+            <th>Bài giảng &amp; từ khóa</th>
+            <th>File &amp; mã nguồn mẫu</th>
             <th>Nhóm</th>
             <th>Trạng thái</th>
             <th>Ghi chú (tự động lưu)</th>
@@ -842,7 +918,7 @@ footer a { font-weight: 600; }
     <div class="section-head" id="diagnostics">
       <div>
         <h2>Kiểm tra trạng thái file (Chống lỗi 404 GitHub Pages)</h2>
-        <p>Tự động kiểm tra <span class="mono">index.html</span>, <span class="mono">dashboard.html</span> và 10 file <span class="mono">chuong1-java-oop.html</span> → <span class="mono">chuong10-capstone-project.html</span>.</p>
+        <p>Tự động kiểm tra <span class="mono">index.html</span>, <span class="mono">dashboard.html</span> và 13 file <span class="mono">baigiangbuoi1.html</span> → <span class="mono">baigiangbuoi13.html</span>.</p>
       </div>
       <button class="btn btn-outline btn-sm no-print" type="button" onclick="runDiagnostics()">Kiểm tra tất cả liên kết</button>
     </div>
@@ -854,168 +930,145 @@ footer a { font-weight: 600; }
     </div>
 
     <div class="callout" style="margin-top:18px">
-      <strong>Checklist triển khai sạch lên GitHub Pages:</strong>
-      Giữ đúng tên file chữ thường <span class="mono">index.html</span>, <span class="mono">dashboard.html</span> và 10 file <span class="mono">chuong1-java-oop.html</span> … <span class="mono">chuong10-capstone-project.html</span> nằm <strong>cùng một thư mục</strong> trước khi push lên GitHub (do GitHub Pages chạy trên Linux có phân biệt chữ hoa/thường).
+      <strong>Checklist triển khai sạch thư mục <span class="mono">LTDD_NANGCAO/</span>:</strong>
+      Giữ chữ thường <span class="mono">index.html</span>, <span class="mono">dashboard.html</span>, <span class="mono">baigiangbuoi1.html</span> … <span class="mono">baigiangbuoi13.html</span>.
+      Nên xóa các file dư <span class="mono">Index.html</span>, <span class="mono">Index (2).html</span>, <span class="mono">Dashboard.html</span> và các bản sao <span class="mono">.tar.gz</span> có hậu tố <span class="mono">(1)</span>, <span class="mono">(2)</span>, <span class="mono">(3)</span> trước khi push lên GitHub.
+      Buổi 13 đã được sửa liên kết từ <span class="mono">bai.html</span> (cũ) sang <span class="mono">baigiangbuoi13.html</span> (thật).
     </div>
   </main>
 
   <footer>
-    Dashboard tiến độ · <a href="index.html">index.html</a> &amp; <a href="dashboard.html">dashboard.html</a> · Lập trình Hướng đối tượng với Java (Java 17)
+    Dashboard tiến độ · <a href="index.html">index.html</a> &amp; <a href="dashboard.html">dashboard.html</a> · React Native TypeScript Nâng Cao (13 buổi)
   </footer>
-
-  <!-- Custom Reset Modal -->
-  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" onclick="if(event.target===this) closeResetModal()">
-    <div class="confirm-card">
-      <h3 id="resetModalTitle">Đặt lại toàn bộ tiến độ?</h3>
-      <p>Thao tác này sẽ chuyển tất cả 10 chương về trạng thái <strong>Chưa học</strong>. Các ghi chú của bạn vẫn được giữ nguyên.</p>
-      <div class="confirm-actions">
-        <button class="btn btn-soft btn-sm" type="button" onclick="closeResetModal()">Hủy</button>
-        <button class="btn btn-danger btn-sm" type="button" onclick="confirmResetProgress()">Xác nhận đặt lại</button>
-      </div>
-    </div>
-  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const CHAPTERS = [
-      { n: 1, file: 'chuong1-java-oop.html', title: 'Tổng quan về Java OOP', group: 'Nền tảng OOP', groupId: 0, desc: 'Lập trình hướng đối tượng, Class & Object, Thuộc tính & Phương thức, Constructor, this & static.', tags: ['OOP', 'Class & Object', 'Constructor', 'this & static'] },
-      { n: 2, file: 'chuong2-encapsulation.html', title: 'Đóng gói (Encapsulation)', group: 'Nền tảng OOP', groupId: 0, desc: 'Encapsulation, Access Modifier, Getter & Setter, Kiểm tra dữ liệu (Validation) và bảo vệ trạng thái đối tượng.', tags: ['Encapsulation', 'Access Modifier', 'Getter/Setter', 'Validation'] },
-      { n: 3, file: 'chuong3-inheritance.html', title: 'Kế thừa (Inheritance)', group: 'Nền tảng OOP', groupId: 0, desc: 'Inheritance, từ khóa extends, super, Method Overriding và quan hệ IS-A.', tags: ['Inheritance', 'extends', 'super', 'Overriding', 'IS-A'] },
-      { n: 4, file: 'chuong4-polymorphism.html', title: 'Đa hình (Polymorphism)', group: 'Nền tảng OOP', groupId: 0, desc: 'Polymorphism, Method Overloading, Method Overriding, Upcasting/Downcasting và Dynamic Method Dispatch.', tags: ['Polymorphism', 'Overloading', 'Overriding', 'Downcasting'] },
-      { n: 5, file: 'chuong5-abstraction.html', title: 'Trừu tượng (Abstraction)', group: 'Nền tảng OOP', groupId: 0, desc: 'Abstract Class, Abstract Method, Interface, implements và so sánh Abstract Class vs Interface.', tags: ['Abstract Class', 'Interface', 'implements', 'So sánh'] },
-      { n: 6, file: 'chuong6-exception-handling.html', title: 'Xử lý ngoại lệ (Exception Handling)', group: 'Nâng cao & API', groupId: 1, desc: 'Exception, try-catch-finally, throw và throws, Custom Exception và try-with-resources.', tags: ['Exception', 'try-catch', 'Custom Exception', 'try-with-resources'] },
-      { n: 7, file: 'chuong7-collections-generic.html', title: 'Collections và Generic', group: 'Nâng cao & API', groupId: 1, desc: 'ArrayList, LinkedList, HashSet, HashMap, Generic Class/Method, Comparable và Comparator.', tags: ['ArrayList', 'HashSet', 'HashMap', 'Generic', 'Comparable'] },
-      { n: 8, file: 'chuong8-lambda-stream.html', title: 'Lambda và Stream API', group: 'Nâng cao & API', groupId: 1, desc: 'Functional Interface, Lambda Expression, Method Reference, Stream API, filter/map/sorted, collect & groupingBy.', tags: ['Functional Interface', 'Lambda', 'Stream API', 'groupingBy'] },
-      { n: 9, file: 'chuong9-file-io.html', title: 'Lập trình với File (File I/O)', group: 'Nâng cao & API', groupId: 1, desc: 'File và Path, Đọc/ghi file, BufferedReader/Writer, Files API và xử lý lỗi I/O.', tags: ['File & Path', 'BufferedReader', 'BufferedWriter', 'Files API'] },
-      { n: 10, file: 'chuong10-capstone-project.html', title: 'Dự án tổng hợp', group: 'Dự án tổng hợp', groupId: 2, desc: 'Xây dựng hệ thống Quản lý Sinh viên hoàn chỉnh bằng Java OOP kết hợp kiến thức từ Chương 1 đến Chương 9.', tags: ['Capstone', 'Quản lý Sinh viên', 'Kiến trúc phân tầng', 'Java 17'] }
-    ];
+    const LESSONS = [{"n": 1, "file": "baigiangbuoi1.html", "size": 260575, "title": "React Native Nâng cao: useEffect và gọi API", "group": "Nền tảng nâng cao", "groupId": 0, "desc": "Vòng đời useEffect, fetch/axios API, async/await, xử lý loading–error–empty và FlatList.", "tags": ["useEffect", "fetch API", "async/await", "FlatList"], "archive": "Native+Nang+Cao+Bai.tar.gz", "archiveSize": 15386, "unpacked": "Native+Nang+Cao+Bai/App.tsx"}, {"n": 2, "file": "baigiangbuoi2.html", "size": 277943, "title": "Xác thực OTP / Email qua Firebase", "group": "Nền tảng nâng cao", "groupId": 0, "desc": "Đăng nhập OTP, email/mật khẩu, đặt lại mật khẩu, Firebase Authentication và quản lý phiên.", "tags": ["OTP", "Email Auth", "Firebase", "Phiên đăng nhập"], "archive": "Buoi+Xac+Thuc+Otp.tar.gz", "archiveSize": 19869, "unpacked": "Buoi+Xac+Thuc+Otp/App.tsx"}, {"n": 3, "file": "baigiangbuoi3.html", "size": 272726, "title": "Phân quyền file, thẻ nhớ và Bluetooth TypeScript", "group": "Nền tảng nâng cao", "groupId": 0, "desc": "Quyền đọc/ghi file, thẻ nhớ, Sharing.shareAsync, Bluetooth và xử lý never_ask_again bằng TypeScript.", "tags": ["Phân quyền", "File/CSV", "Bluetooth", "TypeScript"], "archive": "Buoi+Phan+Quyen+File.tar.gz", "archiveSize": 19522, "unpacked": "Buoi+Phan+Quyen+File/App.tsx"}, {"n": 4, "file": "baigiangbuoi4.html", "size": 263905, "title": "Đóng gói CH Play và App Store", "group": "Phát hành và vận hành", "groupId": 1, "desc": "EAS Build, tài khoản demo xét duyệt, Data Safety/App Privacy, Privacy Policy và phát hành store.", "tags": ["EAS Build", "CH Play", "App Store", "Data Safety"], "archive": "Buoi+Ong+Goi+Ch.tar.gz", "archiveSize": 17179, "unpacked": ""}, {"n": 5, "file": "baigiangbuoi5.html", "size": 273822, "title": "Lỗi production, Analytics và cập nhật OTA", "group": "Phát hành và vận hành", "groupId": 1, "desc": "Theo dõi crash production, sự kiện Analytics với Union type TypeScript, lọc dữ liệu nhạy cảm và OTA.", "tags": ["Crash", "Analytics", "OTA Update", "TypeScript"], "archive": "Buoi+Loi+Production+Analytics.tar.gz", "archiveSize": 20191, "unpacked": ""}, {"n": 6, "file": "baigiangbuoi6.html", "size": 262431, "title": "Tối ưu hiệu năng, FlatList, ảnh và bộ nhớ", "group": "Phát hành và vận hành", "groupId": 1, "desc": "JS thread, virtualization FlatList lớn, debounce tìm kiếm, thumbnail cache và đo bằng Perf Monitor.", "tags": ["Hiệu năng", "FlatList", "Debounce", "Bộ nhớ"], "archive": "Buoi+Toi+Uu+Hieu.tar.gz", "archiveSize": 18613, "unpacked": ""}, {"n": 7, "file": "baigiangbuoi7.html", "size": 272977, "title": "Kiểm thử Jest và React Native Testing Library", "group": "Chất lượng và bảo mật", "groupId": 2, "desc": "Unit test, Testing Library (findBy/getBy), mock API và kiểm thử luồng xác thực số điện thoại/OTP.", "tags": ["Jest", "Testing Library", "Mock API", "Test OTP"], "archive": "Buoi+Kiem+Thu+Jest.tar.gz", "archiveSize": 19765, "unpacked": ""}, {"n": 8, "file": "baigiangbuoi8.html", "size": 257767, "title": "CI/CD GitHub Actions và EAS Workflows", "group": "Chất lượng và bảo mật", "groupId": 2, "desc": "Tự động kiểm tra trên pull request, trigger on/push main, build & phân phối Internal Testing/TestFlight.", "tags": ["CI/CD", "GitHub Actions", "EAS Workflows", "TestFlight"], "archive": "Buoi+Ci+Cd+Github.tar.gz", "archiveSize": 16335, "unpacked": ""}, {"n": 9, "file": "baigiangbuoi9.html", "size": 264725, "title": "Bảo mật token và chống lộ khóa API", "group": "Chất lượng và bảo mật", "groupId": 2, "desc": "Phân biệt AsyncStorage vs SecureStore/Keychain, JWT, bảo vệ bí mật phía server và chống lộ API key.", "tags": ["SecureStore", "JWT", "Keychain", "API Security"], "archive": "Buoi+Bao+Mat+Token.tar.gz", "archiveSize": 17957, "unpacked": ""}, {"n": 10, "file": "baigiangbuoi10.html", "size": 277085, "title": "Tổng kết dự án React Native hoàn chỉnh", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Bản đồ kiến trúc 10 buổi, kết nối xác thực, phân quyền/xuất CSV, kiểm thử, bảo mật và vận hành thực tế.", "tags": ["Tổng kết", "Kiến trúc", "End-to-End", "Roadmap"], "archive": "Buoi+10+Tong+Ket.tar.gz", "archiveSize": 23940, "unpacked": ""}, {"n": 11, "file": "baigiangbuoi11.html", "size": 275043, "title": "React Native với MongoDB, MySQL, SQL Server", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Thiết kế backend API bảo vệ bằng token, kết nối MongoDB/MySQL (mysql2)/SQL Server, biến môi trường và CI/CD.", "tags": ["MongoDB", "MySQL", "SQL Server", "Backend API"], "archive": "", "archiveSize": 0, "unpacked": ""}, {"n": 12, "file": "baigiangbuoi12.html", "size": 277214, "title": "Tích hợp API AI Chatbox", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Xây dựng trợ lý AI chatbox, giữ ngữ cảnh hội thoại, backend ẩn khóa API, kiểm thử mock AI và an toàn dữ liệu.", "tags": ["AI Chatbox", "Streaming", "Context", "Mock Test"], "archive": "Buoi+12+Tich+Hop.tar.gz", "archiveSize": 22944, "unpacked": ""}, {"n": 13, "file": "baigiangbuoi13.html", "size": 277232, "title": "Ôn tập và 15 bài tập lớn theo nhóm", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Tổng ôn JWT/OTP, MongoDB, Docker, Cloud, CI/CD; 15 đề tài bài tập lớn, kế hoạch 4 tuần và thang điểm chấm.", "tags": ["15 đề tài", "Docker", "Cloud", "Thang điểm"], "archive": "", "archiveSize": 0, "unpacked": ""}];
+    const GROUPS = [{"id": 0, "name": "Nền tảng nâng cao", "short": "Nền tảng", "range": "Buổi 1–3", "desc": "useEffect, gọi API, Firebase OTP/Email, phân quyền file & Bluetooth.", "color": "#0b5ed7"}, {"id": 1, "name": "Phát hành và vận hành", "short": "Phát hành", "range": "Buổi 4–6", "desc": "EAS Build, Store, Analytics, OTA update và tối ưu hiệu năng FlatList.", "color": "#078e67"}, {"id": 2, "name": "Chất lượng và bảo mật", "short": "Chất lượng", "range": "Buổi 7–9", "desc": "Jest/RTL, CI/CD GitHub Actions, SecureStore, JWT & bảo mật khóa API.", "color": "#5b42d6"}, {"id": 3, "name": "Dự án hoàn chỉnh", "short": "Dự án", "range": "Buổi 10–13", "desc": "Tổng kết, MongoDB/MySQL/SQL Server, AI Chatbox và 15 bài tập lớn.", "color": "#c97a00"}];
+    
+const KEY_PROGRESS = 'rn13-progress-v1';
+const KEY_NOTES = 'rn13-notes-v1';
+const KEY_META = 'rn13-meta-v1';
+const KEY_THEME = 'rn13-theme-v1';
 
-    const GROUPS = [
-      { id: 0, name: 'Nền tảng OOP', range: 'Chương 1–5', desc: 'Class/Object, Encapsulation, Inheritance, Polymorphism và Abstraction.', color: '#0b5ed7' },
-      { id: 1, name: 'Nâng cao & API', range: 'Chương 6–9', desc: 'Exception Handling, Collections & Generic, Lambda/Stream API và File I/O.', color: '#5b42d6' },
-      { id: 2, name: 'Dự án tổng hợp', range: 'Chương 10', desc: 'Hệ thống Quản lý Sinh viên tích hợp toàn bộ kiến thức Java 17 OOP.', color: '#078e67' }
-    ];
+function storageGet(k, fallback) {
+  try {
+    const raw = localStorage.getItem(k);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) { return fallback; }
+}
+function storageSet(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+}
+function getDone() {
+  const arr = storageGet(KEY_PROGRESS, []);
+  return Array.isArray(arr) ? arr.map(Number).filter(n => n >= 1 && n <= 13) : [];
+}
+function setDone(arr) {
+  const uniq = [...new Set(arr.map(Number).filter(n => n >= 1 && n <= 13))].sort((a,b) => a - b);
+  storageSet(KEY_PROGRESS, uniq);
+  return uniq;
+}
+function getNotes() {
+  const o = storageGet(KEY_NOTES, {});
+  return (o && typeof o === 'object') ? o : {};
+}
+function saveNote(n, text) {
+  const notes = getNotes();
+  if (text && text.trim()) notes[n] = text.trim();
+  else delete notes[n];
+  storageSet(KEY_NOTES, notes);
+}
+function getMeta() {
+  const o = storageGet(KEY_META, { lastOpened: null, doneAt: {} });
+  if (!o || typeof o !== 'object') return { lastOpened: null, doneAt: {} };
+  if (!o.doneAt || typeof o.doneAt !== 'object') o.doneAt = {};
+  return o;
+}
+function markOpened(n) {
+  const meta = getMeta();
+  meta.lastOpened = { n: Number(n), at: new Date().toISOString() };
+  storageSet(KEY_META, meta);
+}
+function toggleDone(n, checked) {
+  n = Number(n);
+  const done = getDone();
+  const meta = getMeta();
+  let next;
+  if (checked) {
+    next = [...new Set([...done, n])];
+    meta.doneAt[n] = new Date().toISOString();
+  } else {
+    next = done.filter(x => x !== n);
+    delete meta.doneAt[n];
+  }
+  storageSet(KEY_META, meta);
+  setDone(next);
+}
+function nextLesson() {
+  const d = getDone();
+  return LESSONS.find(x => !d.includes(x.n)) || LESSONS[0];
+}
+function norm(s) {
+  return String(s || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase();
+}
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function fmtKB(bytes) {
+  return (bytes / 1024).toFixed(1) + ' KB';
+}
+function fmtDate(iso) {
+  if (!iso) return '';
+  try {
+    const d = new Date(iso);
+    return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
+           ' ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) { return ''; }
+}
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.innerHTML = t === 'dark' ? '&#9788; Sáng' : '&#9790; Tối';
+}
+function initTheme() {
+  let saved = 'light';
+  try { saved = localStorage.getItem(KEY_THEME) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+  applyTheme(saved);
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem(KEY_THEME, next); } catch (e) {}
+  applyTheme(next);
+}
+window.addEventListener('storage', (e) => {
+  if ([KEY_PROGRESS, KEY_NOTES, KEY_META, KEY_THEME].includes(e.key)) {
+    if (e.key === KEY_THEME) applyTheme(e.newValue || 'light');
+    if (typeof render === 'function') render();
+  }
+});
 
-    const TOTAL = CHAPTERS.length;
-    const KEY_PROGRESS = 'java17_oop_completed_chapters';
-    const KEY_NOTES = 'java17_oop_notes_v1';
-    const KEY_META = 'java17_oop_meta_v1';
-    const KEY_THEME = 'java17_oop_theme';
-
-    function storageGet(k, fallback) {
-      try {
-        const raw = localStorage.getItem(k);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) { return fallback; }
-    }
-    function storageSet(k, v) {
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
-    }
-    function getDone() {
-      const arr = storageGet(KEY_PROGRESS, []);
-      return Array.isArray(arr) ? arr.map(Number).filter(n => n >= 1 && n <= TOTAL) : [];
-    }
-    function setDone(arr) {
-      const uniq = [...new Set(arr.map(Number).filter(n => n >= 1 && n <= TOTAL))].sort((a, b) => a - b);
-      storageSet(KEY_PROGRESS, uniq);
-      return uniq;
-    }
-    function getNotes() {
-      const o = storageGet(KEY_NOTES, {});
-      return (o && typeof o === 'object') ? o : {};
-    }
-    function saveNote(n, text) {
-      const notes = getNotes();
-      if (text && text.trim()) notes[n] = text.trim();
-      else delete notes[n];
-      storageSet(KEY_NOTES, notes);
-    }
-    function getMeta() {
-      const o = storageGet(KEY_META, { lastOpened: null, doneAt: {} });
-      if (!o || typeof o !== 'object') return { lastOpened: null, doneAt: {} };
-      if (!o.doneAt || typeof o.doneAt !== 'object') o.doneAt = {};
-      return o;
-    }
-    function markOpened(n) {
-      const meta = getMeta();
-      meta.lastOpened = { n: Number(n), at: new Date().toISOString() };
-      storageSet(KEY_META, meta);
-    }
-    function toggleDone(n, checked) {
-      n = Number(n);
-      const done = getDone();
-      const meta = getMeta();
-      let next;
-      if (checked) {
-        next = [...new Set([...done, n])];
-        meta.doneAt[n] = new Date().toISOString();
-      } else {
-        next = done.filter(x => x !== n);
-        delete meta.doneAt[n];
-      }
-      storageSet(KEY_META, meta);
-      setDone(next);
-    }
-    function nextLesson() {
-      const d = getDone();
-      return CHAPTERS.find(x => !d.includes(x.n)) || CHAPTERS[0];
-    }
-    function norm(s) {
-      return String(s || '')
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
-        .replace(/đ/g, 'd')
-        .replace(/Đ/g, 'D')
-        .toLowerCase();
-    }
-    function esc(s) {
-      return String(s || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-    function fmtDate(iso) {
-      if (!iso) return '';
-      try {
-        const d = new Date(iso);
-        return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
-               ' ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-      } catch (e) { return ''; }
-    }
-    let toastTimer = null;
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
-    }
-    function applyTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      const btn = document.getElementById('themeBtn');
-      if (btn) btn.innerHTML = t === 'dark' ? '&#9788; Sáng' : '&#9790; Tối';
-    }
-    function initTheme() {
-      let saved = 'light';
-      try { saved = localStorage.getItem(KEY_THEME) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
-      applyTheme(saved);
-    }
-    function toggleTheme() {
-      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      const next = cur === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(KEY_THEME, next); } catch (e) {}
-      applyTheme(next);
-    }
-    window.addEventListener('storage', (e) => {
-      if ([KEY_PROGRESS, KEY_NOTES, KEY_META, KEY_THEME].includes(e.key)) {
-        if (e.key === KEY_THEME) applyTheme(e.newValue || 'light');
-        render();
-      }
-    });
 
     const CIRC = 2 * Math.PI * 64; // 402.12
     let viewerNum = 1;
@@ -1025,44 +1078,44 @@ footer a { font-weight: 600; }
 
     function initSelectors() {
       const gf = document.getElementById('groupFilter');
-      gf.innerHTML = `<option value="-1">Tất cả nhóm (${GROUPS.length})</option>` +
+      gf.innerHTML = `<option value="-1">Tất cả nhóm (4)</option>` +
         GROUPS.map(g => `<option value="${g.id}">${esc(g.name)} (${esc(g.range)})</option>`).join('');
       const vs = document.getElementById('viewerSelect');
-      vs.innerHTML = CHAPTERS.map(x => `<option value="${x.n}">Chương ${x.n} - ${esc(x.file)}</option>`).join('');
+      vs.innerHTML = LESSONS.map(x => `<option value="${x.n}">Buổi ${x.n} - ${esc(x.file)}</option>`).join('');
     }
 
     function renderOverview() {
       const d = getDone();
       const notes = getNotes();
       const nCount = Object.keys(notes).length;
-      const pct = Math.round((d.length / TOTAL) * 100);
-      const todo = TOTAL - d.length;
+      const pct = Math.round((d.length / 13) * 100);
+      const todo = 13 - d.length;
 
       document.getElementById('doneCount').textContent = d.length;
       document.getElementById('todoCount').textContent = todo;
-      document.getElementById('todoCountNote').textContent = todo === 0 ? 'Đã hoàn tất 100%!' : `${todo} chương chưa học`;
+      document.getElementById('todoCountNote').textContent = todo === 0 ? 'Đã hoàn tất 100%!' : `${todo} buổi chưa học`;
       document.getElementById('notesCount').textContent = nCount;
       document.getElementById('percent').textContent = pct + '%';
-      document.getElementById('donutFraction').textContent = `${d.length} / ${TOTAL} chương`;
+      document.getElementById('donutFraction').textContent = `${d.length} / 13 buổi`;
       document.getElementById('mainBar').style.width = pct + '%';
-      document.getElementById('donutArc').style.strokeDashoffset = (CIRC * (1 - d.length / TOTAL)).toFixed(2);
+      document.getElementById('donutArc').style.strokeDashoffset = (CIRC * (1 - d.length / 13)).toFixed(2);
 
       const goal = document.getElementById('goalMsg');
-      if (d.length === 0) goal.textContent = 'Chọn chương đầu tiên để bắt đầu!';
-      else if (d.length < 5) goal.textContent = 'Khởi đầu tốt! Tiếp tục hoàn thiện nền tảng OOP.';
-      else if (d.length < 9) goal.textContent = 'Đã qua phần cốt lõi OOP, sẵn sàng bứt phá API!';
-      else if (d.length < TOTAL) goal.textContent = `Chỉ còn ${todo} chương nữa là hoàn tất học phần!`;
-      else goal.textContent = `Xuất sắc! Bạn đã hoàn thành đủ ${TOTAL}/${TOTAL} chương.`;
+      if (d.length === 0) goal.textContent = 'Chọn buổi đầu tiên để bắt đầu!';
+      else if (d.length < 5) goal.textContent = 'Khởi đầu tốt! Giữ nhịp học mỗi tuần.';
+      else if (d.length < 10) goal.textContent = 'Đã qua chặng giữa, tiếp tục bứt phá!';
+      else if (d.length < 13) goal.textContent = `Chỉ còn ${todo} buổi nữa là hoàn tất khóa học!`;
+      else goal.textContent = 'Xuất sắc! Bạn đã hoàn thành đủ 13/13 buổi.';
 
       const nxt = nextLesson();
       const nb = document.getElementById('nextBtn');
       nb.href = nxt.file;
-      nb.textContent = d.length >= TOTAL ? 'Ôn lại Chương 1' : `Chương tiếp theo: C${nxt.n}`;
+      nb.textContent = d.length >= 13 ? 'Ôn lại Buổi 1' : `Bài tiếp theo: Buổi ${nxt.n}`;
 
       const curG = Number(document.getElementById('groupFilter').value);
       const gg = document.getElementById('groupsGrid');
       gg.innerHTML = GROUPS.map(g => {
-        const list = CHAPTERS.filter(x => x.groupId === g.id);
+        const list = LESSONS.filter(x => x.groupId === g.id);
         const cnt = list.filter(x => d.includes(x.n)).length;
         const gp = Math.round((cnt / list.length) * 100);
         return `
@@ -1073,10 +1126,9 @@ footer a { font-weight: 600; }
               <span class="pill pill-g${g.id}">${esc(g.range)}</span>
               <span class="grp-pct" style="color:${g.color}">${gp}%</span>
             </div>
-            <div style="font-weight:700;font-size:15px;margin-top:8px">${esc(g.name)}</div>
-            <p style="margin:4px 0 0;font-size:12.5px;color:var(--muted)">${esc(g.desc)}</p>
+            <div style="font-weight:700;font-size:14.5px;margin-top:8px">${esc(g.name)}</div>
             <div class="grp-bar"><i style="width:${gp}%;background:${g.color}"></i></div>
-            <div style="font-size:12.5px;color:var(--muted)">${cnt} / ${list.length} chương hoàn thành</div>
+            <div style="font-size:12.5px;color:var(--muted)">${cnt} / ${list.length} bài hoàn thành</div>
           </div>`;
       }).join('');
     }
@@ -1098,25 +1150,26 @@ footer a { font-weight: 600; }
       const sf = document.getElementById('statusFilter').value;
       const sb = document.getElementById('sortBy').value;
 
-      let rows = CHAPTERS.filter(x => {
+      let rows = LESSONS.filter(x => {
         const ok = done.includes(x.n);
         if (gf !== -1 && x.groupId !== gf) return false;
         if (sf === 'done' && !ok) return false;
         if (sf === 'todo' && ok) return false;
         if (!q) return true;
-        const hay = norm(`chuong ${x.n} ${x.title} ${x.desc} ${x.file} ${x.group} ${x.tags.join(' ')} ${notes[x.n] || ''}`);
+        const hay = norm(`buoi ${x.n} ${x.title} ${x.desc} ${x.file} ${x.group} ${x.tags.join(' ')} ${notes[x.n] || ''}`);
         return hay.includes(q);
       });
 
       rows.sort((a, b) => {
         if (sb === 'n-desc') return b.n - a.n;
         if (sb === 'todo-first') return (done.includes(a.n) - done.includes(b.n)) || (a.n - b.n);
+        if (sb === 'size-desc') return b.size - a.size;
         return a.n - b.n;
       });
 
       const body = document.getElementById('tableBody');
       if (!rows.length) {
-        body.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--muted)">Không có chương học nào khớp bộ lọc.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--muted)">Không có buổi học nào khớp bộ lọc.</td></tr>`;
         return;
       }
 
@@ -1125,14 +1178,15 @@ footer a { font-weight: 600; }
         const dt = meta.doneAt && meta.doneAt[x.n] ? fmtDate(meta.doneAt[x.n]) : '';
         return `
           <tr>
-            <td><strong style="font-size:15px">${String(x.n).padStart(2, '0')}</strong></td>
-            <td style="min-width:220px">
+            <td><strong style="font-size:15px">${String(x.n).padStart(2,'0')}</strong></td>
+            <td style="min-width:210px">
               <div style="font-weight:700">${esc(x.title)}</div>
               <div style="font-size:12px;color:var(--muted);margin-top:3px">${esc(x.tags.join(' · '))}</div>
             </td>
             <td style="white-space:nowrap">
               <a class="mono" href="${esc(x.file)}" onclick="markOpened(${x.n})">${esc(x.file)}</a>
-              <div style="font-size:11.5px;color:var(--muted);margin-top:4px">A. Lý thuyết · B. Demo · C. 9 BT · D. KT</div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:3px">${fmtKB(x.size)}</div>
+              ${x.archive ? `<a href="${esc(x.archive)}" download style="font-size:11.5px;font-weight:600;display:inline-block;margin-top:3px">↓ ${esc(x.archive)}</a>` : ''}
             </td>
             <td><span class="pill pill-g${x.groupId}">${esc(x.group)}</span></td>
             <td>
@@ -1142,7 +1196,7 @@ footer a { font-weight: 600; }
               ${dt ? `<span class="ts-meta">${dt}</span>` : ''}
             </td>
             <td>
-              <textarea class="note-input" rows="2" placeholder="Ghi chú chương ${x.n}..." oninput="onNoteInput(${x.n}, this.value)">${esc(notes[x.n] || '')}</textarea>
+              <textarea class="note-input" rows="2" placeholder="Ghi chú buổi ${x.n}..." oninput="onNoteInput(${x.n}, this.value)">${esc(notes[x.n] || '')}</textarea>
             </td>
             <td class="no-print" style="white-space:nowrap">
               <div style="display:flex;flex-direction:column;gap:5px">
@@ -1160,7 +1214,7 @@ footer a { font-weight: 600; }
       toggleDone(n, !ok);
       render();
       syncViewerDoneBtn();
-      toast(!ok ? `Đã đánh dấu hoàn thành Chương ${n}` : `Đã chuyển Chương ${n} về chưa học`);
+      toast(!ok ? `Đã đánh dấu hoàn thành Buổi ${n}` : `Đã chuyển Buổi ${n} về chưa học`);
     }
 
     let noteTimer = null;
@@ -1173,42 +1227,32 @@ footer a { font-weight: 600; }
     }
 
     function markAll(flag) {
+      if (!flag && !confirm('Đặt lại toàn bộ tiến độ 13 buổi? (Ghi chú vẫn được giữ nguyên)')) return;
       const meta = getMeta();
       if (flag) {
         const now = new Date().toISOString();
-        CHAPTERS.forEach(x => { if (!meta.doneAt[x.n]) meta.doneAt[x.n] = now; });
+        LESSONS.forEach(x => { if (!meta.doneAt[x.n]) meta.doneAt[x.n] = now; });
         storageSet(KEY_META, meta);
-        setDone(CHAPTERS.map(x => x.n));
-        toast(`Đã đánh dấu hoàn thành cả ${TOTAL} chương!`);
+        setDone(LESSONS.map(x => x.n));
+        toast('Đã đánh dấu hoàn thành cả 13 buổi!');
       } else {
         meta.doneAt = {};
         storageSet(KEY_META, meta);
         setDone([]);
-        toast(`Đã đặt lại tiến độ về 0/${TOTAL}.`);
+        toast('Đã đặt lại tiến độ về 0/13.');
       }
       render();
       syncViewerDoneBtn();
     }
 
-    function openResetModal() {
-      document.getElementById('resetModal').classList.add('open');
-    }
-    function closeResetModal() {
-      document.getElementById('resetModal').classList.remove('open');
-    }
-    function confirmResetProgress() {
-      closeResetModal();
-      markAll(false);
-    }
-
     /* Inline Viewer */
     function loadViewer(n, scroll) {
-      const it = CHAPTERS.find(x => x.n === Number(n)) || CHAPTERS[0];
+      const it = LESSONS.find(x => x.n === Number(n)) || LESSONS[0];
       viewerNum = it.n;
       markOpened(it.n);
       const card = document.getElementById('viewerCard');
       card.classList.add('open');
-      document.getElementById('viewerTitle').textContent = `Chương ${it.n}: ${it.title} (${it.file})`;
+      document.getElementById('viewerTitle').textContent = `Buổi ${it.n}: ${it.title} (${it.file})`;
       document.getElementById('viewerFrame').src = it.file;
       document.getElementById('viewerSelect').value = String(it.n);
       document.getElementById('viewerTabLink').href = it.file;
@@ -1217,8 +1261,8 @@ footer a { font-weight: 600; }
     }
     function stepViewer(d) {
       let next = viewerNum + d;
-      if (next < 1) next = TOTAL;
-      if (next > TOTAL) next = 1;
+      if (next < 1) next = 13;
+      if (next > 13) next = 1;
       loadViewer(next, false);
     }
     function syncViewerDoneBtn() {
@@ -1300,14 +1344,14 @@ footer a { font-weight: 600; }
     }
     function exportJSON() {
       const payload = {
-        app: 'java17-oop-10-chapters',
+        app: 'rn13-ltdd-nangcao',
         exportedAt: new Date().toISOString(),
         progress: getDone(),
         notes: getNotes(),
         meta: getMeta(),
       };
-      downloadBlob(JSON.stringify(payload, null, 2), 'java17-oop-progress-backup.json', 'application/json;charset=utf-8');
-      toast('Đã xuất java17-oop-progress-backup.json');
+      downloadBlob(JSON.stringify(payload, null, 2), 'rn13-progress-backup.json', 'application/json;charset=utf-8');
+      toast('Đã xuất rn13-progress-backup.json');
     }
     function importJSON(file) {
       if (!file) return;
@@ -1333,25 +1377,26 @@ footer a { font-weight: 600; }
       const done = getDone();
       const notes = getNotes();
       const meta = getMeta();
-      const lines = [['Chuong', 'Tieu de', 'File HTML', 'Nhom', 'Trang thai', 'Ngay hoan thanh', 'Ghi chu'].map(csvCell).join(',')];
-      CHAPTERS.forEach(x => {
+      const lines = [['Buoi', 'Tieu de', 'File HTML', 'Nhom', 'Trang thai', 'Ngay hoan thanh', 'Ma nguon mau', 'Ghi chu'].map(csvCell).join(',')];
+      LESSONS.forEach(x => {
         const ok = done.includes(x.n);
         lines.push([
           x.n, x.title, x.file, x.group,
           ok ? 'Đã học' : 'Chưa học',
           (ok && meta.doneAt && meta.doneAt[x.n]) ? fmtDate(meta.doneAt[x.n]) : '',
+          x.archive || '',
           notes[x.n] || ''
         ].map(csvCell).join(','));
       });
-      downloadBlob('\uFEFF' + lines.join('\r\n'), 'theo-doi-10-chuong-java-oop.csv', 'text/csv;charset=utf-8');
-      toast('Đã xuất theo-doi-10-chuong-java-oop.csv');
+      downloadBlob('\uFEFF' + lines.join('\r\n'), 'theo-doi-13-buoi-ltdd.csv', 'text/csv;charset=utf-8');
+      toast('Đã xuất theo-doi-13-buoi-ltdd.csv');
     }
 
     /* Diagnostics */
     async function runDiagnostics() {
       const msg = document.getElementById('diagMsg');
       const grid = document.getElementById('diagGrid');
-      const targets = ['index.html', 'dashboard.html', ...CHAPTERS.map(x => x.file)];
+      const targets = ['index.html', 'dashboard.html', ...LESSONS.map(x => x.file)];
       if (location.protocol === 'file:') {
         msg.className = 'callout';
         msg.innerHTML = 'Bạn đang mở bằng giao thức <span class="mono">file://</span> nên trình duyệt chặn <span class="mono">fetch()</span> kiểm tra tự động. Hãy mở qua <strong>GitHub Pages</strong> hoặc <strong>VS Code Live Server</strong> để chạy kiểm tra HTTP 200/404.';
@@ -1359,7 +1404,7 @@ footer a { font-weight: 600; }
         return;
       }
       msg.className = 'callout callout-info';
-      msg.textContent = `Đang kiểm tra ${targets.length} file...`;
+      msg.textContent = 'Đang kiểm tra 15 file...';
       grid.innerHTML = targets.map((t, i) => `<div class="diag-item" id="dg-${i}"><span class="mono">${esc(t)}</span><span class="pill pill-todo">...</span></div>`).join('');
       let okCount = 0;
       await Promise.all(targets.map(async (t, i) => {
