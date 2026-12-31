@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard tiến độ &amp; Quản lý 10 chương | Java 17 OOP</title>
+  <meta name="description" content="Dashboard theo dõi tiến độ học, ghi chú chương học, đồng hồ lớp học, trình xem trực tiếp chuong1-java-oop.html đến chuong10-capstone-project.html và kiểm tra liên kết GitHub Pages.">
+  <style>
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-alt: #edf2f9;
+  --surface-hover: #f7faff;
+  --text: #132033;
+  --text-soft: #36475e;
+  --muted: #5a6c84;
+  --border: #d7e1ee;
+  --border-strong: #bccadd;
+  --primary: #0b5ed7;
+  --primary-hover: #084ab0;
+  --primary-soft: #e7f1ff;
+  --teal: #078e67;
+  --teal-soft: #e4f6ef;
+  --indigo: #5b42d6;
+  --indigo-soft: #eeebff;
+  --amber: #b36b00;
+  --amber-soft: #fff3da;
+  --danger: #c62828;
+  --danger-soft: #fdecec;
+  --shadow-sm: 0 1px 2px rgba(15, 35, 65, 0.05), 0 4px 12px rgba(15, 35, 65, 0.04);
+  --shadow-md: 0 8px 28px rgba(15, 35, 65, 0.09);
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --hero-bg: linear-gradient(135deg, #063987 0%, #0b5ed7 50%, #078e67 100%);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1320;
+  --surface: #121d30;
+  --surface-alt: #18253d;
+  --surface-hover: #1d2d49;
+  --text: #edf3fb;
+  --text-soft: #c7d5e7;
+  --muted: #8ea2bd;
+  --border: #25354f;
+  --border-strong: #354a6b;
+  --primary: #4c95ff;
+  --primary-hover: #6aa7ff;
+  --primary-soft: rgba(76, 149, 255, 0.16);
+  --teal: #34d399;
+  --teal-soft: rgba(52, 211, 153, 0.15);
+  --indigo: #a796ff;
+  --indigo-soft: rgba(167, 150, 255, 0.16);
+  --amber: #f5b942;
+  --amber-soft: rgba(245, 185, 66, 0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --nav-bg: rgba(18, 29, 48, 0.88);
+  --hero-bg: linear-gradient(135deg, #071e46 0%, #0b4193 52%, #065b45 100%);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+
+/* Top Navbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: var(--text);
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.brand:hover { text-decoration: none; }
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--hero-bg);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(11, 94, 215, 0.25);
+}
+.brand-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-link {
+  padding: 7px 13px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-soft);
+  transition: background 0.15s, color 0.15s;
+}
+.nav-link:hover { background: var(--surface-alt); color: var(--text); text-decoration: none; }
+.nav-link.active { background: var(--primary-soft); color: var(--primary); }
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+.icon-btn:hover { background: var(--surface-alt); border-color: var(--border-strong); color: var(--text); }
+
+/* Hero */
+.hero {
+  background: var(--hero-bg);
+  color: #ffffff;
+  padding: 38px 20px 44px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 82% 20%, rgba(255,255,255,0.13) 0%, transparent 42%),
+                    radial-gradient(circle at 15% 85%, rgba(52,211,153,0.16) 0%, transparent 38%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.hero-sub {
+  margin: 0;
+  font-size: 16px;
+  max-width: 780px;
+  color: rgba(255, 255, 255, 0.92);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--primary);
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.12s, background 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--primary-hover); text-decoration: none; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
+.btn-white { background: #ffffff; color: #084ab0; box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
+.btn-white:hover { background: #f0f6ff; color: #063987; }
+.btn-glass { background: rgba(255,255,255,0.14); color: #ffffff; border-color: rgba(255,255,255,0.32); }
+.btn-glass:hover { background: rgba(255,255,255,0.24); }
+.btn-soft { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+.btn-soft:hover { background: var(--border); }
+.btn-teal { background: var(--teal); color: #ffffff; }
+.btn-teal:hover { filter: brightness(0.93); }
+.btn-danger { background: var(--danger); color: #ffffff; }
+.btn-danger:hover { filter: brightness(0.92); }
+.btn-outline { background: transparent; color: var(--primary); border-color: var(--border-strong); }
+.btn-outline:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+/* Container & Layout */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px 44px;
+}
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 30px 0 14px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.015em;
+}
+.section-head p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Cards & Stats */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 14px;
+  margin-top: -26px;
+  position: relative;
+  z-index: 2;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-label { font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-val { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.stat-note { font-size: 12.5px; color: var(--muted); }
+.progress-track {
+  height: 9px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--teal));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Pills / Badges */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill-g0 { background: var(--primary-soft); color: var(--primary); }
+.pill-g1 { background: var(--indigo-soft); color: var(--indigo); }
+.pill-g2 { background: var(--teal-soft); color: var(--teal); }
+.pill-done { background: var(--teal-soft); color: var(--teal); }
+.pill-todo { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
+.pill-warn { background: var(--amber-soft); color: var(--amber); }
+.pill-err { background: var(--danger-soft); color: var(--danger); }
+.mono {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: var(--surface-alt);
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+}
+
+/* Controls */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 18px 0 12px;
+}
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+.search-box svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.input, .select {
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--text);
+}
+.search-box .input { width: 100%; padding-left: 38px; }
+
+/* Alerts / Notes */
+.callout {
+  background: var(--amber-soft);
+  border: 1px solid rgba(179, 107, 0, 0.3);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--text);
+}
+.callout-info {
+  background: var(--primary-soft);
+  border-color: rgba(11, 94, 215, 0.25);
+}
+.callout-ok {
+  background: var(--teal-soft);
+  border-color: rgba(7, 142, 103, 0.28);
+}
+
+/* Overview Donut & Groups */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+@media (max-width: 880px) {
+  .overview-grid { grid-template-columns: 1fr; }
+}
+.donut-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+.donut-wrap {
+  position: relative;
+  width: 158px;
+  height: 158px;
+}
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.donut-pct { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; }
+.donut-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.grp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.grp-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+.grp-card.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+.grp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.grp-pct { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.grp-bar { height: 8px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin: 9px 0 6px; }
+.grp-bar > i { display: block; height: 100%; width: 0%; transition: width 0.35s; }
+
+/* Timer + Quick Actions */
+.utility-row {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+@media (max-width: 880px) { .utility-row { grid-template-columns: 1fr; } }
+.timer-display {
+  font-family: var(--mono);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.timer-display.ended { color: var(--danger); }
+.timer-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+/* Inline Viewer Panel */
+.viewer-card {
+  padding: 0;
+  overflow: hidden;
+  display: none;
+  margin-top: 16px;
+}
+.viewer-card.open { display: block; }
+.viewer-bar {
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.viewer-frame {
+  width: 100%;
+  height: 620px;
+  border: 0;
+  display: block;
+  background: #fff;
+}
+
+/* Table */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+}
+table { width: 100%; border-collapse: collapse; min-width: 780px; }
+th, td {
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  font-size: 13.5px;
+}
+th {
+  background: var(--surface-alt);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--surface-hover); }
+
+/* Status toggle button */
+.status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: var(--surface-alt);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.status-btn.done {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-color: rgba(7, 142, 103, 0.35);
+}
+.note-input {
+  width: 100%;
+  min-width: 170px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--text);
+  resize: vertical;
+  min-height: 36px;
+}
+.note-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 2px var(--primary-soft); }
+.ts-meta { font-size: 11px; color: var(--muted); margin-top: 4px; display: block; }
+.diag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.diag-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-alt);
+  font-size: 12px;
+}
+
+/* Custom Confirm Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(8, 16, 30, 0.68);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.confirm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+}
+.confirm-card h3 { margin: 0 0 8px; font-size: 18px; }
+.confirm-card p { margin: 0 0 18px; font-size: 14px; color: var(--text-soft); }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 300;
+  background: #132033;
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.22s, transform 0.22s;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 20px;
+  font-size: 13px;
+  text-align: center;
+}
+footer a { font-weight: 600; }
+
+/* Responsive */
+@media (max-width: 720px) {
+  .hero { padding: 28px 16px 36px; }
+  .wrap { padding: 18px 14px 36px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); margin-top: -18px; }
+  .stat-val { font-size: 24px; }
+  .topbar-inner { padding: 10px 14px; }
+}
+@media print {
+  .topbar, .hero-actions, .toolbar, .no-print, .modal-backdrop, .toast { display: none !important; }
+  .hero { background: none !important; color: #000 !important; padding: 10px 0 !important; }
+  .hero-sub, .hero-badge { color: #333 !important; border-color: #999 !important; }
+  .card, .stat-card, .table-wrap { box-shadow: none !important; border-color: #ccc !important; }
+  .stats-grid { margin-top: 8px !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+        <span>
+          Java 17 OOP
+          <span class="brand-sub">Dashboard tiến độ &amp; Giảng dạy</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a class="nav-link" href="index.html">Trang chủ</a>
+        <a class="nav-link active" href="dashboard.html" aria-current="page">Dashboard</a>
+        <a class="nav-link" href="#manage">Quản lý chương</a>
+        <a class="nav-link" href="#diagnostics">Kiểm tra file</a>
+        <button class="icon-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Đổi giao diện sáng tối">&#9790; Tối</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">&#9679; ĐỒNG BỘ TỰ ĐỘNG VỚI index.html · localStorage</div>
+      <h1>Dashboard tiến độ học &amp; giảng dạy</h1>
+      <p class="hero-sub">
+        Theo dõi toàn bộ 10 chương <strong>Lập trình Hướng đối tượng với Java (Java 17)</strong> (<span style="font-family:var(--mono);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px">chuong1-java-oop.html</span> →
+        <span style="font-family:var(--mono);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px">chuong10-capstone-project.html</span>),
+        ghi chú trực tiếp từng chương, xem bài giảng ngay trong Dashboard và sao lưu JSON/CSV.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-white" href="index.html">← Về trang chủ (index.html)</a>
+        <a class="btn btn-glass" id="nextBtn" href="chuong1-java-oop.html" onclick="markOpened(nextLesson().n)">Chương tiếp theo</a>
+        <button class="btn btn-glass" type="button" onclick="loadViewer(nextLesson().n, true)">Mở trình xem trực tiếp</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="stats-grid" aria-label="Chỉ số tổng quan">
+      <div class="stat-card">
+        <span class="stat-label">Tổng số chương</span>
+        <span class="stat-val">10</span>
+        <span class="stat-note">4 phần chuẩn LMS mỗi chương</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Đã hoàn thành</span>
+        <span class="stat-val" id="doneCount" style="color:var(--teal)">0</span>
+        <span class="stat-note" id="todoCountNote">10 chương chưa học</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Còn lại</span>
+        <span class="stat-val" id="todoCount" style="color:var(--amber)">10</span>
+        <span class="stat-note">Gồm lý thuyết, Live Demo &amp; 9 bài tập</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Ghi chú đã lưu</span>
+        <span class="stat-val" id="notesCount">0</span>
+        <span class="stat-note">Lưu cục bộ trên trình duyệt này</span>
+      </div>
+    </section>
+
+    <section class="overview-grid" aria-label="Biểu đồ tiến độ">
+      <div class="card donut-card">
+        <div class="donut-wrap">
+          <svg width="158" height="158" viewBox="0 0 158 158" aria-label="Biểu đồ phần trăm hoàn thành">
+            <circle cx="79" cy="79" r="64" fill="none" stroke="var(--surface-alt)" stroke-width="14"/>
+            <circle id="donutArc" cx="79" cy="79" r="64" fill="none" stroke="url(#gradProg)" stroke-width="14" stroke-linecap="round"
+              stroke-dasharray="402.12" stroke-dashoffset="402.12" transform="rotate(-90 79 79)" style="transition:stroke-dashoffset 0.4s ease"/>
+            <defs>
+              <linearGradient id="gradProg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0b5ed7"/>
+                <stop offset="100%" stop-color="#078e67"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="donut-center">
+            <span class="donut-pct" id="percent">0%</span>
+            <span class="donut-sub" id="donutFraction">0 / 10 chương</span>
+          </div>
+        </div>
+        <div class="progress-track" style="width:100%"><div class="progress-fill" id="mainBar"></div></div>
+        <span class="stat-note" id="goalMsg">Chọn chương đầu tiên để bắt đầu!</span>
+      </div>
+
+      <div class="groups-grid" id="groupsGrid"></div>
+    </section>
+
+    <!-- Utility Row: Classroom Timer + Backup/Restore -->
+    <section class="utility-row no-print">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <div class="stat-label">Đồng hồ lớp học / Thực hành</div>
+            <div class="timer-display" id="timerDisplay">45:00</div>
+          </div>
+          <div class="timer-controls">
+            <button class="btn btn-soft btn-sm" type="button" onclick="setTimerMin(15)">15p</button>
+            <button class="btn btn-soft btn-sm" type="button" onclick="setTimerMin(30)">30p</button>
+            <button class="btn btn-soft btn-sm" type="button" onclick="setTimerMin(45)">45p</button>
+            <button class="btn btn-soft btn-sm" type="button" onclick="setTimerMin(90)">90p</button>
+          </div>
+        </div>
+        <div class="timer-controls" style="margin-top:10px">
+          <button class="btn btn-teal btn-sm" id="timerStartBtn" type="button" onclick="toggleTimer()">Bắt đầu</button>
+          <button class="btn btn-soft btn-sm" type="button" onclick="resetTimer()">Đặt lại</button>
+          <span id="timerStatus" style="font-size:12.5px;color:var(--muted);margin-left:4px">Sẵn sàng (gợi ý: 45p thực hành + 15p nhận xét)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stat-label" style="margin-bottom:8px">Sao lưu, xuất dữ liệu &amp; thao tác nhanh</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-teal btn-sm" type="button" onclick="markAll(true)">Đánh dấu tất cả</button>
+          <button class="btn btn-danger btn-sm" type="button" onclick="openResetModal()">Đặt lại tiến độ</button>
+          <button class="btn btn-outline btn-sm" type="button" onclick="exportJSON()">Xuất JSON</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer">
+            Nhập JSON
+            <input type="file" accept=".json,application/json" style="display:none" onchange="importJSON(this.files[0]);this.value=''">
+          </label>
+          <button class="btn btn-soft btn-sm" type="button" onclick="exportCSV()">Xuất CSV (Excel)</button>
+          <button class="btn btn-soft btn-sm" type="button" onclick="window.print()">In báo cáo</button>
+        </div>
+        <p style="margin:9px 0 0;font-size:12.5px;color:var(--muted)">
+          Mẹo: Xuất file JSON để mang tiến độ &amp; ghi chú sang máy phòng lab, MacBook hoặc iPad.
+        </p>
+      </div>
+    </section>
+
+    <!-- Inline Lecture Viewer -->
+    <section class="card viewer-card no-print" id="viewerCard">
+      <div class="viewer-bar">
+        <div style="font-weight:700;font-size:14px" id="viewerTitle">Đang xem: Chương 1</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <button class="btn btn-soft btn-sm" type="button" onclick="stepViewer(-1)">← Trước</button>
+          <select class="select" id="viewerSelect" style="padding:6px 8px;font-size:13px" onchange="loadViewer(Number(this.value), false)" aria-label="Chọn chương để xem"></select>
+          <button class="btn btn-soft btn-sm" type="button" onclick="stepViewer(1)">Sau →</button>
+          <button class="btn btn-teal btn-sm" id="viewerDoneBtn" type="button" onclick="toggleViewerDone()">Đánh dấu đã học</button>
+          <a class="btn btn-sm" id="viewerTabLink" href="chuong1-java-oop.html" target="_blank" rel="noopener">Tab mới ↗</a>
+          <button class="btn btn-danger btn-sm" type="button" onclick="closeViewer()">Ẩn khung xem</button>
+        </div>
+      </div>
+      <iframe class="viewer-frame" id="viewerFrame" title="Khung xem trực tiếp bài giảng"></iframe>
+    </section>
+
+    <!-- Management Table -->
+    <div class="section-head" id="manage">
+      <div>
+        <h2>Bảng quản lý 10 chương học</h2>
+        <p>Nhấp vào trạng thái để chuyển Đã học/Chưa học, hoặc nhập ghi chú giảng dạy/ôn tập ngay trên bảng.</p>
+      </div>
+    </div>
+
+    <div class="toolbar no-print">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input class="input" id="search" type="search" placeholder="Tìm theo tên chương, file, từ khóa (Stream, Encapsulation, File...) hoặc ghi chú..." oninput="renderTable()">
+      </div>
+      <select class="select" id="groupFilter" onchange="renderTable()" aria-label="Lọc nhóm">
+        <option value="-1">Tất cả nhóm (3)</option>
+      </select>
+      <select class="select" id="statusFilter" onchange="renderTable()" aria-label="Lọc trạng thái">
+        <option value="all">Tất cả trạng thái</option>
+        <option value="todo">Chưa học</option>
+        <option value="done">Đã học</option>
+      </select>
+      <select class="select" id="sortBy" onchange="renderTable()" aria-label="Sắp xếp">
+        <option value="n-asc">Chương: 1 → 10</option>
+        <option value="n-desc">Chương: 10 → 1</option>
+        <option value="todo-first">Ưu tiên chưa học</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Chương</th>
+            <th>Tên chương &amp; từ khóa</th>
+            <th>File HTML</th>
+            <th>Nhóm</th>
+            <th>Trạng thái</th>
+            <th>Ghi chú (tự động lưu)</th>
+            <th class="no-print">Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Link Diagnostics -->
+    <div class="section-head" id="diagnostics">
+      <div>
+        <h2>Kiểm tra trạng thái file (Chống lỗi 404 GitHub Pages)</h2>
+        <p>Tự động kiểm tra <span class="mono">index.html</span>, <span class="mono">dashboard.html</span> và 10 file <span class="mono">chuong1-java-oop.html</span> → <span class="mono">chuong10-capstone-project.html</span>.</p>
+      </div>
+      <button class="btn btn-outline btn-sm no-print" type="button" onclick="runDiagnostics()">Kiểm tra tất cả liên kết</button>
+    </div>
+    <div class="card">
+      <div id="diagMsg" class="callout callout-info" style="margin:0">
+        Nhấn <strong>Kiểm tra tất cả liên kết</strong> để rà soát mã phản hồi HTTP. Chức năng này hoạt động khi chạy qua <strong>GitHub Pages / HTTP server / VS Code Live Server</strong>.
+      </div>
+      <div class="diag-grid" id="diagGrid"></div>
+    </div>
+
+    <div class="callout" style="margin-top:18px">
+      <strong>Checklist triển khai sạch lên GitHub Pages:</strong>
+      Giữ đúng tên file chữ thường <span class="mono">index.html</span>, <span class="mono">dashboard.html</span> và 10 file <span class="mono">chuong1-java-oop.html</span> … <span class="mono">chuong10-capstone-project.html</span> nằm <strong>cùng một thư mục</strong> trước khi push lên GitHub (do GitHub Pages chạy trên Linux có phân biệt chữ hoa/thường).
+    </div>
+  </main>
+
+  <footer>
+    Dashboard tiến độ · <a href="index.html">index.html</a> &amp; <a href="dashboard.html">dashboard.html</a> · Lập trình Hướng đối tượng với Java (Java 17)
+  </footer>
+
+  <!-- Custom Reset Modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" onclick="if(event.target===this) closeResetModal()">
+    <div class="confirm-card">
+      <h3 id="resetModalTitle">Đặt lại toàn bộ tiến độ?</h3>
+      <p>Thao tác này sẽ chuyển tất cả 10 chương về trạng thái <strong>Chưa học</strong>. Các ghi chú của bạn vẫn được giữ nguyên.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-soft btn-sm" type="button" onclick="closeResetModal()">Hủy</button>
+        <button class="btn btn-danger btn-sm" type="button" onclick="confirmResetProgress()">Xác nhận đặt lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CHAPTERS = [
+      { n: 1, file: 'chuong1-java-oop.html', title: 'Tổng quan về Java OOP', group: 'Nền tảng OOP', groupId: 0, desc: 'Lập trình hướng đối tượng, Class & Object, Thuộc tính & Phương thức, Constructor, this & static.', tags: ['OOP', 'Class & Object', 'Constructor', 'this & static'] },
+      { n: 2, file: 'chuong2-encapsulation.html', title: 'Đóng gói (Encapsulation)', group: 'Nền tảng OOP', groupId: 0, desc: 'Encapsulation, Access Modifier, Getter & Setter, Kiểm tra dữ liệu (Validation) và bảo vệ trạng thái đối tượng.', tags: ['Encapsulation', 'Access Modifier', 'Getter/Setter', 'Validation'] },
+      { n: 3, file: 'chuong3-inheritance.html', title: 'Kế thừa (Inheritance)', group: 'Nền tảng OOP', groupId: 0, desc: 'Inheritance, từ khóa extends, super, Method Overriding và quan hệ IS-A.', tags: ['Inheritance', 'extends', 'super', 'Overriding', 'IS-A'] },
+      { n: 4, file: 'chuong4-polymorphism.html', title: 'Đa hình (Polymorphism)', group: 'Nền tảng OOP', groupId: 0, desc: 'Polymorphism, Method Overloading, Method Overriding, Upcasting/Downcasting và Dynamic Method Dispatch.', tags: ['Polymorphism', 'Overloading', 'Overriding', 'Downcasting'] },
+      { n: 5, file: 'chuong5-abstraction.html', title: 'Trừu tượng (Abstraction)', group: 'Nền tảng OOP', groupId: 0, desc: 'Abstract Class, Abstract Method, Interface, implements và so sánh Abstract Class vs Interface.', tags: ['Abstract Class', 'Interface', 'implements', 'So sánh'] },
+      { n: 6, file: 'chuong6-exception-handling.html', title: 'Xử lý ngoại lệ (Exception Handling)', group: 'Nâng cao & API', groupId: 1, desc: 'Exception, try-catch-finally, throw và throws, Custom Exception và try-with-resources.', tags: ['Exception', 'try-catch', 'Custom Exception', 'try-with-resources'] },
+      { n: 7, file: 'chuong7-collections-generic.html', title: 'Collections và Generic', group: 'Nâng cao & API', groupId: 1, desc: 'ArrayList, LinkedList, HashSet, HashMap, Generic Class/Method, Comparable và Comparator.', tags: ['ArrayList', 'HashSet', 'HashMap', 'Generic', 'Comparable'] },
+      { n: 8, file: 'chuong8-lambda-stream.html', title: 'Lambda và Stream API', group: 'Nâng cao & API', groupId: 1, desc: 'Functional Interface, Lambda Expression, Method Reference, Stream API, filter/map/sorted, collect & groupingBy.', tags: ['Functional Interface', 'Lambda', 'Stream API', 'groupingBy'] },
+      { n: 9, file: 'chuong9-file-io.html', title: 'Lập trình với File (File I/O)', group: 'Nâng cao & API', groupId: 1, desc: 'File và Path, Đọc/ghi file, BufferedReader/Writer, Files API và xử lý lỗi I/O.', tags: ['File & Path', 'BufferedReader', 'BufferedWriter', 'Files API'] },
+      { n: 10, file: 'chuong10-capstone-project.html', title: 'Dự án tổng hợp', group: 'Dự án tổng hợp', groupId: 2, desc: 'Xây dựng hệ thống Quản lý Sinh viên hoàn chỉnh bằng Java OOP kết hợp kiến thức từ Chương 1 đến Chương 9.', tags: ['Capstone', 'Quản lý Sinh viên', 'Kiến trúc phân tầng', 'Java 17'] }
+    ];
+
+    const GROUPS = [
+      { id: 0, name: 'Nền tảng OOP', range: 'Chương 1–5', desc: 'Class/Object, Encapsulation, Inheritance, Polymorphism và Abstraction.', color: '#0b5ed7' },
+      { id: 1, name: 'Nâng cao & API', range: 'Chương 6–9', desc: 'Exception Handling, Collections & Generic, Lambda/Stream API và File I/O.', color: '#5b42d6' },
+      { id: 2, name: 'Dự án tổng hợp', range: 'Chương 10', desc: 'Hệ thống Quản lý Sinh viên tích hợp toàn bộ kiến thức Java 17 OOP.', color: '#078e67' }
+    ];
+
+    const TOTAL = CHAPTERS.length;
+    const KEY_PROGRESS = 'java17_oop_completed_chapters';
+    const KEY_NOTES = 'java17_oop_notes_v1';
+    const KEY_META = 'java17_oop_meta_v1';
+    const KEY_THEME = 'java17_oop_theme';
+
+    function storageGet(k, fallback) {
+      try {
+        const raw = localStorage.getItem(k);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function storageSet(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    }
+    function getDone() {
+      const arr = storageGet(KEY_PROGRESS, []);
+      return Array.isArray(arr) ? arr.map(Number).filter(n => n >= 1 && n <= TOTAL) : [];
+    }
+    function setDone(arr) {
+      const uniq = [...new Set(arr.map(Number).filter(n => n >= 1 && n <= TOTAL))].sort((a, b) => a - b);
+      storageSet(KEY_PROGRESS, uniq);
+      return uniq;
+    }
+    function getNotes() {
+      const o = storageGet(KEY_NOTES, {});
+      return (o && typeof o === 'object') ? o : {};
+    }
+    function saveNote(n, text) {
+      const notes = getNotes();
+      if (text && text.trim()) notes[n] = text.trim();
+      else delete notes[n];
+      storageSet(KEY_NOTES, notes);
+    }
+    function getMeta() {
+      const o = storageGet(KEY_META, { lastOpened: null, doneAt: {} });
+      if (!o || typeof o !== 'object') return { lastOpened: null, doneAt: {} };
+      if (!o.doneAt || typeof o.doneAt !== 'object') o.doneAt = {};
+      return o;
+    }
+    function markOpened(n) {
+      const meta = getMeta();
+      meta.lastOpened = { n: Number(n), at: new Date().toISOString() };
+      storageSet(KEY_META, meta);
+    }
+    function toggleDone(n, checked) {
+      n = Number(n);
+      const done = getDone();
+      const meta = getMeta();
+      let next;
+      if (checked) {
+        next = [...new Set([...done, n])];
+        meta.doneAt[n] = new Date().toISOString();
+      } else {
+        next = done.filter(x => x !== n);
+        delete meta.doneAt[n];
+      }
+      storageSet(KEY_META, meta);
+      setDone(next);
+    }
+    function nextLesson() {
+      const d = getDone();
+      return CHAPTERS.find(x => !d.includes(x.n)) || CHAPTERS[0];
+    }
+    function norm(s) {
+      return String(s || '')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase();
+    }
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    function fmtDate(iso) {
+      if (!iso) return '';
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
+               ' ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      } catch (e) { return ''; }
+    }
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.innerHTML = t === 'dark' ? '&#9788; Sáng' : '&#9790; Tối';
+    }
+    function initTheme() {
+      let saved = 'light';
+      try { saved = localStorage.getItem(KEY_THEME) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+      applyTheme(saved);
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(KEY_THEME, next); } catch (e) {}
+      applyTheme(next);
+    }
+    window.addEventListener('storage', (e) => {
+      if ([KEY_PROGRESS, KEY_NOTES, KEY_META, KEY_THEME].includes(e.key)) {
+        if (e.key === KEY_THEME) applyTheme(e.newValue || 'light');
+        render();
+      }
+    });
+
+    const CIRC = 2 * Math.PI * 64; // 402.12
+    let viewerNum = 1;
+    let timerSeconds = 45 * 60;
+    let timerBaseSeconds = 45 * 60;
+    let timerInterval = null;
+
+    function initSelectors() {
+      const gf = document.getElementById('groupFilter');
+      gf.innerHTML = `<option value="-1">Tất cả nhóm (${GROUPS.length})</option>` +
+        GROUPS.map(g => `<option value="${g.id}">${esc(g.name)} (${esc(g.range)})</option>`).join('');
+      const vs = document.getElementById('viewerSelect');
+      vs.innerHTML = CHAPTERS.map(x => `<option value="${x.n}">Chương ${x.n} - ${esc(x.file)}</option>`).join('');
+    }
+
+    function renderOverview() {
+      const d = getDone();
+      const notes = getNotes();
+      const nCount = Object.keys(notes).length;
+      const pct = Math.round((d.length / TOTAL) * 100);
+      const todo = TOTAL - d.length;
+
+      document.getElementById('doneCount').textContent = d.length;
+      document.getElementById('todoCount').textContent = todo;
+      document.getElementById('todoCountNote').textContent = todo === 0 ? 'Đã hoàn tất 100%!' : `${todo} chương chưa học`;
+      document.getElementById('notesCount').textContent = nCount;
+      document.getElementById('percent').textContent = pct + '%';
+      document.getElementById('donutFraction').textContent = `${d.length} / ${TOTAL} chương`;
+      document.getElementById('mainBar').style.width = pct + '%';
+      document.getElementById('donutArc').style.strokeDashoffset = (CIRC * (1 - d.length / TOTAL)).toFixed(2);
+
+      const goal = document.getElementById('goalMsg');
+      if (d.length === 0) goal.textContent = 'Chọn chương đầu tiên để bắt đầu!';
+      else if (d.length < 5) goal.textContent = 'Khởi đầu tốt! Tiếp tục hoàn thiện nền tảng OOP.';
+      else if (d.length < 9) goal.textContent = 'Đã qua phần cốt lõi OOP, sẵn sàng bứt phá API!';
+      else if (d.length < TOTAL) goal.textContent = `Chỉ còn ${todo} chương nữa là hoàn tất học phần!`;
+      else goal.textContent = `Xuất sắc! Bạn đã hoàn thành đủ ${TOTAL}/${TOTAL} chương.`;
+
+      const nxt = nextLesson();
+      const nb = document.getElementById('nextBtn');
+      nb.href = nxt.file;
+      nb.textContent = d.length >= TOTAL ? 'Ôn lại Chương 1' : `Chương tiếp theo: C${nxt.n}`;
+
+      const curG = Number(document.getElementById('groupFilter').value);
+      const gg = document.getElementById('groupsGrid');
+      gg.innerHTML = GROUPS.map(g => {
+        const list = CHAPTERS.filter(x => x.groupId === g.id);
+        const cnt = list.filter(x => d.includes(x.n)).length;
+        const gp = Math.round((cnt / list.length) * 100);
+        return `
+          <div class="grp-card ${curG === g.id ? 'active' : ''}" role="button" tabindex="0"
+               onclick="filterByGroupCard(${g.id})"
+               onkeydown="if(event.key==='Enter'||event.key===' ') filterByGroupCard(${g.id})">
+            <div class="grp-top">
+              <span class="pill pill-g${g.id}">${esc(g.range)}</span>
+              <span class="grp-pct" style="color:${g.color}">${gp}%</span>
+            </div>
+            <div style="font-weight:700;font-size:15px;margin-top:8px">${esc(g.name)}</div>
+            <p style="margin:4px 0 0;font-size:12.5px;color:var(--muted)">${esc(g.desc)}</p>
+            <div class="grp-bar"><i style="width:${gp}%;background:${g.color}"></i></div>
+            <div style="font-size:12.5px;color:var(--muted)">${cnt} / ${list.length} chương hoàn thành</div>
+          </div>`;
+      }).join('');
+    }
+
+    function filterByGroupCard(gid) {
+      const gf = document.getElementById('groupFilter');
+      gf.value = Number(gf.value) === gid ? '-1' : String(gid);
+      renderOverview();
+      renderTable();
+      document.getElementById('manage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderTable() {
+      const done = getDone();
+      const notes = getNotes();
+      const meta = getMeta();
+      const q = norm(document.getElementById('search').value.trim());
+      const gf = Number(document.getElementById('groupFilter').value);
+      const sf = document.getElementById('statusFilter').value;
+      const sb = document.getElementById('sortBy').value;
+
+      let rows = CHAPTERS.filter(x => {
+        const ok = done.includes(x.n);
+        if (gf !== -1 && x.groupId !== gf) return false;
+        if (sf === 'done' && !ok) return false;
+        if (sf === 'todo' && ok) return false;
+        if (!q) return true;
+        const hay = norm(`chuong ${x.n} ${x.title} ${x.desc} ${x.file} ${x.group} ${x.tags.join(' ')} ${notes[x.n] || ''}`);
+        return hay.includes(q);
+      });
+
+      rows.sort((a, b) => {
+        if (sb === 'n-desc') return b.n - a.n;
+        if (sb === 'todo-first') return (done.includes(a.n) - done.includes(b.n)) || (a.n - b.n);
+        return a.n - b.n;
+      });
+
+      const body = document.getElementById('tableBody');
+      if (!rows.length) {
+        body.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--muted)">Không có chương học nào khớp bộ lọc.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = rows.map(x => {
+        const ok = done.includes(x.n);
+        const dt = meta.doneAt && meta.doneAt[x.n] ? fmtDate(meta.doneAt[x.n]) : '';
+        return `
+          <tr>
+            <td><strong style="font-size:15px">${String(x.n).padStart(2, '0')}</strong></td>
+            <td style="min-width:220px">
+              <div style="font-weight:700">${esc(x.title)}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px">${esc(x.tags.join(' · '))}</div>
+            </td>
+            <td style="white-space:nowrap">
+              <a class="mono" href="${esc(x.file)}" onclick="markOpened(${x.n})">${esc(x.file)}</a>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:4px">A. Lý thuyết · B. Demo · C. 9 BT · D. KT</div>
+            </td>
+            <td><span class="pill pill-g${x.groupId}">${esc(x.group)}</span></td>
+            <td>
+              <button type="button" class="status-btn ${ok ? 'done' : ''}" onclick="onToggleRow(${x.n})">
+                ${ok ? '&#10003; Đã học' : 'Chưa học'}
+              </button>
+              ${dt ? `<span class="ts-meta">${dt}</span>` : ''}
+            </td>
+            <td>
+              <textarea class="note-input" rows="2" placeholder="Ghi chú chương ${x.n}..." oninput="onNoteInput(${x.n}, this.value)">${esc(notes[x.n] || '')}</textarea>
+            </td>
+            <td class="no-print" style="white-space:nowrap">
+              <div style="display:flex;flex-direction:column;gap:5px">
+                <button class="btn btn-soft btn-sm" type="button" onclick="loadViewer(${x.n}, true)">Xem tại đây</button>
+                <a class="btn btn-sm" href="${esc(x.file)}" onclick="markOpened(${x.n})">Mở bài</a>
+                <a class="btn btn-outline btn-sm" href="${esc(x.file)}" target="_blank" rel="noopener" onclick="markOpened(${x.n})">Tab mới ↗</a>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function onToggleRow(n) {
+      const ok = getDone().includes(n);
+      toggleDone(n, !ok);
+      render();
+      syncViewerDoneBtn();
+      toast(!ok ? `Đã đánh dấu hoàn thành Chương ${n}` : `Đã chuyển Chương ${n} về chưa học`);
+    }
+
+    let noteTimer = null;
+    function onNoteInput(n, val) {
+      saveNote(n, val);
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => {
+        document.getElementById('notesCount').textContent = Object.keys(getNotes()).length;
+      }, 200);
+    }
+
+    function markAll(flag) {
+      const meta = getMeta();
+      if (flag) {
+        const now = new Date().toISOString();
+        CHAPTERS.forEach(x => { if (!meta.doneAt[x.n]) meta.doneAt[x.n] = now; });
+        storageSet(KEY_META, meta);
+        setDone(CHAPTERS.map(x => x.n));
+        toast(`Đã đánh dấu hoàn thành cả ${TOTAL} chương!`);
+      } else {
+        meta.doneAt = {};
+        storageSet(KEY_META, meta);
+        setDone([]);
+        toast(`Đã đặt lại tiến độ về 0/${TOTAL}.`);
+      }
+      render();
+      syncViewerDoneBtn();
+    }
+
+    function openResetModal() {
+      document.getElementById('resetModal').classList.add('open');
+    }
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.remove('open');
+    }
+    function confirmResetProgress() {
+      closeResetModal();
+      markAll(false);
+    }
+
+    /* Inline Viewer */
+    function loadViewer(n, scroll) {
+      const it = CHAPTERS.find(x => x.n === Number(n)) || CHAPTERS[0];
+      viewerNum = it.n;
+      markOpened(it.n);
+      const card = document.getElementById('viewerCard');
+      card.classList.add('open');
+      document.getElementById('viewerTitle').textContent = `Chương ${it.n}: ${it.title} (${it.file})`;
+      document.getElementById('viewerFrame').src = it.file;
+      document.getElementById('viewerSelect').value = String(it.n);
+      document.getElementById('viewerTabLink').href = it.file;
+      syncViewerDoneBtn();
+      if (scroll) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function stepViewer(d) {
+      let next = viewerNum + d;
+      if (next < 1) next = TOTAL;
+      if (next > TOTAL) next = 1;
+      loadViewer(next, false);
+    }
+    function syncViewerDoneBtn() {
+      const ok = getDone().includes(viewerNum);
+      const b = document.getElementById('viewerDoneBtn');
+      if (!b) return;
+      b.textContent = ok ? '✓ Đã học' : 'Đánh dấu đã học';
+      b.className = ok ? 'btn btn-soft btn-sm' : 'btn btn-teal btn-sm';
+    }
+    function toggleViewerDone() {
+      onToggleRow(viewerNum);
+    }
+    function closeViewer() {
+      document.getElementById('viewerCard').classList.remove('open');
+      document.getElementById('viewerFrame').src = 'about:blank';
+    }
+
+    /* Timer */
+    function fmtTimer(s) {
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+    function updateTimerUI() {
+      const el = document.getElementById('timerDisplay');
+      el.textContent = fmtTimer(timerSeconds);
+      el.classList.toggle('ended', timerSeconds === 0);
+    }
+    function setTimerMin(min) {
+      clearInterval(timerInterval); timerInterval = null;
+      timerBaseSeconds = min * 60;
+      timerSeconds = timerBaseSeconds;
+      document.getElementById('timerStartBtn').textContent = 'Bắt đầu';
+      document.getElementById('timerStatus').textContent = `Đã đặt ${min} phút`;
+      updateTimerUI();
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      const st = document.getElementById('timerStatus');
+      if (timerInterval) {
+        clearInterval(timerInterval); timerInterval = null;
+        btn.textContent = 'Tiếp tục';
+        st.textContent = 'Đã tạm dừng';
+        return;
+      }
+      if (timerSeconds <= 0) timerSeconds = timerBaseSeconds;
+      btn.textContent = 'Tạm dừng';
+      st.textContent = 'Đang đếm ngược...';
+      timerInterval = setInterval(() => {
+        timerSeconds = Math.max(0, timerSeconds - 1);
+        updateTimerUI();
+        if (timerSeconds === 0) {
+          clearInterval(timerInterval); timerInterval = null;
+          btn.textContent = 'Bắt đầu';
+          st.textContent = 'Hết giờ!';
+          toast('Đồng hồ lớp học đã hết giờ!');
+        }
+      }, 1000);
+    }
+    function resetTimer() {
+      clearInterval(timerInterval); timerInterval = null;
+      timerSeconds = timerBaseSeconds;
+      document.getElementById('timerStartBtn').textContent = 'Bắt đầu';
+      document.getElementById('timerStatus').textContent = 'Đã đặt lại';
+      updateTimerUI();
+    }
+
+    /* Export / Import */
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+    function exportJSON() {
+      const payload = {
+        app: 'java17-oop-10-chapters',
+        exportedAt: new Date().toISOString(),
+        progress: getDone(),
+        notes: getNotes(),
+        meta: getMeta(),
+      };
+      downloadBlob(JSON.stringify(payload, null, 2), 'java17-oop-progress-backup.json', 'application/json;charset=utf-8');
+      toast('Đã xuất java17-oop-progress-backup.json');
+    }
+    function importJSON(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          if (Array.isArray(data.progress)) setDone(data.progress);
+          if (data.notes && typeof data.notes === 'object') storageSet(KEY_NOTES, data.notes);
+          if (data.meta && typeof data.meta === 'object') storageSet(KEY_META, data.meta);
+          render();
+          toast('Đã nhập tiến độ & ghi chú thành công!');
+        } catch (e) {
+          toast('File JSON không hợp lệ.');
+        }
+      };
+      reader.readAsText(file);
+    }
+    function csvCell(v) {
+      return '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    }
+    function exportCSV() {
+      const done = getDone();
+      const notes = getNotes();
+      const meta = getMeta();
+      const lines = [['Chuong', 'Tieu de', 'File HTML', 'Nhom', 'Trang thai', 'Ngay hoan thanh', 'Ghi chu'].map(csvCell).join(',')];
+      CHAPTERS.forEach(x => {
+        const ok = done.includes(x.n);
+        lines.push([
+          x.n, x.title, x.file, x.group,
+          ok ? 'Đã học' : 'Chưa học',
+          (ok && meta.doneAt && meta.doneAt[x.n]) ? fmtDate(meta.doneAt[x.n]) : '',
+          notes[x.n] || ''
+        ].map(csvCell).join(','));
+      });
+      downloadBlob('\uFEFF' + lines.join('\r\n'), 'theo-doi-10-chuong-java-oop.csv', 'text/csv;charset=utf-8');
+      toast('Đã xuất theo-doi-10-chuong-java-oop.csv');
+    }
+
+    /* Diagnostics */
+    async function runDiagnostics() {
+      const msg = document.getElementById('diagMsg');
+      const grid = document.getElementById('diagGrid');
+      const targets = ['index.html', 'dashboard.html', ...CHAPTERS.map(x => x.file)];
+      if (location.protocol === 'file:') {
+        msg.className = 'callout';
+        msg.innerHTML = 'Bạn đang mở bằng giao thức <span class="mono">file://</span> nên trình duyệt chặn <span class="mono">fetch()</span> kiểm tra tự động. Hãy mở qua <strong>GitHub Pages</strong> hoặc <strong>VS Code Live Server</strong> để chạy kiểm tra HTTP 200/404.';
+        grid.innerHTML = targets.map(t => `<div class="diag-item"><span class="mono">${esc(t)}</span><span class="pill pill-todo">Local</span></div>`).join('');
+        return;
+      }
+      msg.className = 'callout callout-info';
+      msg.textContent = `Đang kiểm tra ${targets.length} file...`;
+      grid.innerHTML = targets.map((t, i) => `<div class="diag-item" id="dg-${i}"><span class="mono">${esc(t)}</span><span class="pill pill-todo">...</span></div>`).join('');
+      let okCount = 0;
+      await Promise.all(targets.map(async (t, i) => {
+        const row = document.getElementById('dg-' + i);
+        try {
+          const res = await fetch(t, { method: 'HEAD', cache: 'no-store' });
+          if (res.ok) {
+            okCount++;
+            row.innerHTML = `<span class="mono">${esc(t)}</span><span class="pill pill-done">${res.status} OK</span>`;
+          } else {
+            row.innerHTML = `<span class="mono">${esc(t)}</span><span class="pill pill-err">${res.status}</span>`;
+          }
+        } catch (e) {
+          row.innerHTML = `<span class="mono">${esc(t)}</span><span class="pill pill-err">Lỗi</span>`;
+        }
+      }));
+      if (okCount === targets.length) {
+        msg.className = 'callout callout-ok';
+        msg.innerHTML = `<strong>Tuyệt vời!</strong> Cả <strong>${okCount}/${targets.length}</strong> file đều tồn tại và phản hồi HTTP OK.`;
+      } else {
+        msg.className = 'callout';
+        msg.innerHTML = `Phát hiện <strong>${targets.length - okCount}</strong> file chưa tìm thấy (${okCount}/${targets.length} OK). Kiểm tra tên chữ thường và đảm bảo đã push đủ lên GitHub.`;
+      }
+    }
+
+    function render() {
+      renderOverview();
+      renderTable();
+    }
+
+    initTheme();
+    initSelectors();
+    updateTimerUI();
+    render();
+  </script>
+</body>
+</html>
