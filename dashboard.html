@@ -1,1444 +1,847 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard tiến độ &amp; Quản lý 13 buổi | React Native TypeScript</title>
-  <meta name="description" content="Dashboard theo dõi tiến độ học, ghi chú buổi học, đồng hồ lớp học, trình xem trực tiếp baigiangbuoi1.html đến baigiangbuoi13.html và kiểm tra liên kết.">
-  <style>
-:root {
-  --bg: #f3f6fb;
-  --surface: #ffffff;
-  --surface-alt: #edf2f9;
-  --surface-hover: #f7faff;
-  --text: #132033;
-  --text-soft: #36475e;
-  --muted: #5a6c84;
-  --border: #d7e1ee;
-  --border-strong: #bccadd;
-  --primary: #0b5ed7;
-  --primary-hover: #084ab0;
-  --primary-soft: #e7f1ff;
-  --teal: #078e67;
-  --teal-soft: #e4f6ef;
-  --indigo: #5b42d6;
-  --indigo-soft: #eeebff;
-  --amber: #b36b00;
-  --amber-soft: #fff3da;
-  --danger: #c62828;
-  --danger-soft: #fdecec;
-  --shadow-sm: 0 1px 2px rgba(15, 35, 65, 0.05), 0 4px 12px rgba(15, 35, 65, 0.04);
-  --shadow-md: 0 8px 28px rgba(15, 35, 65, 0.09);
-  --nav-bg: rgba(255, 255, 255, 0.88);
-  --hero-bg: linear-gradient(135deg, #063987 0%, #0b5ed7 50%, #078e67 100%);
-  --radius: 16px;
-  --radius-sm: 10px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Dashboard Tiến độ &amp; Chẩn đoán Link — LTDD Nâng cao (13 Buổi · 20 BTL)</title>
+<meta name="description" content="Bảng điều khiển theo dõi tiến độ 13 buổi học React Native TypeScript, quản lý ghi chú cục bộ, liên kết nhanh baitaplon20.html và công cụ chẩn đoán 16 liên kết tránh lỗi 404 trên GitHub Pages." />
+<style>
+:root{
+  --bg:#f4f7fb;--surface:#ffffff;--surface2:#eef3f9;--ink:#102033;--muted:#52647c;--line:#d5dfec;
+  --primary:#0369a1;--primary-dark:#0c4a6e;--primary-soft:#e0f2fe;
+  --accent:#0f766e;--accent-soft:#ccfbf1;
+  --amber:#b45309;--amber-soft:#fef3c7;
+  --red:#b91c1c;--red-soft:#fee2e2;
+  --violet:#6d28d9;--violet-soft:#ede9fe;
+  --indigo:#3730a3;--indigo-soft:#e0e7ff;
+  --emerald:#047857;--emerald-soft:#d1fae5;
+  --code-bg:#0d1726;--code-ink:#e2e8f0;
+  --shadow:0 10px 28px rgba(12,74,110,.09);
+  --shadow-lg:0 22px 54px rgba(12,74,110,.22);
+  --radius:18px;
 }
+html.dark{
+  --bg:#09121e;--surface:#101c2d;--surface2:#17273c;--ink:#e7f0fa;--muted:#9cb1ca;--line:#243850;
+  --primary:#38bdf8;--primary-dark:#0284c7;--primary-soft:rgba(56,189,248,.16);
+  --accent:#2dd4bf;--accent-soft:rgba(45,212,191,.16);
+  --amber:#fbbf24;--amber-soft:rgba(251,191,36,.16);
+  --red:#f87171;--red-soft:rgba(248,113,113,.16);
+  --violet:#a78bfa;--violet-soft:rgba(167,139,250,.18);
+  --indigo:#818cf8;--indigo-soft:rgba(129,140,248,.18);
+  --emerald:#34d399;--emerald-soft:rgba(52,211,153,.16);
+  --code-bg:#050b14;--code-ink:#e2e8f0;
+  --shadow:0 12px 30px rgba(0,0,0,.35);
+  --shadow-lg:0 24px 56px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.58;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
-[data-theme="dark"] {
-  --bg: #0b1320;
-  --surface: #121d30;
-  --surface-alt: #18253d;
-  --surface-hover: #1d2d49;
-  --text: #edf3fb;
-  --text-soft: #c7d5e7;
-  --muted: #8ea2bd;
-  --border: #25354f;
-  --border-strong: #354a6b;
-  --primary: #4c95ff;
-  --primary-hover: #6aa7ff;
-  --primary-soft: rgba(76, 149, 255, 0.16);
-  --teal: #34d399;
-  --teal-soft: rgba(52, 211, 153, 0.15);
-  --indigo: #a796ff;
-  --indigo-soft: rgba(167, 150, 255, 0.16);
-  --amber: #f5b942;
-  --amber-soft: rgba(245, 185, 66, 0.16);
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.15);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
-  --nav-bg: rgba(18, 29, 48, 0.88);
-  --hero-bg: linear-gradient(135deg, #071e46 0%, #0b4193 52%, #065b45 100%);
-}
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-badge{width:38px;height:38px;border-radius:11px;flex-shrink:0;background:linear-gradient(135deg,#0369a1,#0f766e);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13.5px;box-shadow:0 4px 12px rgba(3,105,161,.28)}
+.brand-text strong{display:block;font-size:14px;font-weight:850;letter-spacing:-.01em;white-space:nowrap}
+.brand-text span{display:block;font-size:11px;color:var(--muted);white-space:nowrap}
+.nav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a,.icon-btn{white-space:nowrap;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid transparent;background:transparent;cursor:pointer;transition:.16s ease}
+.nav a:hover,.icon-btn:hover{background:var(--surface2);color:var(--ink)}
+.nav a.active{background:var(--primary-soft);color:var(--primary)}
+.nav a.nav-highlight{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
+.nav a.nav-highlight:hover{background:var(--accent);color:#fff}
+.icon-btn{border-color:var(--line);background:var(--surface);width:36px;height:36px;padding:0;display:grid;place-items:center;flex-shrink:0}
 
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: var(--primary); text-decoration: none; }
-a:hover { text-decoration: underline; }
-button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+/* Layout */
+.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 72px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:28px 26px 24px;background:linear-gradient(130deg,#082f49 0%,#0369a1 52%,#0f766e 100%);color:#fff;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 68%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:750;margin-bottom:12px}
+.hero h1{margin:0;font-size:clamp(1.55rem,3.4vw,2.25rem);line-height:1.15;letter-spacing:-.025em;font-weight:900}
+.hero p.lead{margin:10px 0 0;max-width:780px;font-size:14.5px;color:rgba(255,255,255,.92)}
+.hero-actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:9px}
 
-/* Top Navbar */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-.topbar-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 10px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  color: var(--text);
-  font-size: 16px;
-  letter-spacing: -0.01em;
-}
-.brand:hover { text-decoration: none; }
-.brand-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--hero-bg);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  box-shadow: 0 3px 10px rgba(11, 94, 215, 0.25);
-}
-.brand-sub {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-}
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.nav-link {
-  padding: 7px 13px;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-soft);
-  transition: background 0.15s, color 0.15s;
-}
-.nav-link:hover { background: var(--surface-alt); color: var(--text); text-decoration: none; }
-.nav-link.active { background: var(--primary-soft); color: var(--primary); }
-.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 36px;
-  min-width: 36px;
-  padding: 0 11px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-soft);
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background 0.15s, border-color 0.15s;
-}
-.icon-btn:hover { background: var(--surface-alt); border-color: var(--border-strong); color: var(--text); }
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 14px;border-radius:11px;font-size:13px;font-weight:750;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:.16s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(12,74,110,.12)}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-hero{background:#fff;color:#0c4a6e;border-color:#fff}
+.btn-hero-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn-danger{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,transparent)}
 
-/* Hero */
-.hero {
-  background: var(--hero-bg);
-  color: #ffffff;
-  padding: 38px 20px 44px;
-  position: relative;
-  overflow: hidden;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle at 82% 20%, rgba(255,255,255,0.13) 0%, transparent 42%),
-                    radial-gradient(circle at 15% 85%, rgba(52,211,153,0.16) 0%, transparent 38%);
-  pointer-events: none;
-}
-.hero-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  margin-bottom: 14px;
-}
-.hero h1 {
-  margin: 0 0 10px;
-  font-size: clamp(26px, 3.6vw, 38px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-.hero-sub {
-  margin: 0;
-  font-size: 16px;
-  max-width: 780px;
-  color: rgba(255, 255, 255, 0.92);
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
-}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.kpi .val{font-size:1.85rem;font-weight:900;letter-spacing:-.03em;color:var(--primary);line-height:1.1}
+.kpi .lbl{margin-top:4px;font-size:13px;font-weight:750}
+.kpi .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
 
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  background: var(--primary);
-  color: #ffffff;
-  text-decoration: none;
-  transition: transform 0.12s, background 0.15s, box-shadow 0.15s;
-  white-space: nowrap;
-}
-.btn:hover { background: var(--primary-hover); text-decoration: none; transform: translateY(-1px); }
-.btn:active { transform: translateY(0); }
-.btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
-.btn-white { background: #ffffff; color: #084ab0; box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
-.btn-white:hover { background: #f0f6ff; color: #063987; }
-.btn-glass { background: rgba(255,255,255,0.14); color: #ffffff; border-color: rgba(255,255,255,0.32); }
-.btn-glass:hover { background: rgba(255,255,255,0.24); }
-.btn-soft { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
-.btn-soft:hover { background: var(--border); }
-.btn-teal { background: var(--teal); color: #ffffff; }
-.btn-teal:hover { filter: brightness(0.93); }
-.btn-danger { background: var(--danger); color: #ffffff; }
-.btn-danger:hover { filter: brightness(0.92); }
-.btn-outline { background: transparent; color: var(--primary); border-color: var(--border-strong); }
-.btn-outline:hover { background: var(--primary-soft); border-color: var(--primary); }
+/* Sections & Panels */
+section.block{margin-top:36px;scroll-margin-top:76px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sec-no{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);background:var(--primary-soft);padding:4px 10px;border-radius:999px;margin-bottom:6px}
+.sec-head h2{margin:0;font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.sec-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px;max-width:780px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.grid-charts{display:grid;grid-template-columns:300px 1fr;gap:14px;margin-top:16px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 
-/* Container & Layout */
-.wrap {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 24px 20px 44px;
-}
-.section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 30px 0 14px;
-}
-.section-head h2 {
-  margin: 0;
-  font-size: 21px;
-  letter-spacing: -0.015em;
-}
-.section-head p {
-  margin: 2px 0 0;
-  font-size: 13.5px;
-  color: var(--muted);
-}
+/* SVG Donut */
+.donut-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.donut-box{position:relative;width:176px;height:176px;display:grid;place-items:center}
+.donut-box svg{transform:rotate(-90deg)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-center strong{font-size:1.9rem;font-weight:900;line-height:1;color:var(--primary)}
+.donut-center span{font-size:12px;color:var(--muted);font-weight:700;margin-top:4px}
+.legend-row{display:flex;gap:14px;font-size:12.5px;color:var(--muted);font-weight:650}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 
-/* Cards & Stats */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px;
-  box-shadow: var(--shadow-sm);
-}
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-  gap: 14px;
-  margin-top: -26px;
-  position: relative;
-  z-index: 2;
-}
-.stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.stat-label { font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-.stat-val { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-.stat-note { font-size: 12.5px; color: var(--muted); }
-.progress-track {
-  height: 9px;
-  background: var(--surface-alt);
-  border-radius: 999px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--primary), var(--teal));
-  border-radius: 999px;
-  transition: width 0.35s ease;
-}
+/* Group Progress Bars */
+.gp-list{display:flex;flex-direction:column;gap:14px}
+.gp-item{display:flex;flex-direction:column;gap:6px}
+.gp-head{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:750;gap:8px}
+.gp-bar{height:12px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.gp-bar>i{display:block;height:100%;border-radius:999px;transition:width .25s ease}
+.gp-links{display:flex;flex-wrap:wrap;gap:5px}
+.gp-chip{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);font-weight:700}
+.gp-chip.done{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
 
-/* Pills / Badges */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.pill-g0 { background: var(--primary-soft); color: var(--primary); }
-.pill-g1 { background: var(--teal-soft); color: var(--teal); }
-.pill-g2 { background: var(--indigo-soft); color: var(--indigo); }
-.pill-g3 { background: var(--amber-soft); color: var(--amber); }
-.pill-done { background: var(--teal-soft); color: var(--teal); }
-.pill-todo { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
-.pill-warn { background: var(--amber-soft); color: var(--amber); }
-.pill-err { background: var(--danger-soft); color: var(--danger); }
-.mono {
-  font-family: var(--mono);
-  font-size: 12.5px;
-  background: var(--surface-alt);
-  padding: 2px 7px;
-  border-radius: 6px;
-  color: var(--text-soft);
-  border: 1px solid var(--border);
-}
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.g-foundation{background:var(--primary-soft);color:var(--primary)}
+.g-release{background:var(--amber-soft);color:var(--amber)}
+.g-quality{background:var(--violet-soft);color:var(--violet)}
+.g-project{background:var(--accent-soft);color:var(--accent)}
+.st-ok{background:var(--emerald-soft);color:var(--emerald)}
+.st-err{background:var(--red-soft);color:var(--red)}
+.st-warn{background:var(--amber-soft);color:var(--amber)}
+.st-idle{background:var(--surface2);color:var(--muted)}
+.b-new{background:var(--emerald-soft);color:var(--emerald)}
+.b-sqlserver{background:var(--indigo-soft);color:var(--indigo)}
+.b-mysql{background:var(--primary-soft);color:var(--primary)}
+.b-mongodb{background:var(--emerald-soft);color:var(--emerald)}
+.b-dynamodb{background:var(--amber-soft);color:var(--amber)}
 
-/* Controls */
-.toolbar {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin: 18px 0 12px;
-}
-.search-box {
-  position: relative;
-  flex: 1;
-  min-width: 240px;
-}
-.search-box svg {
-  position: absolute;
-  left: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted);
-  pointer-events: none;
-}
-.input, .select {
-  padding: 10px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  font-size: 14px;
-  color: var(--text);
-}
-.search-box .input { width: 100%; padding-left: 38px; }
-.chips {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-.chip {
-  padding: 6px 13px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-soft);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.14s;
-}
-.chip:hover { border-color: var(--primary); color: var(--primary); }
-.chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+/* Tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+thead th{text-align:left;background:#0c4a6e;color:#fff;padding:11px 12px;font-weight:800;font-size:12px;letter-spacing:.02em;white-space:nowrap}
+html.dark thead th{background:#123452}
+tbody td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle;line-height:1.45}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--surface2) 45%,transparent)}
+tbody tr.row-capstone td{background:color-mix(in srgb,var(--accent-soft) 32%,var(--surface));font-weight:600}
+tbody tr.row-done td{background:color-mix(in srgb,var(--emerald-soft) 20%,var(--surface))}
+.note-inp{width:100%;min-width:170px;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:12.5px}
+.note-inp:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
 
-/* Alerts / Notes */
-.callout {
-  background: var(--amber-soft);
-  border: 1px solid rgba(179, 107, 0, 0.3);
-  border-radius: 14px;
-  padding: 14px 16px;
-  font-size: 13.5px;
-  line-height: 1.58;
-  color: var(--text);
-}
-.callout-info {
-  background: var(--primary-soft);
-  border-color: rgba(11, 94, 215, 0.25);
-}
-.callout-ok {
-  background: var(--teal-soft);
-  border-color: rgba(7, 142, 103, 0.28);
-}
+/* Callout & Chips */
+.callout{border-radius:13px;padding:12px 14px;font-size:13px;line-height:1.5;border:1px solid}
+.callout-warn{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 35%,transparent)}
+.callout-ok{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.callout-info{background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 35%,transparent)}
+.callout-bad{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 35%,transparent)}
+.jump-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.jump{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:750;background:var(--surface2);border:1px solid var(--line);transition:.15s}
+.jump:hover{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
 
-/* Modal Preview Viewer */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(8, 16, 30, 0.72);
-  backdrop-filter: blur(4px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.modal-backdrop.open { display: flex; }
-.modal-shell {
-  width: min(1280px, 100%);
-  height: min(90vh, 920px);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-}
-.modal-shell.fullscreen {
-  width: 100vw;
-  height: 100vh;
-  border-radius: 0;
-  border: 0;
-}
-.modal-backdrop.has-fs { padding: 0; }
-.modal-head {
-  padding: 10px 14px;
-  background: var(--surface-alt);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.modal-title {
-  font-weight: 700;
-  font-size: 14.5px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.modal-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.modal-frame-wrap {
-  position: relative;
-  flex: 1;
-  background: #fff;
-}
-.modal-frame {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-  background: #fff;
-}
-.modal-foot {
-  padding: 7px 14px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 12.5px;
-  color: var(--muted);
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
+.toolbar-inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:750;border:1px solid var(--line);background:var(--surface2);color:var(--muted);cursor:pointer}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
 
-/* Table */
-.table-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow-x: auto;
-  box-shadow: var(--shadow-sm);
-}
-table { width: 100%; border-collapse: collapse; min-width: 760px; }
-th, td {
-  padding: 12px 13px;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  vertical-align: top;
-  font-size: 13.5px;
-}
-th {
-  background: var(--surface-alt);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  font-weight: 700;
-  white-space: nowrap;
-}
-tr:last-child td { border-bottom: 0; }
-tbody tr:hover { background: var(--surface-hover); }
+/* Footer */
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+footer a:hover{color:var(--primary);text-decoration:underline}
 
 /* Toast */
-.toast {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 300;
-  background: #132033;
-  color: #fff;
-  padding: 11px 16px;
-  border-radius: 12px;
-  font-size: 13.5px;
-  font-weight: 600;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-  transition: opacity 0.22s, transform 0.22s;
-}
-.toast.show { opacity: 1; transform: translateY(0); }
+.toast{position:fixed;bottom:20px;right:20px;z-index:120;background:#0c4a6e;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:750;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s ease}
+.toast.show{opacity:1;transform:translateY(0)}
 
-footer {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  padding: 20px;
-  font-size: 13px;
-  text-align: center;
+@media (max-width:960px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid-charts,.grid-2{grid-template-columns:1fr}
 }
-footer a { font-weight: 600; }
-
-/* Responsive */
-@media (max-width: 720px) {
-  .hero { padding: 28px 16px 36px; }
-  .wrap { padding: 18px 14px 36px; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); margin-top: -18px; }
-  .stat-val { font-size: 24px; }
-  .topbar-inner { padding: 10px 14px; }
+@media (max-width:720px){
+  .brand-text span{display:none}
+  .hero{padding:22px 18px}
 }
-@media print {
-  .topbar, .hero-actions, .toolbar, .chips, .no-print, .modal-backdrop, .toast { display: none !important; }
-  .hero { background: none !important; color: #000 !important; padding: 10px 0 !important; }
-  .hero-sub, .hero-badge { color: #333 !important; border-color: #999 !important; }
-  .card, .stat-card, .table-wrap { box-shadow: none !important; border-color: #ccc !important; }
-  .stats-grid { margin-top: 8px !important; }
-  body { background: #fff !important; color: #000 !important; }
-}
-
-.overview-grid {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 16px;
-  margin-top: 18px;
-}
-@media (max-width: 880px) {
-  .overview-grid { grid-template-columns: 1fr; }
-}
-.donut-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 10px;
-}
-.donut-wrap {
-  position: relative;
-  width: 158px;
-  height: 158px;
-}
-.donut-center {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.donut-pct { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; }
-.donut-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
-.groups-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-@media (max-width: 560px) {
-  .groups-grid { grid-template-columns: 1fr; }
-}
-.grp-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 15px;
-  cursor: pointer;
-  transition: border-color 0.15s, transform 0.15s;
-}
-.grp-card:hover { border-color: var(--primary); transform: translateY(-1px); }
-.grp-card.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
-.grp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.grp-pct { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.grp-bar { height: 8px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin: 9px 0 6px; }
-.grp-bar > i { display: block; height: 100%; width: 0%; transition: width 0.35s; }
-
-/* Timer + Quick Actions */
-.utility-row {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 14px;
-  margin-top: 16px;
-}
-@media (max-width: 880px) { .utility-row { grid-template-columns: 1fr; } }
-.timer-display {
-  font-family: var(--mono);
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--primary);
-  font-variant-numeric: tabular-nums;
-}
-.timer-display.ended { color: var(--danger); }
-.timer-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-
-/* Inline Viewer Panel */
-.viewer-card {
-  padding: 0;
-  overflow: hidden;
-  display: none;
-  margin-top: 16px;
-}
-.viewer-card.open { display: block; }
-.viewer-bar {
-  padding: 10px 14px;
-  background: var(--surface-alt);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.viewer-frame {
-  width: 100%;
-  height: 620px;
-  border: 0;
-  display: block;
-  background: #fff;
-}
-
-/* Status toggle button */
-.status-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 700;
-  border: 1px solid var(--border);
-  cursor: pointer;
-  background: var(--surface-alt);
-  color: var(--muted);
-  white-space: nowrap;
-}
-.status-btn.done {
-  background: var(--teal-soft);
-  color: var(--teal);
-  border-color: rgba(7, 142, 103, 0.35);
-}
-.note-input {
-  width: 100%;
-  min-width: 170px;
-  padding: 7px 9px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 12.5px;
-  color: var(--text);
-  resize: vertical;
-  min-height: 36px;
-}
-.note-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 2px var(--primary-soft); }
-.ts-meta { font-size: 11px; color: var(--muted); margin-top: 4px; display: block; }
-.diag-badge { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; display: inline-block; }
-.diag-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-  gap: 8px;
-  margin-top: 12px;
-}
-.diag-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface-alt);
-  font-size: 12px;
+@media print{
+  .topbar,.hero-actions,.no-print,.toast{display:none!important}
+  body{background:#fff;color:#000}
+  .panel,.kpi{box-shadow:none;break-inside:avoid}
 }
 </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/><circle cx="12" cy="9" r="2.2"/></svg></span>
-        <span>
-          LTDD Nâng Cao
-          <span class="brand-sub">Dashboard tiến độ &amp; Giảng dạy</span>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a class="nav-link" href="index.html">Trang chủ</a>
-        <a class="nav-link active" href="dashboard.html" aria-current="page">Dashboard</a>
-        <a class="nav-link" href="#manage">Quản lý buổi học</a>
-        <a class="nav-link" href="#diagnostics">Kiểm tra file</a>
-        <button class="icon-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Đổi giao diện sáng tối">&#9790; Tối</button>
-      </nav>
-    </div>
-  </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-badge">&#9679; ĐỒNG BỘ TỰ ĐỘNG VỚI index.html · localStorage</div>
-      <h1>Dashboard tiến độ học &amp; giảng dạy</h1>
-      <p class="hero-sub">
-        Theo dõi toàn bộ 13 buổi React Native TypeScript (<span style="font-family:var(--mono);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px">baigiangbuoi1.html</span> →
-        <span style="font-family:var(--mono);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px">baigiangbuoi13.html</span>),
-        ghi chú trực tiếp từng buổi, xem bài giảng ngay trong Dashboard và sao lưu JSON/CSV.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-white" href="index.html">← Về trang chủ (index.html)</a>
-        <a class="btn btn-glass" id="nextBtn" href="baigiangbuoi1.html" onclick="markOpened(nextLesson().n)">Bài tiếp theo</a>
-        <button class="btn btn-glass" type="button" onclick="loadViewer(nextLesson().n, true)">Mở trình xem trực tiếp</button>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <div class="brand-badge">RN13</div>
+      <div class="brand-text">
+        <strong>Dashboard — LTDD Nâng cao</strong>
+        <span>Tiến độ 13 buổi · 20 Bài tập lớn · Chẩn đoán 404</span>
       </div>
+    </a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="#tien-do">Tiến độ</a>
+      <a href="baitaplon20.html" class="nav-highlight">20 Bài tập lớn</a>
+      <a href="#nhom-btl">Nhóm đăng ký</a>
+      <a href="#chan-doan">Chẩn đoán Link</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">📊 React Native TypeScript Nâng Cao · LocalStorage Sync</div>
+    <h1>Dashboard Quản lý Tiến độ &amp; Chẩn đoán Liên kết GitHub Pages</h1>
+    <p class="lead">Theo dõi tiến độ hoàn thành 13 buổi học (<code>rn13-progress-v1</code>), xem tổng hợp nhóm đăng ký từ <code>baitaplon20.html</code> và chạy <strong>diagnostics bằng <code>fetch</code></strong> kiểm tra toàn bộ <strong>16 liên kết HTML</strong> để phòng lỗi 404 trước khi nộp hoặc triển khai.</p>
+    <div class="hero-actions no-print">
+      <a href="baitaplon20.html" class="btn btn-hero">🚀 Mở 20 Bài tập lớn</a>
+      <a href="index.html" class="btn btn-hero-ghost">← Về Trang chủ</a>
+      <button class="btn btn-hero-ghost" id="runDiagTopBtn" type="button">🔍 Chạy chẩn đoán 16 link</button>
+      <button class="btn btn-hero-ghost" id="exportJsonBtn" type="button">⬇ Xuất JSON sao lưu</button>
+      <button class="btn btn-hero-ghost" onclick="window.print()" type="button">🖨 In báo cáo</button>
     </div>
   </section>
 
-  <main class="wrap">
-    <section class="stats-grid" aria-label="Chỉ số tổng quan">
-      <div class="stat-card">
-        <span class="stat-label">Tổng số bài</span>
-        <span class="stat-val">13</span>
-        <span class="stat-note">Dung lượng: 3.35 MB HTML</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">Đã hoàn thành</span>
-        <span class="stat-val" id="doneCount" style="color:var(--teal)">0</span>
-        <span class="stat-note" id="todoCountNote">13 buổi chưa học</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">Còn lại</span>
-        <span class="stat-val" id="todoCount" style="color:var(--amber)">13</span>
-        <span class="stat-note">Mỗi buổi gồm lý thuyết &amp; thực hành</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">Ghi chú đã lưu</span>
-        <span class="stat-val" id="notesCount">0</span>
-        <span class="stat-note">Lưu cục bộ trên trình duyệt này</span>
-      </div>
-    </section>
+  <!-- KPI STRIP -->
+  <div class="kpis">
+    <div class="kpi">
+      <div class="val" id="kpiDone">0 / 13</div>
+      <div class="lbl">Buổi đã hoàn thành</div>
+      <div class="sub" id="kpiLeft">Còn lại 13 buổi chưa học</div>
+    </div>
+    <div class="kpi">
+      <div class="val" id="kpiGroupsDone">0 / 4</div>
+      <div class="lbl">Nhóm chủ đề hoàn tất</div>
+      <div class="sub">100% các buổi trong nhóm</div>
+    </div>
+    <div class="kpi">
+      <div class="val" style="color:var(--accent)">20</div>
+      <div class="lbl">Đề tài bài tập lớn</div>
+      <div class="sub"><a href="baitaplon20.html" style="color:var(--primary);text-decoration:underline">baitaplon20.html</a> · 4 CSDL × 5</div>
+    </div>
+    <div class="kpi">
+      <div class="val" id="kpiTeams">0</div>
+      <div class="lbl">Nhóm đã đăng ký BTL</div>
+      <div class="sub">Đồng bộ <code>ltdd-btl20-teams-v1</code></div>
+    </div>
+  </div>
 
-    <section class="overview-grid" aria-label="Biểu đồ tiến độ">
-      <div class="card donut-card">
-        <div class="donut-wrap">
-          <svg width="158" height="158" viewBox="0 0 158 158" aria-label="Biểu đồ phần trăm hoàn thành">
-            <circle cx="79" cy="79" r="64" fill="none" stroke="var(--surface-alt)" stroke-width="14"/>
-            <circle id="donutArc" cx="79" cy="79" r="64" fill="none" stroke="url(#gradProg)" stroke-width="14" stroke-linecap="round"
-              stroke-dasharray="402.12" stroke-dashoffset="402.12" transform="rotate(-90 79 79)" style="transition:stroke-dashoffset 0.4s ease"/>
-            <defs>
-              <linearGradient id="gradProg" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#0b5ed7"/>
-                <stop offset="100%" stop-color="#078e67"/>
-              </linearGradient>
-            </defs>
-          </svg>
-          <div class="donut-center">
-            <span class="donut-pct" id="percent">0%</span>
-            <span class="donut-sub" id="donutFraction">0 / 13 buổi</span>
-          </div>
-        </div>
-        <div class="progress-track" style="width:100%"><div class="progress-fill" id="mainBar"></div></div>
-        <span class="stat-note" id="goalMsg">Chọn buổi đầu tiên để bắt đầu!</span>
-      </div>
-
-      <div class="groups-grid" id="groupsGrid"></div>
-    </section>
-
-    <!-- Utility Row: Classroom Timer + Backup/Restore -->
-    <section class="utility-row no-print">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-          <div>
-            <div class="stat-label">Đồng hồ lớp học / Thực hành</div>
-            <div class="timer-display" id="timerDisplay">45:00</div>
-          </div>
-          <div class="timer-controls">
-            <button class="btn btn-soft btn-sm" type="button" onclick="setTimerMin(15)">15p</button>
-            <button class="btn btn-soft btn-sm" type="button" onclick="setTimerMin(30)">30p</button>
-            <button class="btn btn-soft btn-sm" type="button" onclick="setTimerMin(45)">45p</button>
-            <button class="btn btn-soft btn-sm" type="button" onclick="setTimerMin(90)">90p</button>
-          </div>
-        </div>
-        <div class="timer-controls" style="margin-top:10px">
-          <button class="btn btn-teal btn-sm" id="timerStartBtn" type="button" onclick="toggleTimer()">Bắt đầu</button>
-          <button class="btn btn-soft btn-sm" type="button" onclick="resetTimer()">Đặt lại</button>
-          <span id="timerStatus" style="font-size:12.5px;color:var(--muted);margin-left:4px">Sẵn sàng (gợi ý: 45p thực hành + 15p nhận xét)</span>
+  <!-- CHARTS -->
+  <div class="grid-charts">
+    <div class="panel donut-wrap">
+      <div class="donut-box">
+        <svg viewBox="0 0 180 180" width="176" height="176" aria-label="Biểu đồ hoàn thành 13 buổi">
+          <circle cx="90" cy="90" r="72" fill="none" stroke="var(--surface2)" stroke-width="18"></circle>
+          <circle id="donutArc" cx="90" cy="90" r="72" fill="none" stroke="url(#gradProg)" stroke-width="18" stroke-linecap="round" stroke-dasharray="452.39" stroke-dashoffset="452.39"></circle>
+          <defs>
+            <linearGradient id="gradProg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0369a1"></stop>
+              <stop offset="100%" stop-color="#0f766e"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="donut-center">
+          <strong id="donutPct">0%</strong>
+          <span id="donutSub">0 / 13 buổi</span>
         </div>
       </div>
-
-      <div class="card">
-        <div class="stat-label" style="margin-bottom:8px">Sao lưu, xuất dữ liệu &amp; thao tác nhanh</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-teal btn-sm" type="button" onclick="markAll(true)">Đánh dấu tất cả</button>
-          <button class="btn btn-danger btn-sm" type="button" onclick="markAll(false)">Đặt lại tiến độ</button>
-          <button class="btn btn-outline btn-sm" type="button" onclick="exportJSON()">Xuất JSON</button>
-          <label class="btn btn-outline btn-sm" style="cursor:pointer">
-            Nhập JSON
-            <input type="file" accept=".json,application/json" style="display:none" onchange="importJSON(this.files[0]);this.value=''">
-          </label>
-          <button class="btn btn-soft btn-sm" type="button" onclick="exportCSV()">Xuất CSV (Excel)</button>
-          <button class="btn btn-soft btn-sm" type="button" onclick="window.print()">In báo cáo</button>
-        </div>
-        <p style="margin:9px 0 0;font-size:12.5px;color:var(--muted)">
-          Mẹo: Xuất file JSON để mang tiến độ &amp; ghi chú sang máy phòng lab, MacBook hoặc iPad.
-        </p>
-      </div>
-    </section>
-
-    <!-- Inline Lecture Viewer -->
-    <section class="card viewer-card no-print" id="viewerCard">
-      <div class="viewer-bar">
-        <div style="font-weight:700;font-size:14px" id="viewerTitle">Đang xem: Buổi 1</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-          <button class="btn btn-soft btn-sm" type="button" onclick="stepViewer(-1)">← Trước</button>
-          <select class="select" id="viewerSelect" style="padding:6px 8px;font-size:13px" onchange="loadViewer(Number(this.value), false)" aria-label="Chọn bài giảng để xem"></select>
-          <button class="btn btn-soft btn-sm" type="button" onclick="stepViewer(1)">Sau →</button>
-          <button class="btn btn-teal btn-sm" id="viewerDoneBtn" type="button" onclick="toggleViewerDone()">Đánh dấu đã học</button>
-          <a class="btn btn-sm" id="viewerTabLink" href="baigiangbuoi1.html" target="_blank" rel="noopener">Tab mới ↗</a>
-          <button class="btn btn-danger btn-sm" type="button" onclick="closeViewer()">Ẩn khung xem</button>
-        </div>
-      </div>
-      <iframe class="viewer-frame" id="viewerFrame" title="Khung xem trực tiếp bài giảng"></iframe>
-    </section>
-
-    <!-- Management Table -->
-    <div class="section-head" id="manage">
-      <div>
-        <h2>Bảng quản lý 13 bài giảng</h2>
-        <p>Nhấp vào trạng thái để chuyển Đã học/Chưa học, hoặc nhập ghi chú giảng dạy/ôn tập ngay trên bảng.</p>
+      <div class="legend-row">
+        <span><i class="dot" style="background:var(--accent)"></i>Đã học: <b id="legDone">0</b></span>
+        <span><i class="dot" style="background:var(--line)"></i>Chưa học: <b id="legTodo">13</b></span>
       </div>
     </div>
 
-    <div class="toolbar no-print">
-      <div class="search-box">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input class="input" id="search" type="search" placeholder="Tìm theo tên bài, file, từ khóa hoặc ghi chú..." oninput="renderTable()">
+    <div class="panel">
+      <h3 style="margin:0 0 14px;font-size:15.5px;font-weight:850">Tiến độ theo 4 nhóm chủ đề học phần</h3>
+      <div class="gp-list" id="groupBars"></div>
+    </div>
+  </div>
+
+  <!-- SESSION CHECKLIST TABLE -->
+  <section class="block" id="tien-do">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">Bảng tiến độ &amp; Ghi chú</span>
+        <h2>Chi tiết 13 buổi học &amp; Tài nguyên đồ án</h2>
+        <p>Đánh dấu trực tiếp để lưu vào <code>rn13-progress-v1</code>. Ghi chú cá nhân được lưu riêng tại <code>rn13-notes-v1</code> trên trình duyệt.</p>
       </div>
-      <select class="select" id="groupFilter" onchange="renderTable()" aria-label="Lọc nhóm">
-        <option value="-1">Tất cả nhóm (4)</option>
-      </select>
-      <select class="select" id="statusFilter" onchange="renderTable()" aria-label="Lọc trạng thái">
-        <option value="all">Tất cả trạng thái</option>
-        <option value="todo">Chưa học</option>
-        <option value="done">Đã học</option>
-      </select>
-      <select class="select" id="sortBy" onchange="renderTable()" aria-label="Sắp xếp">
-        <option value="n-asc">Buổi: 1 → 13</option>
-        <option value="n-desc">Buổi: 13 → 1</option>
-        <option value="todo-first">Ưu tiên chưa học</option>
-        <option value="size-desc">Dung lượng giảm dần</option>
-      </select>
+      <div style="display:flex;gap:7px;flex-wrap:wrap" class="no-print">
+        <button class="btn btn-sm" id="markAllBtn" type="button">✓ Chọn hết</button>
+        <button class="btn btn-sm btn-danger" id="clearAllBtn" type="button">Bỏ chọn hết</button>
+      </div>
+    </div>
+
+    <div class="toolbar-inline no-print">
+      <div class="chip-row" id="tblGroupChips">
+        <button class="chip active" data-group="all">Tất cả</button>
+        <button class="chip" data-group="foundation">Nền tảng</button>
+        <button class="chip" data-group="release">Phát hành</button>
+        <button class="chip" data-group="quality">Bảo mật/CI</button>
+        <button class="chip" data-group="project">Dự án</button>
+      </div>
+      <input id="tblSearch" type="search" placeholder="Lọc nhanh tên buổi hoặc tệp..." style="padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13px;min-width:230px" />
     </div>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Buổi</th>
-            <th>Bài giảng &amp; từ khóa</th>
-            <th>File &amp; mã nguồn mẫu</th>
+            <th style="width:52px">Xong</th>
+            <th style="width:76px">Buổi</th>
+            <th>Chủ đề &amp; Nội dung</th>
             <th>Nhóm</th>
-            <th>Trạng thái</th>
-            <th>Ghi chú (tự động lưu)</th>
-            <th class="no-print">Hành động</th>
+            <th>Tệp HTML</th>
+            <th>Ghi chú cá nhân</th>
+            <th style="width:92px">Truy cập</th>
           </tr>
         </thead>
-        <tbody id="tableBody"></tbody>
+        <tbody id="progressTbody"></tbody>
       </table>
     </div>
+  </section>
 
-    <!-- Link Diagnostics -->
-    <div class="section-head" id="diagnostics">
+  <!-- BTL20 & REGISTERED TEAMS -->
+  <section class="block" id="nhom-btl">
+    <div class="sec-head">
       <div>
-        <h2>Kiểm tra trạng thái file (Chống lỗi 404 GitHub Pages)</h2>
-        <p>Tự động kiểm tra <span class="mono">index.html</span>, <span class="mono">dashboard.html</span> và 13 file <span class="mono">baigiangbuoi1.html</span> → <span class="mono">baigiangbuoi13.html</span>.</p>
+        <span class="sec-no">Tích hợp baitaplon20.html</span>
+        <h2>Tổng quan 20 Bài tập lớn &amp; Danh sách nhóm đã đăng ký</h2>
+        <p>Liên kết nhanh tới từng phân mục trong <code>baitaplon20.html</code> và đọc trực tiếp danh sách nhóm đã lưu từ <code>ltdd-btl20-teams-v1</code>.</p>
       </div>
-      <button class="btn btn-outline btn-sm no-print" type="button" onclick="runDiagnostics()">Kiểm tra tất cả liên kết</button>
-    </div>
-    <div class="card">
-      <div id="diagMsg" class="callout callout-info" style="margin:0">
-        Nhấn <strong>Kiểm tra tất cả liên kết</strong> để rà soát mã phản hồi HTTP. Chức năng này hoạt động khi chạy qua <strong>GitHub Pages / HTTP server / VS Code Live Server</strong>.
-      </div>
-      <div class="diag-grid" id="diagGrid"></div>
     </div>
 
-    <div class="callout" style="margin-top:18px">
-      <strong>Checklist triển khai sạch thư mục <span class="mono">LTDD_NANGCAO/</span>:</strong>
-      Giữ chữ thường <span class="mono">index.html</span>, <span class="mono">dashboard.html</span>, <span class="mono">baigiangbuoi1.html</span> … <span class="mono">baigiangbuoi13.html</span>.
-      Nên xóa các file dư <span class="mono">Index.html</span>, <span class="mono">Index (2).html</span>, <span class="mono">Dashboard.html</span> và các bản sao <span class="mono">.tar.gz</span> có hậu tố <span class="mono">(1)</span>, <span class="mono">(2)</span>, <span class="mono">(3)</span> trước khi push lên GitHub.
-      Buổi 13 đã được sửa liên kết từ <span class="mono">bai.html</span> (cũ) sang <span class="mono">baigiangbuoi13.html</span> (thật).
+    <div class="grid-2">
+      <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h3 style="margin:0;font-size:15.5px">📦 Ngân hàng 20 đề tài (<code>baitaplon20.html</code>)</h3>
+          <span class="badge b-new">★ Mới bổ sung</span>
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Bộ đặc tả Full-Stack cho nhóm 4–5 SV: Frontend <strong>React Native + TypeScript</strong>, Backend <strong>Node.js + Express + TS</strong>, 4 hệ CSDL cân bằng, bảo mật OTP/JWT/API Key Proxy, AI Chatbox, GitHub workflow, Docker Compose và phiếu chấm 100 điểm.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="badge b-sqlserver">SQL Server (5)</span>
+          <span class="badge b-mysql">MySQL (5)</span>
+          <span class="badge b-mongodb">MongoDB (5)</span>
+          <span class="badge b-dynamodb">DynamoDB (5)</span>
+        </div>
+        <div class="jump-row">
+          <a class="jump" href="baitaplon20.html#de-tai">01 · 20 Đề tài</a>
+          <a class="jump" href="baitaplon20.html#kien-truc">02 · 4 CSDL</a>
+          <a class="jump" href="baitaplon20.html#toi-uu">03 · FlatList/Fetch</a>
+          <a class="jump" href="baitaplon20.html#bao-mat">04 · OTP · Key · AI</a>
+          <a class="jump" href="baitaplon20.html#nhom-github">05 · Team &amp; GitHub</a>
+          <a class="jump" href="baitaplon20.html#docker-ci">06 · Docker &amp; CI</a>
+          <a class="jump" href="baitaplon20.html#cham-diem">07 · Rubric 100đ</a>
+        </div>
+        <div style="margin-top:auto;padding-top:8px">
+          <a href="baitaplon20.html" class="btn btn-sm btn-accent">Mở toàn bộ baitaplon20.html →</a>
+        </div>
+      </div>
+
+      <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h3 style="margin:0;font-size:15.5px">👥 Nhóm đã đăng ký (từ <code>ltdd-btl20-teams-v1</code>)</h3>
+          <a href="baitaplon20.html#nhom-github" class="btn btn-sm">+ Quản lý nhóm</a>
+        </div>
+        <div id="teamsBox" style="font-size:13px"></div>
+      </div>
     </div>
-  </main>
+  </section>
+
+  <!-- DIAGNOSTICS / LINK CHECKER -->
+  <section class="block" id="chan-doan">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">Diagnostics · Phòng lỗi 404 GitHub Pages</span>
+        <h2>Công cụ chẩn đoán 16 liên kết tệp bằng <code>fetch</code></h2>
+        <p>Tự động kiểm tra trạng thái HTTP của <code>index.html</code>, <code>dashboard.html</code>, <strong><code>baitaplon20.html</code></strong>, <code>baigiangbuoi1.html</code>–<code>baigiangbuoi12.html</code> và <code>bai.html</code>, đồng thời xác minh chuẩn đặt tên chữ thường không dấu.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+        <button class="btn btn-sm btn-primary" id="runDiagBtn" type="button">▶ Chạy chẩn đoán ngay</button>
+        <button class="btn btn-sm" id="copyMissingBtn" type="button">📋 Sao chép file lỗi</button>
+      </div>
+    </div>
+
+    <div id="diagSummary" class="callout callout-info" style="margin-bottom:12px">
+      Sẵn sàng kiểm tra <strong>16 liên kết</strong> (gồm cả <code>baitaplon20.html</code>). Bấm <strong>"Chạy chẩn đoán ngay"</strong> để gửi yêu cầu <code>fetch</code> kiểm tra tệp cùng thư mục.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:48px">#</th>
+            <th>Tên tệp HTML</th>
+            <th>Vai trò trong học phần</th>
+            <th>Chuẩn chữ thường</th>
+            <th>Trạng thái HTTP (<code>fetch</code>)</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="diagTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BACKUP & SYNC -->
+  <section class="block no-print" id="sao-luu">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">Quản lý dữ liệu cục bộ</span>
+        <h2>Sao lưu, khôi phục &amp; trạng thái LocalStorage</h2>
+        <p>Xuất tệp JSON để chuyển tiến độ và ghi chú sang máy tính khác hoặc sao lưu trước khi xóa cache trình duyệt.</p>
+      </div>
+    </div>
+    <div class="panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px">
+        <span class="badge st-idle mono">rn13-progress-v1</span>
+        <span class="badge st-idle mono">rn13-theme-v1</span>
+        <span class="badge st-idle mono">rn13-notes-v1</span>
+        <span class="badge st-idle mono">ltdd-btl20-teams-v1</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-primary" id="exportJsonBtn2" type="button">⬇ Xuất JSON sao lưu</button>
+        <label class="btn btn-sm" style="cursor:pointer">
+          ⬆ Nhập JSON
+          <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
+        </label>
+        <button class="btn btn-sm btn-danger" id="resetNotesBtn" type="button">Xóa ghi chú</button>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    Dashboard tiến độ · <a href="index.html">index.html</a> &amp; <a href="dashboard.html">dashboard.html</a> · React Native TypeScript Nâng Cao (13 buổi)
+    <div><strong>React Native TypeScript Nâng Cao</strong> · Dashboard <code>LTDD_NANGCAO</code> · Chạy ngoại tuyến &amp; đồng bộ cục bộ trên trình duyệt.</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="index.html">Trang chủ</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="baitaplon20.html">20 Bài tập lớn</a>
+      <a href="#chan-doan">Chẩn đoán Link</a>
+    </div>
   </footer>
+</main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast">Đã cập nhật!</div>
 
-  <script>
-    const LESSONS = [{"n": 1, "file": "baigiangbuoi1.html", "size": 260575, "title": "React Native Nâng cao: useEffect và gọi API", "group": "Nền tảng nâng cao", "groupId": 0, "desc": "Vòng đời useEffect, fetch/axios API, async/await, xử lý loading–error–empty và FlatList.", "tags": ["useEffect", "fetch API", "async/await", "FlatList"], "archive": "Native+Nang+Cao+Bai.tar.gz", "archiveSize": 15386, "unpacked": "Native+Nang+Cao+Bai/App.tsx"}, {"n": 2, "file": "baigiangbuoi2.html", "size": 277943, "title": "Xác thực OTP / Email qua Firebase", "group": "Nền tảng nâng cao", "groupId": 0, "desc": "Đăng nhập OTP, email/mật khẩu, đặt lại mật khẩu, Firebase Authentication và quản lý phiên.", "tags": ["OTP", "Email Auth", "Firebase", "Phiên đăng nhập"], "archive": "Buoi+Xac+Thuc+Otp.tar.gz", "archiveSize": 19869, "unpacked": "Buoi+Xac+Thuc+Otp/App.tsx"}, {"n": 3, "file": "baigiangbuoi3.html", "size": 272726, "title": "Phân quyền file, thẻ nhớ và Bluetooth TypeScript", "group": "Nền tảng nâng cao", "groupId": 0, "desc": "Quyền đọc/ghi file, thẻ nhớ, Sharing.shareAsync, Bluetooth và xử lý never_ask_again bằng TypeScript.", "tags": ["Phân quyền", "File/CSV", "Bluetooth", "TypeScript"], "archive": "Buoi+Phan+Quyen+File.tar.gz", "archiveSize": 19522, "unpacked": "Buoi+Phan+Quyen+File/App.tsx"}, {"n": 4, "file": "baigiangbuoi4.html", "size": 263905, "title": "Đóng gói CH Play và App Store", "group": "Phát hành và vận hành", "groupId": 1, "desc": "EAS Build, tài khoản demo xét duyệt, Data Safety/App Privacy, Privacy Policy và phát hành store.", "tags": ["EAS Build", "CH Play", "App Store", "Data Safety"], "archive": "Buoi+Ong+Goi+Ch.tar.gz", "archiveSize": 17179, "unpacked": ""}, {"n": 5, "file": "baigiangbuoi5.html", "size": 273822, "title": "Lỗi production, Analytics và cập nhật OTA", "group": "Phát hành và vận hành", "groupId": 1, "desc": "Theo dõi crash production, sự kiện Analytics với Union type TypeScript, lọc dữ liệu nhạy cảm và OTA.", "tags": ["Crash", "Analytics", "OTA Update", "TypeScript"], "archive": "Buoi+Loi+Production+Analytics.tar.gz", "archiveSize": 20191, "unpacked": ""}, {"n": 6, "file": "baigiangbuoi6.html", "size": 262431, "title": "Tối ưu hiệu năng, FlatList, ảnh và bộ nhớ", "group": "Phát hành và vận hành", "groupId": 1, "desc": "JS thread, virtualization FlatList lớn, debounce tìm kiếm, thumbnail cache và đo bằng Perf Monitor.", "tags": ["Hiệu năng", "FlatList", "Debounce", "Bộ nhớ"], "archive": "Buoi+Toi+Uu+Hieu.tar.gz", "archiveSize": 18613, "unpacked": ""}, {"n": 7, "file": "baigiangbuoi7.html", "size": 272977, "title": "Kiểm thử Jest và React Native Testing Library", "group": "Chất lượng và bảo mật", "groupId": 2, "desc": "Unit test, Testing Library (findBy/getBy), mock API và kiểm thử luồng xác thực số điện thoại/OTP.", "tags": ["Jest", "Testing Library", "Mock API", "Test OTP"], "archive": "Buoi+Kiem+Thu+Jest.tar.gz", "archiveSize": 19765, "unpacked": ""}, {"n": 8, "file": "baigiangbuoi8.html", "size": 257767, "title": "CI/CD GitHub Actions và EAS Workflows", "group": "Chất lượng và bảo mật", "groupId": 2, "desc": "Tự động kiểm tra trên pull request, trigger on/push main, build & phân phối Internal Testing/TestFlight.", "tags": ["CI/CD", "GitHub Actions", "EAS Workflows", "TestFlight"], "archive": "Buoi+Ci+Cd+Github.tar.gz", "archiveSize": 16335, "unpacked": ""}, {"n": 9, "file": "baigiangbuoi9.html", "size": 264725, "title": "Bảo mật token và chống lộ khóa API", "group": "Chất lượng và bảo mật", "groupId": 2, "desc": "Phân biệt AsyncStorage vs SecureStore/Keychain, JWT, bảo vệ bí mật phía server và chống lộ API key.", "tags": ["SecureStore", "JWT", "Keychain", "API Security"], "archive": "Buoi+Bao+Mat+Token.tar.gz", "archiveSize": 17957, "unpacked": ""}, {"n": 10, "file": "baigiangbuoi10.html", "size": 277085, "title": "Tổng kết dự án React Native hoàn chỉnh", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Bản đồ kiến trúc 10 buổi, kết nối xác thực, phân quyền/xuất CSV, kiểm thử, bảo mật và vận hành thực tế.", "tags": ["Tổng kết", "Kiến trúc", "End-to-End", "Roadmap"], "archive": "Buoi+10+Tong+Ket.tar.gz", "archiveSize": 23940, "unpacked": ""}, {"n": 11, "file": "baigiangbuoi11.html", "size": 275043, "title": "React Native với MongoDB, MySQL, SQL Server", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Thiết kế backend API bảo vệ bằng token, kết nối MongoDB/MySQL (mysql2)/SQL Server, biến môi trường và CI/CD.", "tags": ["MongoDB", "MySQL", "SQL Server", "Backend API"], "archive": "", "archiveSize": 0, "unpacked": ""}, {"n": 12, "file": "baigiangbuoi12.html", "size": 277214, "title": "Tích hợp API AI Chatbox", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Xây dựng trợ lý AI chatbox, giữ ngữ cảnh hội thoại, backend ẩn khóa API, kiểm thử mock AI và an toàn dữ liệu.", "tags": ["AI Chatbox", "Streaming", "Context", "Mock Test"], "archive": "Buoi+12+Tich+Hop.tar.gz", "archiveSize": 22944, "unpacked": ""}, {"n": 13, "file": "baigiangbuoi13.html", "size": 277232, "title": "Ôn tập và 15 bài tập lớn theo nhóm", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Tổng ôn JWT/OTP, MongoDB, Docker, Cloud, CI/CD; 15 đề tài bài tập lớn, kế hoạch 4 tuần và thang điểm chấm.", "tags": ["15 đề tài", "Docker", "Cloud", "Thang điểm"], "archive": "", "archiveSize": 0, "unpacked": ""}];
-    const GROUPS = [{"id": 0, "name": "Nền tảng nâng cao", "short": "Nền tảng", "range": "Buổi 1–3", "desc": "useEffect, gọi API, Firebase OTP/Email, phân quyền file & Bluetooth.", "color": "#0b5ed7"}, {"id": 1, "name": "Phát hành và vận hành", "short": "Phát hành", "range": "Buổi 4–6", "desc": "EAS Build, Store, Analytics, OTA update và tối ưu hiệu năng FlatList.", "color": "#078e67"}, {"id": 2, "name": "Chất lượng và bảo mật", "short": "Chất lượng", "range": "Buổi 7–9", "desc": "Jest/RTL, CI/CD GitHub Actions, SecureStore, JWT & bảo mật khóa API.", "color": "#5b42d6"}, {"id": 3, "name": "Dự án hoàn chỉnh", "short": "Dự án", "range": "Buổi 10–13", "desc": "Tổng kết, MongoDB/MySQL/SQL Server, AI Chatbox và 15 bài tập lớn.", "color": "#c97a00"}];
-    
-const KEY_PROGRESS = 'rn13-progress-v1';
-const KEY_NOTES = 'rn13-notes-v1';
-const KEY_META = 'rn13-meta-v1';
-const KEY_THEME = 'rn13-theme-v1';
+<script>
+const LESSONS = [
+  { id: 1,  file: "baigiangbuoi1.html",  group: "foundation", groupLabel: "Nền tảng nâng cao",    title: "React Native Nâng cao: useEffect và gọi API" },
+  { id: 2,  file: "baigiangbuoi2.html",  group: "foundation", groupLabel: "Nền tảng nâng cao",    title: "Xác thực OTP / Email qua Firebase" },
+  { id: 3,  file: "baigiangbuoi3.html",  group: "foundation", groupLabel: "Nền tảng nâng cao",    title: "Phân quyền file, thẻ nhớ và Bluetooth (TypeScript)" },
+  { id: 4,  file: "baigiangbuoi4.html",  group: "release",    groupLabel: "Phát hành & Vận hành", title: "Đóng gói CH Play và App Store" },
+  { id: 5,  file: "baigiangbuoi5.html",  group: "release",    groupLabel: "Phát hành & Vận hành", title: "Lỗi production, Analytics và cập nhật OTA" },
+  { id: 6,  file: "baigiangbuoi6.html",  group: "release",    groupLabel: "Phát hành & Vận hành", title: "Tối ưu hiệu năng, FlatList, ảnh và bộ nhớ" },
+  { id: 7,  file: "baigiangbuoi7.html",  group: "quality",    groupLabel: "Chất lượng & Bảo mật", title: "Kiểm thử Jest và React Native Testing Library" },
+  { id: 8,  file: "baigiangbuoi8.html",  group: "quality",    groupLabel: "Chất lượng & Bảo mật", title: "CI/CD GitHub Actions" },
+  { id: 9,  file: "baigiangbuoi9.html",  group: "quality",    groupLabel: "Chất lượng & Bảo mật", title: "Bảo mật token" },
+  { id: 10, file: "baigiangbuoi10.html", group: "project",    groupLabel: "Dự án hoàn chỉnh",     title: "Tổng kết dự án" },
+  { id: 11, file: "baigiangbuoi11.html", group: "project",    groupLabel: "Dự án hoàn chỉnh",     title: "MongoDB, MySQL, SQL Server" },
+  { id: 12, file: "baigiangbuoi12.html", group: "project",    groupLabel: "Dự án hoàn chỉnh",     title: "API AI Chatbox" },
+  { id: 13, file: "bai.html",            group: "project",    groupLabel: "Dự án hoàn chỉnh",     title: "Ôn tập và bài tập nhóm" }
+];
 
-function storageGet(k, fallback) {
-  try {
-    const raw = localStorage.getItem(k);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch (e) { return fallback; }
-}
-function storageSet(k, v) {
-  try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
-}
-function getDone() {
-  const arr = storageGet(KEY_PROGRESS, []);
-  return Array.isArray(arr) ? arr.map(Number).filter(n => n >= 1 && n <= 13) : [];
-}
-function setDone(arr) {
-  const uniq = [...new Set(arr.map(Number).filter(n => n >= 1 && n <= 13))].sort((a,b) => a - b);
-  storageSet(KEY_PROGRESS, uniq);
-  return uniq;
-}
-function getNotes() {
-  const o = storageGet(KEY_NOTES, {});
-  return (o && typeof o === 'object') ? o : {};
-}
-function saveNote(n, text) {
-  const notes = getNotes();
-  if (text && text.trim()) notes[n] = text.trim();
-  else delete notes[n];
-  storageSet(KEY_NOTES, notes);
-}
-function getMeta() {
-  const o = storageGet(KEY_META, { lastOpened: null, doneAt: {} });
-  if (!o || typeof o !== 'object') return { lastOpened: null, doneAt: {} };
-  if (!o.doneAt || typeof o.doneAt !== 'object') o.doneAt = {};
-  return o;
-}
-function markOpened(n) {
-  const meta = getMeta();
-  meta.lastOpened = { n: Number(n), at: new Date().toISOString() };
-  storageSet(KEY_META, meta);
-}
-function toggleDone(n, checked) {
-  n = Number(n);
-  const done = getDone();
-  const meta = getMeta();
-  let next;
-  if (checked) {
-    next = [...new Set([...done, n])];
-    meta.doneAt[n] = new Date().toISOString();
-  } else {
-    next = done.filter(x => x !== n);
-    delete meta.doneAt[n];
-  }
-  storageSet(KEY_META, meta);
-  setDone(next);
-}
-function nextLesson() {
-  const d = getDone();
-  return LESSONS.find(x => !d.includes(x.n)) || LESSONS[0];
-}
-function norm(s) {
-  return String(s || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'D')
-    .toLowerCase();
-}
-function esc(s) {
-  return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-function fmtKB(bytes) {
-  return (bytes / 1024).toFixed(1) + ' KB';
-}
-function fmtDate(iso) {
-  if (!iso) return '';
-  try {
-    const d = new Date(iso);
-    return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
-           ' ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-  } catch (e) { return ''; }
-}
-let toastTimer = null;
-function toast(msg) {
-  const el = document.getElementById('toast');
-  if (!el) return;
+const GROUPS = [
+  { key: "foundation", label: "Nền tảng nâng cao",    color: "#0369a1" },
+  { key: "release",    label: "Phát hành & Vận hành", color: "#b45309" },
+  { key: "quality",    label: "Chất lượng & Bảo mật", color: "#6d28d9" },
+  { key: "project",    label: "Dự án hoàn chỉnh",     color: "#0f766e" }
+];
+
+const DIAG_FILES = [
+  { file: "index.html",       role: "Cổng chính học phần" },
+  { file: "dashboard.html",   role: "Dashboard tiến độ & chẩn đoán" },
+  { file: "baitaplon20.html", role: "Ngân hàng 20 Bài tập lớn (4 CSDL)", highlight: true },
+  ...LESSONS.map(l => ({ file: l.file, role: `Buổi ${l.id}: ${l.title}` }))
+];
+
+const BTL_META = {
+  1:["BTL-01","Điện máy & bảo hành","SQL Server"], 2:["BTL-02","Thư viện mượn–trả sách","MySQL"],
+  3:["BTL-03","Kho thực phẩm FEFO","SQL Server"], 4:["BTL-04","Đặt lịch khám phòng khám","MySQL"],
+  5:["BTL-05","Lớp học & điểm danh","MongoDB"], 6:["BTL-06","Quán cà phê / trà sữa","DynamoDB"],
+  7:["BTL-07","Phòng trọ & điện nước","MySQL"], 8:["BTL-08","Đặt sân thể thao","DynamoDB"],
+  9:["BTL-09","Kanban Sprint & Task","MongoDB"], 10:["BTL-10","Chi tiêu cá nhân","DynamoDB"],
+  11:["BTL-11","Thú cưng & tiêm chủng","MongoDB"], 12:["BTL-12","Tour du lịch địa phương","MySQL"],
+  13:["BTL-13","Nhà thuốc & truy vết lô","SQL Server"], 14:["BTL-14","Thi trắc nghiệm TestOnline","SQL Server"],
+  15:["BTL-15","Trợ lý AI hỏi đáp tài liệu","MongoDB"], 16:["BTL-16","Giao nhận bưu kiện Logistics","DynamoDB"],
+  17:["BTL-17","Bãi giữ xe & vé tháng","MySQL"], 18:["BTL-18","Nhân sự HRM & chấm công","SQL Server"],
+  19:["BTL-19","Thiết bị phòng máy","MongoDB"], 20:["BTL-20","Đặt vé sự kiện & QR","DynamoDB"]
+};
+
+const THEME_KEY = "rn13-theme-v1";
+const PROG_KEY = "rn13-progress-v1";
+const NOTES_KEY = "rn13-notes-v1";
+const TEAMS_KEY = "ltdd-btl20-teams-v1";
+const DONUT_CIRC = 2 * Math.PI * 72;
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const normVi = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+
+let toastTimer;
+function showToast(msg) {
+  const el = $("#toast");
   el.textContent = msg;
-  el.classList.add('show');
+  el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
 }
-function applyTheme(t) {
-  document.documentElement.setAttribute('data-theme', t);
-  const btn = document.getElementById('themeBtn');
-  if (btn) btn.innerHTML = t === 'dark' ? '&#9788; Sáng' : '&#9790; Tối';
+
+// Theme sync
+function applyTheme(dark) {
+  document.documentElement.classList.toggle("dark", dark);
+  $("#themeBtn").textContent = dark ? "☀️" : "🌙";
 }
-function initTheme() {
-  let saved = 'light';
-  try { saved = localStorage.getItem(KEY_THEME) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
-  applyTheme(saved);
-}
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  const next = cur === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem(KEY_THEME, next); } catch (e) {}
+try {
+  const saved = localStorage.getItem(THEME_KEY);
+  applyTheme(saved === "dark" || (saved === null && window.matchMedia("(prefers-color-scheme: dark)").matches));
+} catch { applyTheme(false); }
+$("#themeBtn").addEventListener("click", () => {
+  const next = !document.documentElement.classList.contains("dark");
   applyTheme(next);
-}
-window.addEventListener('storage', (e) => {
-  if ([KEY_PROGRESS, KEY_NOTES, KEY_META, KEY_THEME].includes(e.key)) {
-    if (e.key === KEY_THEME) applyTheme(e.newValue || 'light');
-    if (typeof render === 'function') render();
-  }
+  try { localStorage.setItem(THEME_KEY, next ? "dark" : "light"); } catch {}
 });
 
-
-    const CIRC = 2 * Math.PI * 64; // 402.12
-    let viewerNum = 1;
-    let timerSeconds = 45 * 60;
-    let timerBaseSeconds = 45 * 60;
-    let timerInterval = null;
-
-    function initSelectors() {
-      const gf = document.getElementById('groupFilter');
-      gf.innerHTML = `<option value="-1">Tất cả nhóm (4)</option>` +
-        GROUPS.map(g => `<option value="${g.id}">${esc(g.name)} (${esc(g.range)})</option>`).join('');
-      const vs = document.getElementById('viewerSelect');
-      vs.innerHTML = LESSONS.map(x => `<option value="${x.n}">Buổi ${x.n} - ${esc(x.file)}</option>`).join('');
-    }
-
-    function renderOverview() {
-      const d = getDone();
-      const notes = getNotes();
-      const nCount = Object.keys(notes).length;
-      const pct = Math.round((d.length / 13) * 100);
-      const todo = 13 - d.length;
-
-      document.getElementById('doneCount').textContent = d.length;
-      document.getElementById('todoCount').textContent = todo;
-      document.getElementById('todoCountNote').textContent = todo === 0 ? 'Đã hoàn tất 100%!' : `${todo} buổi chưa học`;
-      document.getElementById('notesCount').textContent = nCount;
-      document.getElementById('percent').textContent = pct + '%';
-      document.getElementById('donutFraction').textContent = `${d.length} / 13 buổi`;
-      document.getElementById('mainBar').style.width = pct + '%';
-      document.getElementById('donutArc').style.strokeDashoffset = (CIRC * (1 - d.length / 13)).toFixed(2);
-
-      const goal = document.getElementById('goalMsg');
-      if (d.length === 0) goal.textContent = 'Chọn buổi đầu tiên để bắt đầu!';
-      else if (d.length < 5) goal.textContent = 'Khởi đầu tốt! Giữ nhịp học mỗi tuần.';
-      else if (d.length < 10) goal.textContent = 'Đã qua chặng giữa, tiếp tục bứt phá!';
-      else if (d.length < 13) goal.textContent = `Chỉ còn ${todo} buổi nữa là hoàn tất khóa học!`;
-      else goal.textContent = 'Xuất sắc! Bạn đã hoàn thành đủ 13/13 buổi.';
-
-      const nxt = nextLesson();
-      const nb = document.getElementById('nextBtn');
-      nb.href = nxt.file;
-      nb.textContent = d.length >= 13 ? 'Ôn lại Buổi 1' : `Bài tiếp theo: Buổi ${nxt.n}`;
-
-      const curG = Number(document.getElementById('groupFilter').value);
-      const gg = document.getElementById('groupsGrid');
-      gg.innerHTML = GROUPS.map(g => {
-        const list = LESSONS.filter(x => x.groupId === g.id);
-        const cnt = list.filter(x => d.includes(x.n)).length;
-        const gp = Math.round((cnt / list.length) * 100);
-        return `
-          <div class="grp-card ${curG === g.id ? 'active' : ''}" role="button" tabindex="0"
-               onclick="filterByGroupCard(${g.id})"
-               onkeydown="if(event.key==='Enter'||event.key===' ') filterByGroupCard(${g.id})">
-            <div class="grp-top">
-              <span class="pill pill-g${g.id}">${esc(g.range)}</span>
-              <span class="grp-pct" style="color:${g.color}">${gp}%</span>
-            </div>
-            <div style="font-weight:700;font-size:14.5px;margin-top:8px">${esc(g.name)}</div>
-            <div class="grp-bar"><i style="width:${gp}%;background:${g.color}"></i></div>
-            <div style="font-size:12.5px;color:var(--muted)">${cnt} / ${list.length} bài hoàn thành</div>
-          </div>`;
-      }).join('');
-    }
-
-    function filterByGroupCard(gid) {
-      const gf = document.getElementById('groupFilter');
-      gf.value = Number(gf.value) === gid ? '-1' : String(gid);
-      renderOverview();
-      renderTable();
-      document.getElementById('manage').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function renderTable() {
-      const done = getDone();
-      const notes = getNotes();
-      const meta = getMeta();
-      const q = norm(document.getElementById('search').value.trim());
-      const gf = Number(document.getElementById('groupFilter').value);
-      const sf = document.getElementById('statusFilter').value;
-      const sb = document.getElementById('sortBy').value;
-
-      let rows = LESSONS.filter(x => {
-        const ok = done.includes(x.n);
-        if (gf !== -1 && x.groupId !== gf) return false;
-        if (sf === 'done' && !ok) return false;
-        if (sf === 'todo' && ok) return false;
-        if (!q) return true;
-        const hay = norm(`buoi ${x.n} ${x.title} ${x.desc} ${x.file} ${x.group} ${x.tags.join(' ')} ${notes[x.n] || ''}`);
-        return hay.includes(q);
+// Storage helpers
+function readProgress() {
+  const map = {};
+  try {
+    const raw = JSON.parse(localStorage.getItem(PROG_KEY) || "{}");
+    if (Array.isArray(raw)) {
+      raw.forEach(item => {
+        const hit = LESSONS.find(l => l.id === Number(item) || l.file === String(item));
+        if (hit) map[hit.id] = true;
       });
-
-      rows.sort((a, b) => {
-        if (sb === 'n-desc') return b.n - a.n;
-        if (sb === 'todo-first') return (done.includes(a.n) - done.includes(b.n)) || (a.n - b.n);
-        if (sb === 'size-desc') return b.size - a.size;
-        return a.n - b.n;
+    } else if (raw && typeof raw === "object") {
+      if (Array.isArray(raw.completed)) {
+        raw.completed.forEach(item => {
+          const hit = LESSONS.find(l => l.id === Number(item) || l.file === String(item));
+          if (hit) map[hit.id] = true;
+        });
+      }
+      LESSONS.forEach(l => {
+        if (raw[l.id] || raw[String(l.id)] || raw[l.file] || raw["buoi" + l.id]) map[l.id] = true;
       });
+    }
+  } catch {}
+  return map;
+}
+function writeProgress(map) {
+  const out = {};
+  LESSONS.forEach(l => { if (map[l.id]) out[String(l.id)] = true; });
+  try { localStorage.setItem(PROG_KEY, JSON.stringify(out)); } catch {}
+}
+function readNotes() {
+  try { return JSON.parse(localStorage.getItem(NOTES_KEY) || "{}") || {}; } catch { return {}; }
+}
+function writeNotes(n) {
+  try { localStorage.setItem(NOTES_KEY, JSON.stringify(n)); } catch {}
+}
+function readTeams() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(TEAMS_KEY) || "[]");
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
 
-      const body = document.getElementById('tableBody');
-      if (!rows.length) {
-        body.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--muted)">Không có buổi học nào khớp bộ lọc.</td></tr>`;
-        return;
+let progress = readProgress();
+let notes = readNotes();
+let activeTblGroup = "all";
+
+function renderStats() {
+  const done = LESSONS.filter(l => progress[l.id]).length;
+  const todo = LESSONS.length - done;
+  const pct = Math.round((done / LESSONS.length) * 100);
+  $("#kpiDone").textContent = `${done} / ${LESSONS.length}`;
+  $("#kpiLeft").textContent = todo === 0 ? "Đã hoàn tất toàn bộ 13 buổi!" : `Còn lại ${todo} buổi chưa học`;
+  $("#donutPct").textContent = `${pct}%`;
+  $("#donutSub").textContent = `${done} / ${LESSONS.length} buổi`;
+  $("#legDone").textContent = done;
+  $("#legTodo").textContent = todo;
+  $("#donutArc").style.strokeDashoffset = (DONUT_CIRC * (1 - done / LESSONS.length)).toFixed(2);
+
+  let fullGroups = 0;
+  $("#groupBars").innerHTML = GROUPS.map(g => {
+    const items = LESSONS.filter(l => l.group === g.key);
+    const gDone = items.filter(l => progress[l.id]).length;
+    const gPct = Math.round((gDone / items.length) * 100);
+    if (gDone === items.length) fullGroups += 1;
+    return `<div class="gp-item">
+      <div class="gp-head">
+        <span>${esc(g.label)}</span>
+        <span class="mono" style="color:var(--muted);font-size:12px">${gDone}/${items.length} (${gPct}%)</span>
+      </div>
+      <div class="gp-bar"><i style="width:${gPct}%;background:${g.color}"></i></div>
+      <div class="gp-links">
+        ${items.map(l => `<a href="${esc(l.file)}" class="gp-chip ${progress[l.id] ? "done" : ""}" title="${esc(l.title)}">B${l.id}${progress[l.id] ? " ✓" : ""}</a>`).join("")}
+        ${g.key === "project" ? `<a href="baitaplon20.html" class="gp-chip" style="border-color:var(--accent);color:var(--accent)">20 BTL ↗</a>` : ""}
+      </div>
+    </div>`;
+  }).join("");
+  $("#kpiGroupsDone").textContent = `${fullGroups} / ${GROUPS.length}`;
+}
+
+function renderProgressTable() {
+  const q = normVi($("#tblSearch").value.trim());
+  const rows = LESSONS.filter(l => {
+    if (activeTblGroup !== "all" && l.group !== activeTblGroup) return false;
+    if (q) {
+      const hay = normVi([l.id, "buoi " + l.id, l.file, l.groupLabel, l.title, notes[l.id] || ""].join(" "));
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const html = rows.map(l => {
+    const done = !!progress[l.id];
+    return `<tr class="${done ? "row-done" : ""}">
+      <td style="text-align:center"><input type="checkbox" data-toggle="${l.id}" ${done ? "checked" : ""} style="width:17px;height:17px;accent-color:var(--accent);cursor:pointer" aria-label="Đánh dấu hoàn thành Buổi ${l.id}" /></td>
+      <td class="mono"><strong>B${String(l.id).padStart(2, "0")}</strong></td>
+      <td><strong>${esc(l.title)}</strong></td>
+      <td><span class="badge g-${l.group}">${esc(l.groupLabel)}</span></td>
+      <td><a href="${esc(l.file)}" class="mono" style="color:var(--primary);text-decoration:underline">${esc(l.file)}</a></td>
+      <td><input class="note-inp" type="text" data-note="${l.id}" value="${esc(notes[l.id] || "")}" placeholder="Thêm ghi chú..." /></td>
+      <td><a href="${esc(l.file)}" class="btn btn-sm btn-primary">Mở →</a></td>
+    </tr>`;
+  });
+
+  if (activeTblGroup === "all" || activeTblGroup === "project") {
+    if (!q || normVi("baitaplon20.html 20 bai tap lon do an sql server mysql mongodb dynamodb").includes(q)) {
+      html.push(`<tr class="row-capstone">
+        <td style="text-align:center">★</td>
+        <td class="mono"><strong>BTL</strong></td>
+        <td><strong>Ngân hàng 20 Bài tập lớn thực tế</strong> <span class="badge b-new" style="margin-left:4px">Mới</span><div style="font-size:11.5px;color:var(--muted)">React Native TS · Node.js · SQL Server · MySQL · MongoDB · DynamoDB</div></td>
+        <td><span class="badge g-project">Tài nguyên đồ án</span></td>
+        <td><a href="baitaplon20.html" class="mono" style="color:var(--accent);text-decoration:underline;font-weight:700">baitaplon20.html</a></td>
+        <td style="font-size:12px;color:var(--muted)">Không tính vào mẫu số 13 buổi</td>
+        <td><a href="baitaplon20.html" class="btn btn-sm btn-accent">Mở →</a></td>
+      </tr>`);
+    }
+  }
+
+  $("#progressTbody").innerHTML = html.length ? html.join("") : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px">Không có dòng nào khớp bộ lọc.</td></tr>`;
+}
+
+function renderTeams() {
+  const teams = readTeams();
+  $("#kpiTeams").textContent = teams.length;
+  const box = $("#teamsBox");
+  if (!teams.length) {
+    box.innerHTML = `<div class="callout callout-info">Chưa có nhóm nào đăng ký trên trình duyệt này. Vào <a href="baitaplon20.html#nhom-github" style="color:var(--primary);font-weight:800;text-decoration:underline">baitaplon20.html → Mục 05</a> để tạo nhóm và chọn đề tài.</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="table-wrap" style="border-radius:10px">
+    <table style="min-width:360px">
+      <thead><tr><th>Tên nhóm</th><th>Đề tài</th><th>Thành viên</th></tr></thead>
+      <tbody>${teams.map(t => {
+        const m = BTL_META[Number(t.topicId)] || ["BTL-?", "Chưa rõ", "—"];
+        const count = Array.isArray(t.members) ? t.members.filter(Boolean).length : 0;
+        return `<tr>
+          <td><strong>${esc(t.name)}</strong>${t.repo ? `<div><a href="${esc(t.repo)}" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--primary);text-decoration:underline">Repo GitHub ↗</a></div>` : ""}</td>
+          <td><span class="mono"><strong>${esc(m[0])}</strong></span> · ${esc(m[1])}<div style="font-size:11px;color:var(--muted)">${esc(m[2])}</div></td>
+          <td>${count} SV</td>
+        </tr>`;
+      }).join("")}</tbody>
+    </table>
+  </div>`;
+}
+
+// Diagnostics
+let diagResults = DIAG_FILES.map(d => ({ ...d, state: "idle", label: "Chưa kiểm tra" }));
+function renderDiag() {
+  $("#diagTbody").innerHTML = diagResults.map((r, i) => {
+    const isLower = r.file === r.file.toLowerCase() && /^[a-z0-9._-]+$/.test(r.file);
+    const badgeCls = r.state === "ok" ? "st-ok" : r.state === "err" ? "st-err" : r.state === "warn" ? "st-warn" : "st-idle";
+    return `<tr class="${r.highlight ? "row-capstone" : ""}">
+      <td class="mono">${i + 1}</td>
+      <td class="mono"><strong>${esc(r.file)}</strong>${r.highlight ? ` <span class="badge b-new">Mới</span>` : ""}</td>
+      <td>${esc(r.role)}</td>
+      <td>${isLower ? `<span class="badge st-ok">✓ Hợp lệ</span>` : `<span class="badge st-err">✗ Sai quy tắc</span>`}</td>
+      <td><span class="badge ${badgeCls}">${esc(r.label)}</span></td>
+      <td><a href="${esc(r.file)}" class="btn btn-sm">Mở →</a></td>
+    </tr>`;
+  }).join("");
+}
+
+async function runDiagnostics() {
+  const sum = $("#diagSummary");
+  if (location.protocol === "file:") {
+    diagResults = DIAG_FILES.map(d => ({ ...d, state: "warn", label: "Cần HTTP / Live Server" }));
+    renderDiag();
+    sum.className = "callout callout-warn";
+    sum.innerHTML = `<strong>Đang mở qua giao thức <code>file://</code>:</strong> Trình duyệt chặn <code>fetch</code> tới tệp cục bộ vì chính sách CORS. Toàn bộ <strong>16 tên tệp</strong> đã qua kiểm tra chuẩn chữ thường (kể cả <code>baitaplon20.html</code>). Hãy mở qua <strong>VS Code Live Server</strong>, <code>npx serve</code> hoặc <strong>GitHub Pages</strong> để kiểm tra mã HTTP 200 / 404 thực tế.`;
+    return;
+  }
+
+  sum.className = "callout callout-info";
+  sum.textContent = "Đang gửi yêu cầu fetch kiểm tra 16 liên kết...";
+  let okCount = 0, errCount = 0;
+
+  diagResults = await Promise.all(DIAG_FILES.map(async d => {
+    try {
+      let res = await fetch(d.file, { method: "HEAD", cache: "no-store" });
+      if (res.status === 405 || res.status === 501) {
+        res = await fetch(d.file, { method: "GET", cache: "no-store" });
       }
-
-      body.innerHTML = rows.map(x => {
-        const ok = done.includes(x.n);
-        const dt = meta.doneAt && meta.doneAt[x.n] ? fmtDate(meta.doneAt[x.n]) : '';
-        return `
-          <tr>
-            <td><strong style="font-size:15px">${String(x.n).padStart(2,'0')}</strong></td>
-            <td style="min-width:210px">
-              <div style="font-weight:700">${esc(x.title)}</div>
-              <div style="font-size:12px;color:var(--muted);margin-top:3px">${esc(x.tags.join(' · '))}</div>
-            </td>
-            <td style="white-space:nowrap">
-              <a class="mono" href="${esc(x.file)}" onclick="markOpened(${x.n})">${esc(x.file)}</a>
-              <div style="font-size:11.5px;color:var(--muted);margin-top:3px">${fmtKB(x.size)}</div>
-              ${x.archive ? `<a href="${esc(x.archive)}" download style="font-size:11.5px;font-weight:600;display:inline-block;margin-top:3px">↓ ${esc(x.archive)}</a>` : ''}
-            </td>
-            <td><span class="pill pill-g${x.groupId}">${esc(x.group)}</span></td>
-            <td>
-              <button type="button" class="status-btn ${ok ? 'done' : ''}" onclick="onToggleRow(${x.n})">
-                ${ok ? '&#10003; Đã học' : 'Chưa học'}
-              </button>
-              ${dt ? `<span class="ts-meta">${dt}</span>` : ''}
-            </td>
-            <td>
-              <textarea class="note-input" rows="2" placeholder="Ghi chú buổi ${x.n}..." oninput="onNoteInput(${x.n}, this.value)">${esc(notes[x.n] || '')}</textarea>
-            </td>
-            <td class="no-print" style="white-space:nowrap">
-              <div style="display:flex;flex-direction:column;gap:5px">
-                <button class="btn btn-soft btn-sm" type="button" onclick="loadViewer(${x.n}, true)">Xem tại đây</button>
-                <a class="btn btn-sm" href="${esc(x.file)}" onclick="markOpened(${x.n})">Mở bài</a>
-                <a class="btn btn-outline btn-sm" href="${esc(x.file)}" target="_blank" rel="noopener" onclick="markOpened(${x.n})">Tab mới ↗</a>
-              </div>
-            </td>
-          </tr>`;
-      }).join('');
-    }
-
-    function onToggleRow(n) {
-      const ok = getDone().includes(n);
-      toggleDone(n, !ok);
-      render();
-      syncViewerDoneBtn();
-      toast(!ok ? `Đã đánh dấu hoàn thành Buổi ${n}` : `Đã chuyển Buổi ${n} về chưa học`);
-    }
-
-    let noteTimer = null;
-    function onNoteInput(n, val) {
-      saveNote(n, val);
-      clearTimeout(noteTimer);
-      noteTimer = setTimeout(() => {
-        document.getElementById('notesCount').textContent = Object.keys(getNotes()).length;
-      }, 200);
-    }
-
-    function markAll(flag) {
-      if (!flag && !confirm('Đặt lại toàn bộ tiến độ 13 buổi? (Ghi chú vẫn được giữ nguyên)')) return;
-      const meta = getMeta();
-      if (flag) {
-        const now = new Date().toISOString();
-        LESSONS.forEach(x => { if (!meta.doneAt[x.n]) meta.doneAt[x.n] = now; });
-        storageSet(KEY_META, meta);
-        setDone(LESSONS.map(x => x.n));
-        toast('Đã đánh dấu hoàn thành cả 13 buổi!');
-      } else {
-        meta.doneAt = {};
-        storageSet(KEY_META, meta);
-        setDone([]);
-        toast('Đã đặt lại tiến độ về 0/13.');
+      if (res.ok) {
+        okCount += 1;
+        return { ...d, state: "ok", label: `${res.status} OK` };
       }
-      render();
-      syncViewerDoneBtn();
+      errCount += 1;
+      return { ...d, state: "err", label: `${res.status} ${res.statusText || "Not Found"}` };
+    } catch {
+      errCount += 1;
+      return { ...d, state: "err", label: "Lỗi mạng / CORS" };
     }
+  }));
 
-    /* Inline Viewer */
-    function loadViewer(n, scroll) {
-      const it = LESSONS.find(x => x.n === Number(n)) || LESSONS[0];
-      viewerNum = it.n;
-      markOpened(it.n);
-      const card = document.getElementById('viewerCard');
-      card.classList.add('open');
-      document.getElementById('viewerTitle').textContent = `Buổi ${it.n}: ${it.title} (${it.file})`;
-      document.getElementById('viewerFrame').src = it.file;
-      document.getElementById('viewerSelect').value = String(it.n);
-      document.getElementById('viewerTabLink').href = it.file;
-      syncViewerDoneBtn();
-      if (scroll) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    function stepViewer(d) {
-      let next = viewerNum + d;
-      if (next < 1) next = 13;
-      if (next > 13) next = 1;
-      loadViewer(next, false);
-    }
-    function syncViewerDoneBtn() {
-      const ok = getDone().includes(viewerNum);
-      const b = document.getElementById('viewerDoneBtn');
-      if (!b) return;
-      b.textContent = ok ? '✓ Đã học' : 'Đánh dấu đã học';
-      b.className = ok ? 'btn btn-soft btn-sm' : 'btn btn-teal btn-sm';
-    }
-    function toggleViewerDone() {
-      onToggleRow(viewerNum);
-    }
-    function closeViewer() {
-      document.getElementById('viewerCard').classList.remove('open');
-      document.getElementById('viewerFrame').src = 'about:blank';
-    }
+  renderDiag();
+  if (errCount === 0) {
+    sum.className = "callout callout-ok";
+    sum.innerHTML = `✅ <strong>Hoàn tất:</strong> Tất cả <strong>${okCount}/${DIAG_FILES.length}</strong> tệp đều trả HTTP OK (bao gồm <code>baitaplon20.html</code>). Sẵn sàng triển khai GitHub Pages!`;
+  } else {
+    sum.className = "callout callout-bad";
+    sum.innerHTML = `⚠️ <strong>Phát hiện ${errCount} liên kết lỗi</strong> (${okCount} OK / ${DIAG_FILES.length} tổng). Kiểm tra lại xem tệp bị đánh dấu đỏ đã đặt đúng cùng thư mục và đúng chữ thường chưa.`;
+  }
+  showToast(`Chẩn đoán xong: ${okCount}/${DIAG_FILES.length} OK`);
+}
 
-    /* Timer */
-    function fmtTimer(s) {
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
-    }
-    function updateTimerUI() {
-      const el = document.getElementById('timerDisplay');
-      el.textContent = fmtTimer(timerSeconds);
-      el.classList.toggle('ended', timerSeconds === 0);
-    }
-    function setTimerMin(min) {
-      clearInterval(timerInterval); timerInterval = null;
-      timerBaseSeconds = min * 60;
-      timerSeconds = timerBaseSeconds;
-      document.getElementById('timerStartBtn').textContent = 'Bắt đầu';
-      document.getElementById('timerStatus').textContent = `Đã đặt ${min} phút`;
-      updateTimerUI();
-    }
-    function toggleTimer() {
-      const btn = document.getElementById('timerStartBtn');
-      const st = document.getElementById('timerStatus');
-      if (timerInterval) {
-        clearInterval(timerInterval); timerInterval = null;
-        btn.textContent = 'Tiếp tục';
-        st.textContent = 'Đã tạm dừng';
-        return;
-      }
-      if (timerSeconds <= 0) timerSeconds = timerBaseSeconds;
-      btn.textContent = 'Tạm dừng';
-      st.textContent = 'Đang đếm ngược...';
-      timerInterval = setInterval(() => {
-        timerSeconds = Math.max(0, timerSeconds - 1);
-        updateTimerUI();
-        if (timerSeconds === 0) {
-          clearInterval(timerInterval); timerInterval = null;
-          btn.textContent = 'Bắt đầu';
-          st.textContent = 'Hết giờ!';
-          toast('Đồng hồ lớp học đã hết giờ!');
-        }
-      }, 1000);
-    }
-    function resetTimer() {
-      clearInterval(timerInterval); timerInterval = null;
-      timerSeconds = timerBaseSeconds;
-      document.getElementById('timerStartBtn').textContent = 'Bắt đầu';
-      document.getElementById('timerStatus').textContent = 'Đã đặt lại';
-      updateTimerUI();
-    }
+// Events
+$("#progressTbody").addEventListener("change", (e) => {
+  const id = e.target.dataset.toggle;
+  if (!id) return;
+  if (e.target.checked) progress[id] = true; else delete progress[id];
+  writeProgress(progress);
+  renderStats();
+  renderProgressTable();
+  showToast(e.target.checked ? `Đã hoàn thành Buổi ${id}` : `Đã bỏ đánh dấu Buổi ${id}`);
+});
+$("#progressTbody").addEventListener("input", (e) => {
+  const id = e.target.dataset.note;
+  if (!id) return;
+  notes[id] = e.target.value;
+  writeNotes(notes);
+});
+$$("#tblGroupChips .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $$("#tblGroupChips .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    activeTblGroup = btn.dataset.group;
+    renderProgressTable();
+  });
+});
+$("#tblSearch").addEventListener("input", renderProgressTable);
 
-    /* Export / Import */
-    function downloadBlob(content, filename, mime) {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    }
-    function exportJSON() {
-      const payload = {
-        app: 'rn13-ltdd-nangcao',
-        exportedAt: new Date().toISOString(),
-        progress: getDone(),
-        notes: getNotes(),
-        meta: getMeta(),
-      };
-      downloadBlob(JSON.stringify(payload, null, 2), 'rn13-progress-backup.json', 'application/json;charset=utf-8');
-      toast('Đã xuất rn13-progress-backup.json');
-    }
-    function importJSON(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(String(reader.result));
-          if (Array.isArray(data.progress)) setDone(data.progress);
-          if (data.notes && typeof data.notes === 'object') storageSet(KEY_NOTES, data.notes);
-          if (data.meta && typeof data.meta === 'object') storageSet(KEY_META, data.meta);
-          render();
-          toast('Đã nhập tiến độ & ghi chú thành công!');
-        } catch (e) {
-          toast('File JSON không hợp lệ.');
-        }
-      };
-      reader.readAsText(file);
-    }
-    function csvCell(v) {
-      return '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    }
-    function exportCSV() {
-      const done = getDone();
-      const notes = getNotes();
-      const meta = getMeta();
-      const lines = [['Buoi', 'Tieu de', 'File HTML', 'Nhom', 'Trang thai', 'Ngay hoan thanh', 'Ma nguon mau', 'Ghi chu'].map(csvCell).join(',')];
-      LESSONS.forEach(x => {
-        const ok = done.includes(x.n);
-        lines.push([
-          x.n, x.title, x.file, x.group,
-          ok ? 'Đã học' : 'Chưa học',
-          (ok && meta.doneAt && meta.doneAt[x.n]) ? fmtDate(meta.doneAt[x.n]) : '',
-          x.archive || '',
-          notes[x.n] || ''
-        ].map(csvCell).join(','));
-      });
-      downloadBlob('\uFEFF' + lines.join('\r\n'), 'theo-doi-13-buoi-ltdd.csv', 'text/csv;charset=utf-8');
-      toast('Đã xuất theo-doi-13-buoi-ltdd.csv');
-    }
+$("#markAllBtn").addEventListener("click", () => {
+  LESSONS.forEach(l => progress[l.id] = true);
+  writeProgress(progress);
+  renderStats();
+  renderProgressTable();
+  showToast("Đã đánh dấu hoàn thành 13/13 buổi!");
+});
+$("#clearAllBtn").addEventListener("click", () => {
+  if (!confirm("Bỏ đánh dấu toàn bộ 13 buổi học?")) return;
+  progress = {};
+  writeProgress(progress);
+  renderStats();
+  renderProgressTable();
+  showToast("Đã xóa toàn bộ dấu hoàn thành.");
+});
 
-    /* Diagnostics */
-    async function runDiagnostics() {
-      const msg = document.getElementById('diagMsg');
-      const grid = document.getElementById('diagGrid');
-      const targets = ['index.html', 'dashboard.html', ...LESSONS.map(x => x.file)];
-      if (location.protocol === 'file:') {
-        msg.className = 'callout';
-        msg.innerHTML = 'Bạn đang mở bằng giao thức <span class="mono">file://</span> nên trình duyệt chặn <span class="mono">fetch()</span> kiểm tra tự động. Hãy mở qua <strong>GitHub Pages</strong> hoặc <strong>VS Code Live Server</strong> để chạy kiểm tra HTTP 200/404.';
-        grid.innerHTML = targets.map(t => `<div class="diag-item"><span class="mono">${esc(t)}</span><span class="pill pill-todo">Local</span></div>`).join('');
-        return;
-      }
-      msg.className = 'callout callout-info';
-      msg.textContent = 'Đang kiểm tra 15 file...';
-      grid.innerHTML = targets.map((t, i) => `<div class="diag-item" id="dg-${i}"><span class="mono">${esc(t)}</span><span class="pill pill-todo">...</span></div>`).join('');
-      let okCount = 0;
-      await Promise.all(targets.map(async (t, i) => {
-        const row = document.getElementById('dg-' + i);
-        try {
-          const res = await fetch(t, { method: 'HEAD', cache: 'no-store' });
-          if (res.ok) {
-            okCount++;
-            row.innerHTML = `<span class="mono">${esc(t)}</span><span class="pill pill-done">${res.status} OK</span>`;
-          } else {
-            row.innerHTML = `<span class="mono">${esc(t)}</span><span class="pill pill-err">${res.status}</span>`;
-          }
-        } catch (e) {
-          row.innerHTML = `<span class="mono">${esc(t)}</span><span class="pill pill-err">Lỗi</span>`;
-        }
-      }));
-      if (okCount === targets.length) {
-        msg.className = 'callout callout-ok';
-        msg.innerHTML = `<strong>Tuyệt vời!</strong> Cả <strong>${okCount}/${targets.length}</strong> file đều tồn tại và phản hồi HTTP OK.`;
-      } else {
-        msg.className = 'callout';
-        msg.innerHTML = `Phát hiện <strong>${targets.length - okCount}</strong> file chưa tìm thấy (${okCount}/${targets.length} OK). Kiểm tra tên chữ thường và đảm bảo đã push đủ lên GitHub.`;
-      }
-    }
+$("#runDiagBtn").addEventListener("click", runDiagnostics);
+$("#runDiagTopBtn").addEventListener("click", () => {
+  $("#chan-doan").scrollIntoView({ behavior: "smooth" });
+  runDiagnostics();
+});
+$("#copyMissingBtn").addEventListener("click", async () => {
+  const missing = diagResults.filter(r => r.state === "err").map(r => r.file);
+  const txt = missing.length ? missing.join("\n") : "Không có tệp lỗi (chưa phát hiện 404).";
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast(missing.length ? `Đã sao chép ${missing.length} tên tệp lỗi` : "Chưa có tệp lỗi nào");
+  } catch { showToast(txt); }
+});
 
-    function render() {
-      renderOverview();
-      renderTable();
+// Backup JSON export/import
+function exportBackup() {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    theme: localStorage.getItem(THEME_KEY) || "light",
+    progress: readProgress(),
+    notes: readNotes(),
+    teams: readTeams()
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "LTDD_NANGCAO_backup.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showToast("Đã xuất LTDD_NANGCAO_backup.json");
+}
+$("#exportJsonBtn").addEventListener("click", exportBackup);
+$("#exportJsonBtn2").addEventListener("click", exportBackup);
+$("#importJsonInput").addEventListener("change", async (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (data.progress && typeof data.progress === "object") {
+      localStorage.setItem(PROG_KEY, JSON.stringify(data.progress));
+      progress = readProgress();
     }
+    if (data.notes && typeof data.notes === "object") {
+      notes = data.notes;
+      writeNotes(notes);
+    }
+    if (Array.isArray(data.teams)) {
+      localStorage.setItem(TEAMS_KEY, JSON.stringify(data.teams));
+    }
+    if (data.theme === "dark" || data.theme === "light") {
+      localStorage.setItem(THEME_KEY, data.theme);
+      applyTheme(data.theme === "dark");
+    }
+    renderStats();
+    renderProgressTable();
+    renderTeams();
+    showToast("Đã khôi phục dữ liệu thành công!");
+  } catch {
+    showToast("Tệp JSON không hợp lệ!");
+  }
+  e.target.value = "";
+});
+$("#resetNotesBtn").addEventListener("click", () => {
+  if (!confirm("Xóa toàn bộ ghi chú cá nhân của 13 buổi?")) return;
+  notes = {};
+  writeNotes(notes);
+  renderProgressTable();
+  showToast("Đã xóa toàn bộ ghi chú.");
+});
 
-    initTheme();
-    initSelectors();
-    updateTimerUI();
-    render();
-  </script>
+window.addEventListener("storage", (e) => {
+  if (e.key === PROG_KEY) { progress = readProgress(); renderStats(); renderProgressTable(); }
+  if (e.key === NOTES_KEY) { notes = readNotes(); renderProgressTable(); }
+  if (e.key === TEAMS_KEY) renderTeams();
+  if (e.key === THEME_KEY) applyTheme(e.newValue === "dark");
+});
+
+renderStats();
+renderProgressTable();
+renderTeams();
+renderDiag();
+</script>
 </body>
 </html>
