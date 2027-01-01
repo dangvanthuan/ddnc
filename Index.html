@@ -1,1253 +1,637 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>React Native TypeScript Nâng Cao - 13 Buổi | Cổng bài giảng</title>
-  <meta name="description" content="Cổng bài giảng Lập trình trên Thiết bị di động (React Native TypeScript nâng cao) gồm 13 buổi (baigiangbuoi1.html đến baigiangbuoi13.html) và Dashboard theo dõi tiến độ.">
-  <style>
-:root {
-  --bg: #f3f6fb;
-  --surface: #ffffff;
-  --surface-alt: #edf2f9;
-  --surface-hover: #f7faff;
-  --text: #132033;
-  --text-soft: #36475e;
-  --muted: #5a6c84;
-  --border: #d7e1ee;
-  --border-strong: #bccadd;
-  --primary: #0b5ed7;
-  --primary-hover: #084ab0;
-  --primary-soft: #e7f1ff;
-  --teal: #078e67;
-  --teal-soft: #e4f6ef;
-  --indigo: #5b42d6;
-  --indigo-soft: #eeebff;
-  --amber: #b36b00;
-  --amber-soft: #fff3da;
-  --danger: #c62828;
-  --danger-soft: #fdecec;
-  --shadow-sm: 0 1px 2px rgba(15, 35, 65, 0.05), 0 4px 12px rgba(15, 35, 65, 0.04);
-  --shadow-md: 0 8px 28px rgba(15, 35, 65, 0.09);
-  --nav-bg: rgba(255, 255, 255, 0.88);
-  --hero-bg: linear-gradient(135deg, #063987 0%, #0b5ed7 50%, #078e67 100%);
-  --radius: 16px;
-  --radius-sm: 10px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LTDD Nâng cao — Cổng học phần React Native TypeScript (13 Buổi · 20 BTL)</title>
+<meta name="description" content="Cổng học phần Lập trình trên Thiết bị di động Nâng cao (LTDD_NANGCAO): 13 buổi giảng React Native TypeScript, Dashboard theo dõi tiến độ và Ngân hàng 20 bài tập lớn Full-Stack (baitaplon20.html)." />
+<style>
+:root{
+  --bg:#f4f7fb;--surface:#ffffff;--surface2:#eef3f9;--ink:#102033;--muted:#52647c;--line:#d5dfec;
+  --primary:#0369a1;--primary-dark:#0c4a6e;--primary-soft:#e0f2fe;
+  --accent:#0f766e;--accent-soft:#ccfbf1;
+  --amber:#b45309;--amber-soft:#fef3c7;
+  --red:#b91c1c;--red-soft:#fee2e2;
+  --violet:#6d28d9;--violet-soft:#ede9fe;
+  --indigo:#3730a3;--indigo-soft:#e0e7ff;
+  --emerald:#047857;--emerald-soft:#d1fae5;
+  --code-bg:#0d1726;--code-ink:#e2e8f0;
+  --shadow:0 10px 28px rgba(12,74,110,.09);
+  --shadow-lg:0 22px 54px rgba(12,74,110,.22);
+  --radius:18px;
 }
+html.dark{
+  --bg:#09121e;--surface:#101c2d;--surface2:#17273c;--ink:#e7f0fa;--muted:#9cb1ca;--line:#243850;
+  --primary:#38bdf8;--primary-dark:#0284c7;--primary-soft:rgba(56,189,248,.16);
+  --accent:#2dd4bf;--accent-soft:rgba(45,212,191,.16);
+  --amber:#fbbf24;--amber-soft:rgba(251,191,36,.16);
+  --red:#f87171;--red-soft:rgba(248,113,113,.16);
+  --violet:#a78bfa;--violet-soft:rgba(167,139,250,.18);
+  --indigo:#818cf8;--indigo-soft:rgba(129,140,248,.18);
+  --emerald:#34d399;--emerald-soft:rgba(52,211,153,.16);
+  --code-bg:#050b14;--code-ink:#e2e8f0;
+  --shadow:0 12px 30px rgba(0,0,0,.35);
+  --shadow-lg:0 24px 56px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.58;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
-[data-theme="dark"] {
-  --bg: #0b1320;
-  --surface: #121d30;
-  --surface-alt: #18253d;
-  --surface-hover: #1d2d49;
-  --text: #edf3fb;
-  --text-soft: #c7d5e7;
-  --muted: #8ea2bd;
-  --border: #25354f;
-  --border-strong: #354a6b;
-  --primary: #4c95ff;
-  --primary-hover: #6aa7ff;
-  --primary-soft: rgba(76, 149, 255, 0.16);
-  --teal: #34d399;
-  --teal-soft: rgba(52, 211, 153, 0.15);
-  --indigo: #a796ff;
-  --indigo-soft: rgba(167, 150, 255, 0.16);
-  --amber: #f5b942;
-  --amber-soft: rgba(245, 185, 66, 0.16);
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.15);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
-  --nav-bg: rgba(18, 29, 48, 0.88);
-  --hero-bg: linear-gradient(135deg, #071e46 0%, #0b4193 52%, #065b45 100%);
-}
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-badge{width:38px;height:38px;border-radius:11px;flex-shrink:0;background:linear-gradient(135deg,#0369a1,#0f766e);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13.5px;box-shadow:0 4px 12px rgba(3,105,161,.28)}
+.brand-text strong{display:block;font-size:14px;font-weight:850;letter-spacing:-.01em;white-space:nowrap}
+.brand-text span{display:block;font-size:11px;color:var(--muted);white-space:nowrap}
+.nav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a,.icon-btn{white-space:nowrap;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid transparent;background:transparent;cursor:pointer;transition:.16s ease}
+.nav a:hover,.icon-btn:hover{background:var(--surface2);color:var(--ink)}
+.nav a.active{background:var(--primary-soft);color:var(--primary)}
+.nav a.nav-highlight{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
+.nav a.nav-highlight:hover{background:var(--accent);color:#fff}
+.icon-btn{border-color:var(--line);background:var(--surface);width:36px;height:36px;padding:0;display:grid;place-items:center;flex-shrink:0}
 
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: var(--primary); text-decoration: none; }
-a:hover { text-decoration: underline; }
-button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+/* Wrap & Hero */
+.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 72px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:34px 28px 28px;background:linear-gradient(130deg,#082f49 0%,#0369a1 52%,#0f766e 100%);color:#fff;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 68%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:750;margin-bottom:14px}
+.hero h1{margin:0;max-width:860px;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.025em;font-weight:900}
+.hero p.lead{margin:12px 0 0;max-width:780px;font-size:clamp(.95rem,1.4vw,1.06rem);color:rgba(255,255,255,.92)}
+.hero-actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:11px;font-size:13.5px;font-weight:750;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:.16s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(12,74,110,.12)}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-accent:hover{filter:brightness(.94)}
+.btn-hero{background:#fff;color:#0c4a6e;border-color:#fff}
+.btn-hero-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:9px}
+.pill-row{margin-top:16px;display:flex;flex-wrap:wrap;gap:7px}
+.hero-pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2)}
 
-/* Top Navbar */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-.topbar-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 10px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  color: var(--text);
-  font-size: 16px;
-  letter-spacing: -0.01em;
-}
-.brand:hover { text-decoration: none; }
-.brand-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--hero-bg);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  box-shadow: 0 3px 10px rgba(11, 94, 215, 0.25);
-}
-.brand-sub {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-}
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.nav-link {
-  padding: 7px 13px;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-soft);
-  transition: background 0.15s, color 0.15s;
-}
-.nav-link:hover { background: var(--surface-alt); color: var(--text); text-decoration: none; }
-.nav-link.active { background: var(--primary-soft); color: var(--primary); }
-.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 36px;
-  min-width: 36px;
-  padding: 0 11px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-soft);
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background 0.15s, border-color 0.15s;
-}
-.icon-btn:hover { background: var(--surface-alt); border-color: var(--border-strong); color: var(--text); }
+/* KPI Grid */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px}
+.kpi .val{font-size:1.85rem;font-weight:900;letter-spacing:-.03em;color:var(--primary);line-height:1.1}
+.kpi .lbl{font-size:13px;font-weight:750}
+.kpi .sub{font-size:11.5px;color:var(--muted)}
+.kpi-link{transition:.16s ease}
+.kpi-link:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mini-bar{height:7px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:6px}
+.mini-bar>i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .25s ease}
 
-/* Hero */
-.hero {
-  background: var(--hero-bg);
-  color: #ffffff;
-  padding: 38px 20px 44px;
-  position: relative;
-  overflow: hidden;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle at 82% 20%, rgba(255,255,255,0.13) 0%, transparent 42%),
-                    radial-gradient(circle at 15% 85%, rgba(52,211,153,0.16) 0%, transparent 38%);
-  pointer-events: none;
-}
-.hero-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  margin-bottom: 14px;
-}
-.hero h1 {
-  margin: 0 0 10px;
-  font-size: clamp(26px, 3.6vw, 38px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-.hero-sub {
-  margin: 0;
-  font-size: 16px;
-  max-width: 780px;
-  color: rgba(255, 255, 255, 0.92);
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
-}
+/* Sections */
+section.block{margin-top:40px;scroll-margin-top:76px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sec-no{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);background:var(--primary-soft);padding:4px 10px;border-radius:999px;margin-bottom:6px}
+.sec-head h2{margin:0;font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.sec-head p{margin:5px 0 0;color:var(--muted);font-size:14px;max-width:780px}
 
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  background: var(--primary);
-  color: #ffffff;
-  text-decoration: none;
-  transition: transform 0.12s, background 0.15s, box-shadow 0.15s;
-  white-space: nowrap;
-}
-.btn:hover { background: var(--primary-hover); text-decoration: none; transform: translateY(-1px); }
-.btn:active { transform: translateY(0); }
-.btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
-.btn-white { background: #ffffff; color: #084ab0; box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
-.btn-white:hover { background: #f0f6ff; color: #063987; }
-.btn-glass { background: rgba(255,255,255,0.14); color: #ffffff; border-color: rgba(255,255,255,0.32); }
-.btn-glass:hover { background: rgba(255,255,255,0.24); }
-.btn-soft { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
-.btn-soft:hover { background: var(--border); }
-.btn-teal { background: var(--teal); color: #ffffff; }
-.btn-teal:hover { filter: brightness(0.93); }
-.btn-danger { background: var(--danger); color: #ffffff; }
-.btn-danger:hover { filter: brightness(0.92); }
-.btn-outline { background: transparent; color: var(--primary); border-color: var(--border-strong); }
-.btn-outline:hover { background: var(--primary-soft); border-color: var(--primary); }
+/* Featured Capstone Banner (baitaplon20.html) */
+.btl-feature{background:var(--surface);border:2px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:22px;padding:22px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.45fr 1fr;gap:20px;align-items:center}
+.btl-badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btl-feature h3{margin:0;font-size:clamp(1.2rem,2.1vw,1.5rem);font-weight:900;letter-spacing:-.02em;line-height:1.22}
+.btl-feature p{margin:8px 0 14px;font-size:13.8px;color:var(--muted)}
+.btl-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.btl-jump{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:750;background:var(--surface2);border:1px solid var(--line);color:var(--ink);transition:.15s ease}
+.btl-jump:hover{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.btl-right{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.db-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.db-tile{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.db-tile strong{display:block;font-size:13px}
+.db-tile span{font-size:11.5px;color:var(--muted)}
 
-/* Container & Layout */
-.wrap {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 24px 20px 44px;
-}
-.section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 30px 0 14px;
-}
-.section-head h2 {
-  margin: 0;
-  font-size: 21px;
-  letter-spacing: -0.015em;
-}
-.section-head p {
-  margin: 2px 0 0;
-  font-size: 13.5px;
-  color: var(--muted);
-}
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.g-foundation{background:var(--primary-soft);color:var(--primary)}
+.g-release{background:var(--amber-soft);color:var(--amber)}
+.g-quality{background:var(--violet-soft);color:var(--violet)}
+.g-project{background:var(--accent-soft);color:var(--accent)}
+.b-new{background:var(--emerald-soft);color:var(--emerald)}
+.b-sqlserver{background:var(--indigo-soft);color:var(--indigo)}
+.b-mysql{background:var(--primary-soft);color:var(--primary)}
+.b-mongodb{background:var(--emerald-soft);color:var(--emerald)}
+.b-dynamodb{background:var(--amber-soft);color:var(--amber)}
 
-/* Cards & Stats */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px;
-  box-shadow: var(--shadow-sm);
-}
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-  gap: 14px;
-  margin-top: -26px;
-  position: relative;
-  z-index: 2;
-}
-.stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.stat-label { font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-.stat-val { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-.stat-note { font-size: 12.5px; color: var(--muted); }
-.progress-track {
-  height: 9px;
-  background: var(--surface-alt);
-  border-radius: 999px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--primary), var(--teal));
-  border-radius: 999px;
-  transition: width 0.35s ease;
-}
+/* Toolbar */
+.toolbar{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.toolbar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.search-box{flex:1;min-width:240px;position:relative}
+.search-box input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:11px;background:var(--bg);font-size:13.5px;outline:none}
+.search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.search-box .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+.select-ctrl{padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);font-size:13px;font-weight:650;cursor:pointer}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:750;border:1px solid var(--line);background:var(--surface2);color:var(--muted);cursor:pointer;transition:.15s}
+.chip:hover{color:var(--ink)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
 
-/* Pills / Badges */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.pill-g0 { background: var(--primary-soft); color: var(--primary); }
-.pill-g1 { background: var(--teal-soft); color: var(--teal); }
-.pill-g2 { background: var(--indigo-soft); color: var(--indigo); }
-.pill-g3 { background: var(--amber-soft); color: var(--amber); }
-.pill-done { background: var(--teal-soft); color: var(--teal); }
-.pill-todo { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
-.pill-warn { background: var(--amber-soft); color: var(--amber); }
-.pill-err { background: var(--danger-soft); color: var(--danger); }
-.mono {
-  font-family: var(--mono);
-  font-size: 12.5px;
-  background: var(--surface-alt);
-  padding: 2px 7px;
-  border-radius: 6px;
-  color: var(--text-soft);
-  border: 1px solid var(--border);
-}
+/* Lesson cards */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(335px,1fr));gap:14px}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:.18s ease;box-shadow:var(--shadow)}
+.lcard:hover{transform:translateY(-2px);border-color:var(--primary)}
+.lcard.done{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent-soft) 24%,var(--surface))}
+.lcard.capstone{border:2px dashed var(--accent);background:linear-gradient(155deg,color-mix(in srgb,var(--accent-soft) 35%,var(--surface)),var(--surface))}
+.lcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lcard-no{font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:.03em}
+.lcard h3{margin:0;font-size:15.5px;font-weight:850;line-height:1.3;letter-spacing:-.01em}
+.lcard p.desc{margin:0;font-size:13px;color:var(--muted);line-height:1.48}
+.tag-row{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11px;font-weight:650;padding:2px 8px;border-radius:6px;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.file-pill{font-size:11.5px;color:var(--primary);background:var(--primary-soft);padding:2px 8px;border-radius:6px;display:inline-block}
+.lcard-foot{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:750;cursor:pointer;user-select:none}
+.chk input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
 
-/* Controls */
-.toolbar {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin: 18px 0 12px;
-}
-.search-box {
-  position: relative;
-  flex: 1;
-  min-width: 240px;
-}
-.search-box svg {
-  position: absolute;
-  left: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted);
-  pointer-events: none;
-}
-.input, .select {
-  padding: 10px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  font-size: 14px;
-  color: var(--text);
-}
-.search-box .input { width: 100%; padding-left: 38px; }
-.chips {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-.chip {
-  padding: 6px 13px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-soft);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.14s;
-}
-.chip:hover { border-color: var(--primary); color: var(--primary); }
-.chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+/* Resource Panel */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tree{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:14px;font-size:12px;line-height:1.65;overflow-x:auto;margin:0}
+.tree .hl{color:#5eead4;font-weight:700}
+.tree .dim{color:#94a3b8}
 
-/* Alerts / Notes */
-.callout {
-  background: var(--amber-soft);
-  border: 1px solid rgba(179, 107, 0, 0.3);
-  border-radius: 14px;
-  padding: 14px 16px;
-  font-size: 13.5px;
-  line-height: 1.58;
-  color: var(--text);
-}
-.callout-info {
-  background: var(--primary-soft);
-  border-color: rgba(11, 94, 215, 0.25);
-}
-.callout-ok {
-  background: var(--teal-soft);
-  border-color: rgba(7, 142, 103, 0.28);
-}
-
-/* Modal Preview Viewer */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(8, 16, 30, 0.72);
-  backdrop-filter: blur(4px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.modal-backdrop.open { display: flex; }
-.modal-shell {
-  width: min(1280px, 100%);
-  height: min(90vh, 920px);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-}
-.modal-shell.fullscreen {
-  width: 100vw;
-  height: 100vh;
-  border-radius: 0;
-  border: 0;
-}
-.modal-backdrop.has-fs { padding: 0; }
-.modal-head {
-  padding: 10px 14px;
-  background: var(--surface-alt);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.modal-title {
-  font-weight: 700;
-  font-size: 14.5px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.modal-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.modal-frame-wrap {
-  position: relative;
-  flex: 1;
-  background: #fff;
-}
-.modal-frame {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-  background: #fff;
-}
-.modal-foot {
-  padding: 7px 14px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 12.5px;
-  color: var(--muted);
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-/* Table */
-.table-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow-x: auto;
-  box-shadow: var(--shadow-sm);
-}
-table { width: 100%; border-collapse: collapse; min-width: 760px; }
-th, td {
-  padding: 12px 13px;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  vertical-align: top;
-  font-size: 13.5px;
-}
-th {
-  background: var(--surface-alt);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  font-weight: 700;
-  white-space: nowrap;
-}
-tr:last-child td { border-bottom: 0; }
-tbody tr:hover { background: var(--surface-hover); }
+/* Footer */
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+footer a:hover{color:var(--primary);text-decoration:underline}
 
 /* Toast */
-.toast {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 300;
-  background: #132033;
-  color: #fff;
-  padding: 11px 16px;
-  border-radius: 12px;
-  font-size: 13.5px;
-  font-weight: 600;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-  transition: opacity 0.22s, transform 0.22s;
-}
-.toast.show { opacity: 1; transform: translateY(0); }
+.toast{position:fixed;bottom:20px;right:20px;z-index:120;background:#0c4a6e;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:750;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s ease}
+.toast.show{opacity:1;transform:translateY(0)}
 
-footer {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  padding: 20px;
-  font-size: 13px;
-  text-align: center;
+@media (max-width:960px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .btl-feature{grid-template-columns:1fr}
 }
-footer a { font-weight: 600; }
-
-/* Responsive */
-@media (max-width: 720px) {
-  .hero { padding: 28px 16px 36px; }
-  .wrap { padding: 18px 14px 36px; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); margin-top: -18px; }
-  .stat-val { font-size: 24px; }
-  .topbar-inner { padding: 10px 14px; }
-}
-@media print {
-  .topbar, .hero-actions, .toolbar, .chips, .no-print, .modal-backdrop, .toast { display: none !important; }
-  .hero { background: none !important; color: #000 !important; padding: 10px 0 !important; }
-  .hero-sub, .hero-badge { color: #333 !important; border-color: #999 !important; }
-  .card, .stat-card, .table-wrap { box-shadow: none !important; border-color: #ccc !important; }
-  .stats-grid { margin-top: 8px !important; }
-  body { background: #fff !important; color: #000 !important; }
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
-}
-.lesson-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
-  position: relative;
-}
-.lesson-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--primary);
-}
-.lesson-card.is-done {
-  border-color: rgba(7, 142, 103, 0.48);
-}
-.lesson-card.is-done::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 14px; bottom: 14px;
-  width: 4px;
-  border-radius: 0 4px 4px 0;
-  background: var(--teal);
-}
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.lesson-num {
-  font-size: 26px;
-  font-weight: 800;
-  color: var(--primary);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-.lesson-card.is-done .lesson-num { color: var(--teal); }
-.lesson-title {
-  margin: 0;
-  font-size: 16.5px;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-}
-.lesson-desc {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--muted);
-  flex: 1;
-}
-.tag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.mini-tag {
-  font-size: 11.5px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: var(--surface-alt);
-  color: var(--text-soft);
-  border: 1px solid var(--border);
-  font-weight: 600;
-}
-.file-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 12px;
-  color: var(--muted);
-}
-.card-actions {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-}
-.check-label {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  color: var(--text-soft);
-  user-select: none;
-}
-.check-label input { width: 16px; height: 16px; accent-color: var(--teal); cursor: pointer; }
-
-/* List view */
-.grid.list-view { grid-template-columns: 1fr; gap: 10px; }
-.grid.list-view .lesson-card {
-  display: grid;
-  grid-template-columns: 64px minmax(220px, 1.4fr) minmax(180px, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-}
-.grid.list-view .card-top { flex-direction: column; align-items: flex-start; gap: 4px; }
-.grid.list-view .tag-row { display: none; }
-.grid.list-view .card-actions { border-top: 0; padding-top: 0; justify-content: flex-end; }
-@media (max-width: 900px) {
-  .grid.list-view .lesson-card { grid-template-columns: 1fr; }
-  .grid.list-view .card-actions { border-top: 1px solid var(--border); padding-top: 10px; justify-content: flex-start; }
-}
-
-/* Roadmap */
-.roadmap-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-  gap: 14px;
-}
-.road-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-  cursor: pointer;
-  text-align: left;
-  transition: border-color 0.15s, transform 0.15s;
-}
-.road-card:hover { border-color: var(--primary); transform: translateY(-2px); }
-.road-bar { height: 7px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; margin: 10px 0 6px; }
-.road-bar > i { display: block; height: 100%; width: 0%; transition: width 0.3s; }
-.road-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); font-weight: 600; }
-
-/* View switch */
-.seg {
-  display: inline-flex;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--surface);
-}
-.seg button {
-  border: 0;
-  background: transparent;
-  padding: 8px 12px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
-.seg button.active { background: var(--primary-soft); color: var(--primary); }
-.empty-state {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 40px 20px;
-  background: var(--surface);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius);
-  color: var(--muted);
+@media (max-width:720px){
+  .grid-2,.cards-grid{grid-template-columns:1fr}
+  .brand-text span{display:none}
+  .hero{padding:24px 18px}
 }
 </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/><circle cx="12" cy="9" r="2.2"/></svg></span>
-        <span>
-          LTDD Nâng Cao
-          <span class="brand-sub">React Native TypeScript · 13 buổi</span>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a class="nav-link active" href="index.html" aria-current="page">Trang chủ</a>
-        <a class="nav-link" href="dashboard.html">Dashboard</a>
-        <a class="nav-link" href="#roadmap">Lộ trình</a>
-        <a class="nav-link" href="#resources">Mã nguồn mẫu</a>
-        <button class="icon-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Đổi giao diện sáng tối">&#9790; Tối</button>
-      </nav>
-    </div>
-  </header>
 
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <div class="brand-badge">RN13</div>
+      <div class="brand-text">
+        <strong>LTDD Nâng cao — React Native TS</strong>
+        <span>Cổng học phần · 13 Buổi · 20 Bài tập lớn</span>
+      </div>
+    </a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="index.html" class="active">Trang chủ</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="#lo-trinh">13 Buổi học</a>
+      <a href="baitaplon20.html" class="nav-highlight">20 Bài tập lớn</a>
+      <a href="#tai-nguyen">Cấu trúc &amp; Lưu trữ</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
   <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-badge">&#9679; HỌC PHẦN THỰC HÀNH · 13 BÀI GIẢNG HTML TƯƠNG TÁC</div>
-      <h1>Lập trình trên Thiết bị di động</h1>
-      <p class="hero-sub">
-        <strong>React Native TypeScript nâng cao — 13 buổi.</strong> Mở trực tiếp từng bài từ
-        <span style="font-family:var(--mono);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px">baigiangbuoi1.html</span>
-        đến
-        <span style="font-family:var(--mono);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px">baigiangbuoi13.html</span>,
-        xem trước ngay trên trang, tải mã nguồn mẫu <span style="font-family:var(--mono)">.tar.gz</span> và đồng bộ tiến độ với Dashboard.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-white" id="nextBtn" href="baigiangbuoi1.html" onclick="markOpened(nextLesson().n)">Học tiếp Buổi 1</a>
-        <a class="btn btn-glass" href="dashboard.html">Mở Dashboard quản lý</a>
-        <button class="btn btn-glass" type="button" onclick="openPreview(nextLesson().n)">Xem nhanh bài tiếp theo</button>
+    <div class="eyebrow">📚 Học phần LTDD_NANGCAO · React Native TypeScript · Node.js REST API</div>
+    <h1>Lập trình trên Thiết bị di động Nâng cao: Từ 13 buổi thực chiến đến 20 Bài tập lớn</h1>
+    <p class="lead">Cổng học tập trung tâm kết nối đầy đủ <strong>13 bài giảng</strong> (từ <code>useEffect</code>/API, Firebase OTP, bảo mật token, kiểm thử Jest, CI/CD đến kết nối đa CSDL và AI Chatbox), trang <strong>Dashboard theo dõi tiến độ &amp; chẩn đoán link</strong>, và ngân hàng <strong>20 Bài tập lớn thực tế</strong> (<code>baitaplon20.html</code>).</p>
+    <div class="hero-actions">
+      <a href="baitaplon20.html" class="btn btn-hero">🚀 Khám phá 20 Bài tập lớn</a>
+      <a href="dashboard.html" class="btn btn-hero-ghost">📊 Mở Dashboard tiến độ</a>
+      <a href="#lo-trinh" class="btn btn-hero-ghost">📚 Lộ trình 13 buổi học</a>
+    </div>
+    <div class="pill-row">
+      <span class="hero-pill">13 buổi giảng · 4 nhóm chủ đề</span>
+      <span class="hero-pill">20 đề tài đồ án · 4 CSDL</span>
+      <span class="hero-pill">Đồng bộ LocalStorage offline</span>
+      <span class="hero-pill">Chẩn đoán 404 GitHub Pages</span>
+    </div>
+  </section>
+
+  <!-- KPI STRIP -->
+  <div class="kpis">
+    <div class="kpi">
+      <div class="val" id="kpiDone">0 / 13</div>
+      <div class="lbl">Tiến độ hoàn thành</div>
+      <div class="sub" id="kpiPctText">0% lộ trình 13 buổi</div>
+      <div class="mini-bar"><i id="kpiBar"></i></div>
+    </div>
+    <div class="kpi">
+      <div class="val">4</div>
+      <div class="lbl">Nhóm chủ đề trọng tâm</div>
+      <div class="sub">Nền tảng · Phát hành · Bảo mật · Dự án</div>
+    </div>
+    <a href="baitaplon20.html" class="kpi kpi-link">
+      <div class="val" style="color:var(--accent)">20</div>
+      <div class="lbl">Bài tập lớn thực tế ↗</div>
+      <div class="sub">baitaplon20.html · 4 CSDL × 5 đề</div>
+    </a>
+    <a href="baitaplon20.html#nhom-github" class="kpi kpi-link">
+      <div class="val" id="kpiTeams">0</div>
+      <div class="lbl">Nhóm đã đăng ký ↗</div>
+      <div class="sub">Đọc từ ltdd-btl20-teams-v1</div>
+    </a>
+  </div>
+
+  <!-- FEATURED CAPSTONE SECTION (baitaplon20.html) -->
+  <section class="block" id="bai-tap-lon">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">Mới cập nhật · Tài nguyên đồ án môn học</span>
+        <h2>Ngân hàng 20 Bài tập lớn thực tế (<code class="mono">baitaplon20.html</code>)</h2>
+        <p>Kế thừa và mở rộng trực tiếp từ <strong>Buổi 13 (<code>bai.html</code>)</strong>: nâng từ 15 đề nền tảng lên <strong>20 đề tài</strong>, bổ sung AWS DynamoDB, công cụ chia nhóm/xuất CSV, bộ giả lập bảo mật OTP/API Key/AI và thang điểm 100.</p>
+      </div>
+    </div>
+
+    <div class="btl-feature">
+      <div>
+        <div class="btl-badge-row">
+          <span class="badge b-new">★ Mới tích hợp</span>
+          <span class="badge g-project">Full-Stack Mobile</span>
+          <span class="badge b-sqlserver">Node.js + Express + TS</span>
+          <span class="badge g-quality">Docker &amp; CI/CD</span>
+        </div>
+        <h3>Đặc tả chi tiết 20 đồ án cho nhóm 4–5 sinh viên</h3>
+        <p>Mỗi đề tài đều có sẵn phân quyền RBAC, CRUD 4 thao tác, schema CSDL, REST endpoints, cơ chế xác thực OTP/email/JWT, proxy giấu API key bên thứ 3, tính năng AI và tối ưu FlatList/fetch. Bấm vào từng lối tắt để nhảy thẳng đến mục cần xem:</p>
+        <div class="btl-chips">
+          <a class="btl-jump" href="baitaplon20.html#de-tai">01 · 20 Đề tài &amp; Bộ lọc</a>
+          <a class="btl-jump" href="baitaplon20.html#kien-truc">02 · Code mẫu 4 CSDL</a>
+          <a class="btl-jump" href="baitaplon20.html#toi-uu">03 · Simulator FlatList/Fetch</a>
+          <a class="btl-jump" href="baitaplon20.html#bao-mat">04 · Lab OTP · Key · AI</a>
+          <a class="btl-jump" href="baitaplon20.html#nhom-github">05 · Tạo nhóm &amp; GitHub</a>
+          <a class="btl-jump" href="baitaplon20.html#docker-ci">06 · Docker Compose 4 CSDL</a>
+          <a class="btl-jump" href="baitaplon20.html#cham-diem">07 · Thang điểm 100</a>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="baitaplon20.html" class="btn btn-accent">Mở baitaplon20.html →</a>
+          <a href="baitaplon20.html#nhom-github" class="btn">Đăng ký nhóm &amp; đề tài</a>
+          <a href="dashboard.html#chan-doan" class="btn">Kiểm tra liên kết 404</a>
+        </div>
+      </div>
+
+      <div class="btl-right">
+        <div style="font-size:12.5px;font-weight:850;color:var(--primary);text-transform:uppercase;letter-spacing:.04em">Cân bằng 4 hệ CSDL · 4 × 5 = 20 đề</div>
+        <div class="db-grid">
+          <div class="db-tile">
+            <strong>SQL Server</strong>
+            <span>5 đề · driver <code>mssql</code></span>
+          </div>
+          <div class="db-tile">
+            <strong>MySQL</strong>
+            <span>5 đề · driver <code>mysql2</code></span>
+          </div>
+          <div class="db-tile">
+            <strong>MongoDB</strong>
+            <span>5 đề · driver <code>mongoose</code></span>
+          </div>
+          <div class="db-tile">
+            <strong>AWS DynamoDB</strong>
+            <span>5 đề · <code>SDK v3</code> (mở rộng)</span>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);line-height:1.5">
+          <strong>Đồng bộ tự động:</strong> Chủ đề Sáng/Tối dùng chung khóa <code>rn13-theme-v1</code>; danh sách nhóm đăng ký bên trong <code>baitaplon20.html</code> dùng khóa <code>ltdd-btl20-teams-v1</code> và hiển thị trực tiếp ở trang này &amp; Dashboard.
+        </div>
       </div>
     </div>
   </section>
 
-  <main class="wrap">
-    <section class="stats-grid" aria-label="Thống kê nhanh">
-      <div class="stat-card">
-        <span class="stat-label">Tổng bài giảng</span>
-        <span class="stat-val">13</span>
-        <span class="stat-note">baigiangbuoi1 → baigiangbuoi13</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">Đã hoàn thành</span>
-        <span class="stat-val" id="doneCount" style="color:var(--teal)">0</span>
-        <span class="stat-note" id="todoNote">Còn 13 buổi chưa học</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">Tiến độ học</span>
-        <span class="stat-val" id="percent">0%</span>
-        <div class="progress-track"><div class="progress-fill" id="mainBar"></div></div>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">Mở gần nhất</span>
-        <span class="stat-val" id="lastVal" style="font-size:20px;padding-top:4px">Chưa mở</span>
-        <span class="stat-note" id="lastNote"><a href="dashboard.html">Xem chi tiết tại Dashboard →</a></span>
-      </div>
-    </section>
-
-    <div class="section-head" id="lessons">
+  <!-- 13-SESSION ROADMAP -->
+  <section class="block" id="lo-trinh">
+    <div class="sec-head">
       <div>
-        <h2>Danh sách 13 buổi học</h2>
-        <p>Tìm kiếm không dấu (vd: <em>xac thuc</em>, <em>bao mat</em>, <em>kiem thu</em>, <em>docker</em>) hoặc lọc theo nhóm chủ đề.</p>
+        <span class="sec-no">Lộ trình học phần · 13 buổi</span>
+        <h2>Danh mục 13 bài giảng &amp; Tài nguyên đồ án</h2>
+        <p>Tick ô hoàn thành trên từng buổi học để tự động đồng bộ tiến độ với <a href="dashboard.html" style="color:var(--primary);font-weight:700;text-decoration:underline">Dashboard</a> qua <code>localStorage</code>. Mọi tên file đều dùng chữ thường để tương thích GitHub Pages.</p>
       </div>
-      <div class="seg" role="group" aria-label="Kiểu hiển thị">
-        <button type="button" id="viewGridBtn" class="active" onclick="setView('grid')">Lưới thẻ</button>
-        <button type="button" id="viewListBtn" onclick="setView('list')">Danh sách</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm" id="markAllBtn" type="button">✓ Đánh dấu tất cả</button>
+        <button class="btn btn-sm" id="resetProgBtn" type="button">Đặt lại tiến độ</button>
       </div>
     </div>
 
     <div class="toolbar">
-      <div class="search-box">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input class="input" id="search" type="search" placeholder="Tìm OTP, Firebase, Bluetooth, EAS, Jest, CI/CD, MongoDB, Docker, AI..." oninput="renderCards()">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <span class="ico">🔍</span>
+          <input id="searchInput" type="search" placeholder="Tìm không dấu: useeffect, otp, bluetooth, flatlist, jest, docker, ai, baitaplon..." />
+        </div>
+        <select id="statusFilter" class="select-ctrl" aria-label="Lọc trạng thái">
+          <option value="all">Trạng thái: Tất cả</option>
+          <option value="done">Đã hoàn thành</option>
+          <option value="todo">Chưa hoàn thành</option>
+        </select>
+        <a href="dashboard.html" class="btn btn-sm btn-primary">📊 Thống kê chi tiết</a>
       </div>
-      <select class="select" id="statusFilter" onchange="renderCards()" aria-label="Lọc trạng thái">
-        <option value="all">Tất cả trạng thái</option>
-        <option value="todo">Chưa học</option>
-        <option value="done">Đã học</option>
-      </select>
-      <a class="btn btn-soft btn-sm" href="dashboard.html">Dashboard chi tiết</a>
+      <div class="toolbar-row">
+        <div class="chip-row" id="groupChips">
+          <button class="chip active" data-group="all">Tất cả (13 + BTL)</button>
+          <button class="chip" data-group="foundation">Nền tảng nâng cao (3)</button>
+          <button class="chip" data-group="release">Phát hành &amp; Vận hành (3)</button>
+          <button class="chip" data-group="quality">Chất lượng &amp; Bảo mật (3)</button>
+          <button class="chip" data-group="project">Dự án hoàn chỉnh (4)</button>
+        </div>
+        <span id="countText" style="font-size:12.5px;font-weight:750;color:var(--muted)">Hiển thị 13 bài giảng + 1 cổng 20 BTL</span>
+      </div>
     </div>
 
-    <div class="chips" id="groupChips" role="group" aria-label="Lọc theo nhóm chủ đề"></div>
+    <div class="cards-grid" id="lessonsGrid"></div>
+  </section>
 
-    <div class="grid" id="grid"></div>
-
-    <div class="section-head" id="roadmap">
+  <!-- FOLDER STRUCTURE & LOCAL STORAGE -->
+  <section class="block" id="tai-nguyen">
+    <div class="sec-head">
       <div>
-        <h2>Lộ trình 4 giai đoạn</h2>
-        <p>Nhấn vào từng giai đoạn để lọc nhanh các buổi tương ứng ở phía trên.</p>
-      </div>
-      <button class="btn btn-soft btn-sm" type="button" onclick="selectGroup(-1)">Hiện tất cả 13 buổi</button>
-    </div>
-    <div class="roadmap-grid" id="roadmapGrid"></div>
-
-    <div class="section-head" id="resources">
-      <div>
-        <h2>Kho mã nguồn mẫu thực hành (<span style="font-family:var(--mono);font-size:17px">.tar.gz</span>)</h2>
-        <p>11 gói mã nguồn duy nhất có trong thư mục <span class="mono">LTDD_NANGCAO/</span> (đã lược bỏ các bản sao trùng <span class="mono">(1)</span>, <span class="mono">(2)</span>, <span class="mono">(3)</span>).</p>
+        <span class="sec-no">Triển khai GitHub Pages · Chạy offline</span>
+        <h2>Cấu trúc thư mục chuẩn &amp; Khóa đồng bộ trình duyệt</h2>
+        <p>Đặt tất cả tệp HTML dưới đây trong <strong>cùng một thư mục gốc</strong>, giữ nguyên chữ thường để tránh lỗi phân biệt hoa–thường (404) trên GitHub Pages.</p>
       </div>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Buổi</th>
-            <th>Tên gói mã nguồn</th>
-            <th>Dung lượng</th>
-            <th>Ghi chú thư mục giải nén</th>
-            <th>Tải về</th>
-          </tr>
-        </thead>
-        <tbody id="archiveBody"></tbody>
-      </table>
-    </div>
 
-    <div class="section-head">
-      <div><h2>Hướng dẫn triển khai &amp; khắc phục lỗi 404</h2></div>
-    </div>
-    <div class="callout">
-      <strong>Lưu ý quan trọng khi đưa lên GitHub Pages hoặc mở offline:</strong>
-      <ul style="margin:6px 0 0;padding-left:18px">
-        <li>Tất cả các file <span class="mono">index.html</span>, <span class="mono">dashboard.html</span> và <span class="mono">baigiangbuoi1.html</span> → <span class="mono">baigiangbuoi13.html</span> phải nằm <strong>cùng một thư mục</strong>.</li>
-        <li><strong>Đã sửa lỗi Buổi 13:</strong> phiên bản <span class="mono">Index.html</span> cũ trỏ nhầm Buổi 13 về <span class="mono">bai.html</span>; bản mới này đã liên kết đúng sang <span class="mono">baigiangbuoi13.html</span>.</li>
-        <li><strong>Phân biệt chữ hoa/thường trên GitHub Pages (Linux):</strong> hãy xóa các file cũ <span class="mono">Index.html</span>, <span class="mono">Index (2).html</span>, <span class="mono">Dashboard.html</span> và giữ đúng tên chữ thường <span class="mono">index.html</span>, <span class="mono">dashboard.html</span> để mọi đường dẫn chéo hoạt động ổn định.</li>
-        <li>Bạn có thể dùng công cụ kiểm tra mã HTTP tự động trong <a href="dashboard.html#diagnostics">trang Dashboard</a> sau khi deploy lên GitHub Pages / Live Server.</li>
-      </ul>
-    </div>
-  </main>
+    <div class="grid-2">
+      <div class="panel">
+        <h3 style="margin:0 0 10px;font-size:15px">📁 Cấu trúc thư mục khuyến nghị (16 tệp HTML)</h3>
+        <pre class="tree">LTDD_NANGCAO/
+├── <span class="hl">index.html</span>             <span class="dim">← Trang chủ cổng học phần (tệp này)</span>
+├── <span class="hl">dashboard.html</span>         <span class="dim">← Dashboard tiến độ &amp; chẩn đoán link</span>
+├── <span class="hl">baitaplon20.html</span>       <span class="dim">← Ngân hàng 20 bài tập lớn (4 CSDL)</span>
+├── baigiangbuoi1.html     <span class="dim">← useEffect &amp; gọi API</span>
+├── baigiangbuoi2.html     <span class="dim">← Xác thực OTP / Email Firebase</span>
+├── baigiangbuoi3.html     <span class="dim">← Phân quyền file, thẻ nhớ &amp; Bluetooth</span>
+├── baigiangbuoi4.html     <span class="dim">← Đóng gói CH Play &amp; App Store</span>
+├── baigiangbuoi5.html     <span class="dim">← Lỗi production, Analytics &amp; OTA</span>
+├── baigiangbuoi6.html     <span class="dim">← Tối ưu FlatList, ảnh &amp; bộ nhớ</span>
+├── baigiangbuoi7.html     <span class="dim">← Kiểm thử Jest &amp; RNTL</span>
+├── baigiangbuoi8.html     <span class="dim">← CI/CD GitHub Actions</span>
+├── baigiangbuoi9.html     <span class="dim">← Bảo mật token</span>
+├── baigiangbuoi10.html    <span class="dim">← Tổng kết dự án</span>
+├── baigiangbuoi11.html    <span class="dim">← MongoDB, MySQL, SQL Server</span>
+├── baigiangbuoi12.html    <span class="dim">← API AI Chatbox</span>
+└── bai.html               <span class="dim">← Buổi 13: Ôn tập &amp; bài tập nhóm</span></pre>
+      </div>
 
-  <footer>
-    React Native TypeScript Nâng Cao (13 buổi) · <a href="index.html">index.html</a> &amp; <a href="dashboard.html">dashboard.html</a> · Tiến độ lưu cục bộ trên trình duyệt (<span class="mono">rn13-progress-v1</span>).
-  </footer>
-
-  <!-- Modal Live Preview -->
-  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" onclick="if(event.target===this) closePreview()">
-    <div class="modal-shell" id="previewShell">
-      <div class="modal-head">
-        <div class="modal-title" id="previewTitle">Xem trước bài giảng</div>
-        <div class="modal-controls">
-          <button class="btn btn-soft btn-sm" type="button" onclick="stepPreview(-1)" title="Buổi trước">← Trước</button>
-          <select class="select" id="previewSelect" style="padding:6px 8px;font-size:13px" onchange="openPreview(Number(this.value))" aria-label="Chọn buổi học"></select>
-          <button class="btn btn-soft btn-sm" type="button" onclick="stepPreview(1)" title="Buổi sau">Sau →</button>
-          <button class="btn btn-teal btn-sm" id="previewDoneBtn" type="button" onclick="togglePreviewDone()">Đánh dấu đã học</button>
-          <a class="btn btn-sm" id="previewOpenTab" href="baigiangbuoi1.html" target="_blank" rel="noopener">Tab mới ↗</a>
-          <button class="btn btn-soft btn-sm" type="button" onclick="toggleModalFullscreen()">Toàn màn hình</button>
-          <button class="btn btn-danger btn-sm" type="button" onclick="closePreview()">Đóng ✕</button>
+      <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+        <h3 style="margin:0;font-size:15px">🔄 Đồng bộ dữ liệu cục bộ (LocalStorage)</h3>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Không cần máy chủ hay cơ sở dữ liệu phụ — toàn bộ trạng thái cá nhân được lưu ngay trên trình duyệt và đồng bộ tức thì giữa 3 trang cổng:</p>
+        <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.7">
+          <li><code>rn13-progress-v1</code> — Trạng thái hoàn thành 13 buổi học (dùng chung <code>index.html</code> &amp; <code>dashboard.html</code>).</li>
+          <li><code>rn13-theme-v1</code> — Giao diện Sáng/Tối đồng bộ cả <code>index.html</code>, <code>dashboard.html</code> và <code>baitaplon20.html</code>.</li>
+          <li><code>rn13-notes-v1</code> — Ghi chú học tập riêng cho từng buổi trên <code>dashboard.html</code>.</li>
+          <li><code>ltdd-btl20-teams-v1</code> — Danh sách nhóm &amp; đề tài đăng ký tại <code>baitaplon20.html</code>.</li>
+        </ul>
+        <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
+          <a href="dashboard.html#chan-doan" class="btn btn-sm btn-primary">🔍 Kiểm tra 16 liên kết</a>
+          <a href="baitaplon20.html#cham-diem" class="btn btn-sm">📋 Thang điểm đồ án</a>
         </div>
       </div>
-      <div class="modal-frame-wrap">
-        <iframe class="modal-frame" id="previewFrame" title="Nội dung bài giảng"></iframe>
-      </div>
-      <div class="modal-foot">
-        <span id="previewMeta">File: baigiangbuoi1.html</span>
-        <span>Mẹo: Nếu trình duyệt chặn khung nhúng khi mở trực tiếp bằng <span class="mono">file://</span>, hãy bấm <strong>Tab mới ↗</strong>. Phím <span class="mono">Esc</span> để đóng.</span>
-      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer>
+    <div><strong>React Native TypeScript Nâng Cao</strong> · Học phần <code>LTDD_NANGCAO</code> · Dữ liệu lưu cục bộ trên trình duyệt.</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="index.html">Trang chủ</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="baitaplon20.html">20 Bài tập lớn</a>
+      <a href="#lo-trinh">Lên đầu ↑</a>
+    </div>
+  </footer>
+</main>
 
-  <script>
-    const LESSONS = [{"n": 1, "file": "baigiangbuoi1.html", "size": 260575, "title": "React Native Nâng cao: useEffect và gọi API", "group": "Nền tảng nâng cao", "groupId": 0, "desc": "Vòng đời useEffect, fetch/axios API, async/await, xử lý loading–error–empty và FlatList.", "tags": ["useEffect", "fetch API", "async/await", "FlatList"], "archive": "Native+Nang+Cao+Bai.tar.gz", "archiveSize": 15386, "unpacked": "Native+Nang+Cao+Bai/App.tsx"}, {"n": 2, "file": "baigiangbuoi2.html", "size": 277943, "title": "Xác thực OTP / Email qua Firebase", "group": "Nền tảng nâng cao", "groupId": 0, "desc": "Đăng nhập OTP, email/mật khẩu, đặt lại mật khẩu, Firebase Authentication và quản lý phiên.", "tags": ["OTP", "Email Auth", "Firebase", "Phiên đăng nhập"], "archive": "Buoi+Xac+Thuc+Otp.tar.gz", "archiveSize": 19869, "unpacked": "Buoi+Xac+Thuc+Otp/App.tsx"}, {"n": 3, "file": "baigiangbuoi3.html", "size": 272726, "title": "Phân quyền file, thẻ nhớ và Bluetooth TypeScript", "group": "Nền tảng nâng cao", "groupId": 0, "desc": "Quyền đọc/ghi file, thẻ nhớ, Sharing.shareAsync, Bluetooth và xử lý never_ask_again bằng TypeScript.", "tags": ["Phân quyền", "File/CSV", "Bluetooth", "TypeScript"], "archive": "Buoi+Phan+Quyen+File.tar.gz", "archiveSize": 19522, "unpacked": "Buoi+Phan+Quyen+File/App.tsx"}, {"n": 4, "file": "baigiangbuoi4.html", "size": 263905, "title": "Đóng gói CH Play và App Store", "group": "Phát hành và vận hành", "groupId": 1, "desc": "EAS Build, tài khoản demo xét duyệt, Data Safety/App Privacy, Privacy Policy và phát hành store.", "tags": ["EAS Build", "CH Play", "App Store", "Data Safety"], "archive": "Buoi+Ong+Goi+Ch.tar.gz", "archiveSize": 17179, "unpacked": ""}, {"n": 5, "file": "baigiangbuoi5.html", "size": 273822, "title": "Lỗi production, Analytics và cập nhật OTA", "group": "Phát hành và vận hành", "groupId": 1, "desc": "Theo dõi crash production, sự kiện Analytics với Union type TypeScript, lọc dữ liệu nhạy cảm và OTA.", "tags": ["Crash", "Analytics", "OTA Update", "TypeScript"], "archive": "Buoi+Loi+Production+Analytics.tar.gz", "archiveSize": 20191, "unpacked": ""}, {"n": 6, "file": "baigiangbuoi6.html", "size": 262431, "title": "Tối ưu hiệu năng, FlatList, ảnh và bộ nhớ", "group": "Phát hành và vận hành", "groupId": 1, "desc": "JS thread, virtualization FlatList lớn, debounce tìm kiếm, thumbnail cache và đo bằng Perf Monitor.", "tags": ["Hiệu năng", "FlatList", "Debounce", "Bộ nhớ"], "archive": "Buoi+Toi+Uu+Hieu.tar.gz", "archiveSize": 18613, "unpacked": ""}, {"n": 7, "file": "baigiangbuoi7.html", "size": 272977, "title": "Kiểm thử Jest và React Native Testing Library", "group": "Chất lượng và bảo mật", "groupId": 2, "desc": "Unit test, Testing Library (findBy/getBy), mock API và kiểm thử luồng xác thực số điện thoại/OTP.", "tags": ["Jest", "Testing Library", "Mock API", "Test OTP"], "archive": "Buoi+Kiem+Thu+Jest.tar.gz", "archiveSize": 19765, "unpacked": ""}, {"n": 8, "file": "baigiangbuoi8.html", "size": 257767, "title": "CI/CD GitHub Actions và EAS Workflows", "group": "Chất lượng và bảo mật", "groupId": 2, "desc": "Tự động kiểm tra trên pull request, trigger on/push main, build & phân phối Internal Testing/TestFlight.", "tags": ["CI/CD", "GitHub Actions", "EAS Workflows", "TestFlight"], "archive": "Buoi+Ci+Cd+Github.tar.gz", "archiveSize": 16335, "unpacked": ""}, {"n": 9, "file": "baigiangbuoi9.html", "size": 264725, "title": "Bảo mật token và chống lộ khóa API", "group": "Chất lượng và bảo mật", "groupId": 2, "desc": "Phân biệt AsyncStorage vs SecureStore/Keychain, JWT, bảo vệ bí mật phía server và chống lộ API key.", "tags": ["SecureStore", "JWT", "Keychain", "API Security"], "archive": "Buoi+Bao+Mat+Token.tar.gz", "archiveSize": 17957, "unpacked": ""}, {"n": 10, "file": "baigiangbuoi10.html", "size": 277085, "title": "Tổng kết dự án React Native hoàn chỉnh", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Bản đồ kiến trúc 10 buổi, kết nối xác thực, phân quyền/xuất CSV, kiểm thử, bảo mật và vận hành thực tế.", "tags": ["Tổng kết", "Kiến trúc", "End-to-End", "Roadmap"], "archive": "Buoi+10+Tong+Ket.tar.gz", "archiveSize": 23940, "unpacked": ""}, {"n": 11, "file": "baigiangbuoi11.html", "size": 275043, "title": "React Native với MongoDB, MySQL, SQL Server", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Thiết kế backend API bảo vệ bằng token, kết nối MongoDB/MySQL (mysql2)/SQL Server, biến môi trường và CI/CD.", "tags": ["MongoDB", "MySQL", "SQL Server", "Backend API"], "archive": "", "archiveSize": 0, "unpacked": ""}, {"n": 12, "file": "baigiangbuoi12.html", "size": 277214, "title": "Tích hợp API AI Chatbox", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Xây dựng trợ lý AI chatbox, giữ ngữ cảnh hội thoại, backend ẩn khóa API, kiểm thử mock AI và an toàn dữ liệu.", "tags": ["AI Chatbox", "Streaming", "Context", "Mock Test"], "archive": "Buoi+12+Tich+Hop.tar.gz", "archiveSize": 22944, "unpacked": ""}, {"n": 13, "file": "baigiangbuoi13.html", "size": 277232, "title": "Ôn tập và 15 bài tập lớn theo nhóm", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Tổng ôn JWT/OTP, MongoDB, Docker, Cloud, CI/CD; 15 đề tài bài tập lớn, kế hoạch 4 tuần và thang điểm chấm.", "tags": ["15 đề tài", "Docker", "Cloud", "Thang điểm"], "archive": "", "archiveSize": 0, "unpacked": ""}];
-    const GROUPS = [{"id": 0, "name": "Nền tảng nâng cao", "short": "Nền tảng", "range": "Buổi 1–3", "desc": "useEffect, gọi API, Firebase OTP/Email, phân quyền file & Bluetooth.", "color": "#0b5ed7"}, {"id": 1, "name": "Phát hành và vận hành", "short": "Phát hành", "range": "Buổi 4–6", "desc": "EAS Build, Store, Analytics, OTA update và tối ưu hiệu năng FlatList.", "color": "#078e67"}, {"id": 2, "name": "Chất lượng và bảo mật", "short": "Chất lượng", "range": "Buổi 7–9", "desc": "Jest/RTL, CI/CD GitHub Actions, SecureStore, JWT & bảo mật khóa API.", "color": "#5b42d6"}, {"id": 3, "name": "Dự án hoàn chỉnh", "short": "Dự án", "range": "Buổi 10–13", "desc": "Tổng kết, MongoDB/MySQL/SQL Server, AI Chatbox và 15 bài tập lớn.", "color": "#c97a00"}];
-    
-const KEY_PROGRESS = 'rn13-progress-v1';
-const KEY_NOTES = 'rn13-notes-v1';
-const KEY_META = 'rn13-meta-v1';
-const KEY_THEME = 'rn13-theme-v1';
+<div class="toast" id="toast">Đã lưu tiến độ!</div>
 
-function storageGet(k, fallback) {
-  try {
-    const raw = localStorage.getItem(k);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch (e) { return fallback; }
-}
-function storageSet(k, v) {
-  try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
-}
-function getDone() {
-  const arr = storageGet(KEY_PROGRESS, []);
-  return Array.isArray(arr) ? arr.map(Number).filter(n => n >= 1 && n <= 13) : [];
-}
-function setDone(arr) {
-  const uniq = [...new Set(arr.map(Number).filter(n => n >= 1 && n <= 13))].sort((a,b) => a - b);
-  storageSet(KEY_PROGRESS, uniq);
-  return uniq;
-}
-function getNotes() {
-  const o = storageGet(KEY_NOTES, {});
-  return (o && typeof o === 'object') ? o : {};
-}
-function saveNote(n, text) {
-  const notes = getNotes();
-  if (text && text.trim()) notes[n] = text.trim();
-  else delete notes[n];
-  storageSet(KEY_NOTES, notes);
-}
-function getMeta() {
-  const o = storageGet(KEY_META, { lastOpened: null, doneAt: {} });
-  if (!o || typeof o !== 'object') return { lastOpened: null, doneAt: {} };
-  if (!o.doneAt || typeof o.doneAt !== 'object') o.doneAt = {};
-  return o;
-}
-function markOpened(n) {
-  const meta = getMeta();
-  meta.lastOpened = { n: Number(n), at: new Date().toISOString() };
-  storageSet(KEY_META, meta);
-}
-function toggleDone(n, checked) {
-  n = Number(n);
-  const done = getDone();
-  const meta = getMeta();
-  let next;
-  if (checked) {
-    next = [...new Set([...done, n])];
-    meta.doneAt[n] = new Date().toISOString();
-  } else {
-    next = done.filter(x => x !== n);
-    delete meta.doneAt[n];
-  }
-  storageSet(KEY_META, meta);
-  setDone(next);
-}
-function nextLesson() {
-  const d = getDone();
-  return LESSONS.find(x => !d.includes(x.n)) || LESSONS[0];
-}
-function norm(s) {
-  return String(s || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'D')
-    .toLowerCase();
-}
-function esc(s) {
-  return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-function fmtKB(bytes) {
-  return (bytes / 1024).toFixed(1) + ' KB';
-}
-function fmtDate(iso) {
-  if (!iso) return '';
-  try {
-    const d = new Date(iso);
-    return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
-           ' ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-  } catch (e) { return ''; }
-}
-let toastTimer = null;
-function toast(msg) {
-  const el = document.getElementById('toast');
-  if (!el) return;
+<script>
+const LESSONS = [
+  { id: 1,  file: "baigiangbuoi1.html",  group: "foundation", groupLabel: "Nền tảng nâng cao",    title: "React Native Nâng cao: useEffect và gọi API",               desc: "Vòng đời hook, xử lý loading/error/empty, AbortController và gọi REST API chuẩn TypeScript.", tags: ["useEffect", "fetch", "AbortController"] },
+  { id: 2,  file: "baigiangbuoi2.html",  group: "foundation", groupLabel: "Nền tảng nâng cao",    title: "Xác thực OTP / Email qua Firebase",                         desc: "Tích hợp đăng ký, đăng nhập, gửi mã OTP/email xác thực và quản lý trạng thái người dùng.", tags: ["Firebase", "OTP", "Email Auth"] },
+  { id: 3,  file: "baigiangbuoi3.html",  group: "foundation", groupLabel: "Nền tảng nâng cao",    title: "Phân quyền file, thẻ nhớ và Bluetooth (TypeScript)",        desc: "Xin quyền truy cập bộ nhớ/file, chia sẻ tài liệu và giao tiếp thiết bị ngoại vi Bluetooth.", tags: ["Permissions", "Storage", "Bluetooth"] },
+  { id: 4,  file: "baigiangbuoi4.html",  group: "release",    groupLabel: "Phát hành & Vận hành", title: "Đóng gói CH Play và App Store",                             desc: "Quy trình build AAB/IPA, ký ứng dụng, cấu hình metadata và phát hành lên Google Play / App Store.", tags: ["EAS Build", "CH Play", "App Store"] },
+  { id: 5,  file: "baigiangbuoi5.html",  group: "release",    groupLabel: "Phát hành & Vận hành", title: "Lỗi production, Analytics và cập nhật OTA",                 desc: "Theo dõi crash thực tế, đo lường sự kiện người dùng và phát hành bản vá nhanh qua OTA.", tags: ["Monitoring", "Analytics", "OTA"] },
+  { id: 6,  file: "baigiangbuoi6.html",  group: "release",    groupLabel: "Phát hành & Vận hành", title: "Tối ưu hiệu năng, FlatList, ảnh và bộ nhớ",                 desc: "Sử dụng React.memo, useCallback, getItemLayout, windowSize và nén ảnh thumbnail mượt mà.", tags: ["FlatList", "Memory", "Performance"] },
+  { id: 7,  file: "baigiangbuoi7.html",  group: "quality",    groupLabel: "Chất lượng & Bảo mật", title: "Kiểm thử Jest và React Native Testing Library",             desc: "Viết unit test, component test, mock API/navigation và kiểm tra hành vi giao diện.", tags: ["Jest", "RNTL", "Mock API"] },
+  { id: 8,  file: "baigiangbuoi8.html",  group: "quality",    groupLabel: "Chất lượng & Bảo mật", title: "CI/CD GitHub Actions",                                      desc: "Tự động hóa lint, kiểm tra TypeScript, chạy test và chặn merge Pull Request khi CI đỏ.", tags: ["GitHub Actions", "CI/CD", "PR Check"] },
+  { id: 9,  file: "baigiangbuoi9.html",  group: "quality",    groupLabel: "Chất lượng & Bảo mật", title: "Bảo mật token",                                             desc: "Access/Refresh JWT, lưu trữ an toàn với SecureStore và tránh lộ khóa bí mật trong APK/IPA.", tags: ["JWT", "SecureStore", "Security"] },
+  { id: 10, file: "baigiangbuoi10.html", group: "project",    groupLabel: "Dự án hoàn chỉnh",     title: "Tổng kết dự án",                                            desc: "Hệ thống hóa kiến trúc ứng dụng hoàn chỉnh, quy ước code và rà soát toàn bộ module frontend.", tags: ["Architecture", "Review", "Capstone"] },
+  { id: 11, file: "baigiangbuoi11.html", group: "project",    groupLabel: "Dự án hoàn chỉnh",     title: "MongoDB, MySQL, SQL Server",                                desc: "Kết nối ứng dụng di động với backend Node.js và 3 hệ CSDL phổ biến (mở rộng DynamoDB ở 20 BTL).", tags: ["Node.js", "SQL", "MongoDB"] },
+  { id: 12, file: "baigiangbuoi12.html", group: "project",    groupLabel: "Dự án hoàn chỉnh",     title: "API AI Chatbox",                                            desc: "Gọi mô hình AI qua backend proxy bảo vệ API key, cắt ngữ cảnh và lọc thông tin nhạy cảm.", tags: ["AI Proxy", "Rate Limit", "Context"] },
+  { id: 13, file: "bai.html",            group: "project",    groupLabel: "Dự án hoàn chỉnh",     title: "Ôn tập và bài tập nhóm",                                    desc: "Hướng dẫn quy trình nhóm, GitHub workflow, Docker cơ bản và 15 đề nền tảng (mở rộng lên 20 đề ở baitaplon20.html).", tags: ["Team", "GitHub", "Docker"], hasBtlLink: true }
+];
+
+const THEME_KEY = "rn13-theme-v1";
+const PROG_KEY = "rn13-progress-v1";
+const TEAMS_KEY = "ltdd-btl20-teams-v1";
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const normVi = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+
+let toastTimer;
+function showToast(msg) {
+  const el = $("#toast");
   el.textContent = msg;
-  el.classList.add('show');
+  el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
 }
-function applyTheme(t) {
-  document.documentElement.setAttribute('data-theme', t);
-  const btn = document.getElementById('themeBtn');
-  if (btn) btn.innerHTML = t === 'dark' ? '&#9788; Sáng' : '&#9790; Tối';
+
+// Theme sync
+function applyTheme(dark) {
+  document.documentElement.classList.toggle("dark", dark);
+  $("#themeBtn").textContent = dark ? "☀️" : "🌙";
 }
-function initTheme() {
-  let saved = 'light';
-  try { saved = localStorage.getItem(KEY_THEME) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
-  applyTheme(saved);
-}
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  const next = cur === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem(KEY_THEME, next); } catch (e) {}
+try {
+  const saved = localStorage.getItem(THEME_KEY);
+  applyTheme(saved === "dark" || (saved === null && window.matchMedia("(prefers-color-scheme: dark)").matches));
+} catch { applyTheme(false); }
+$("#themeBtn").addEventListener("click", () => {
+  const next = !document.documentElement.classList.contains("dark");
   applyTheme(next);
-}
-window.addEventListener('storage', (e) => {
-  if ([KEY_PROGRESS, KEY_NOTES, KEY_META, KEY_THEME].includes(e.key)) {
-    if (e.key === KEY_THEME) applyTheme(e.newValue || 'light');
-    if (typeof render === 'function') render();
-  }
+  try { localStorage.setItem(THEME_KEY, next ? "dark" : "light"); } catch {}
 });
 
-
-    let selectedGroup = -1;
-    let currentView = 'grid';
-    let previewNum = 1;
-
-    function selectGroup(gid) {
-      selectedGroup = gid;
-      renderChips();
-      renderCards();
-      document.getElementById('lessons').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function setView(mode) {
-      currentView = mode;
-      const grid = document.getElementById('grid');
-      grid.classList.toggle('list-view', mode === 'list');
-      document.getElementById('viewGridBtn').classList.toggle('active', mode === 'grid');
-      document.getElementById('viewListBtn').classList.toggle('active', mode === 'list');
-    }
-
-    function renderChips() {
-      const wrap = document.getElementById('groupChips');
-      const items = [{ id: -1, name: 'Tất cả', count: LESSONS.length }]
-        .concat(GROUPS.map(g => ({ id: g.id, name: g.name, count: LESSONS.filter(x => x.groupId === g.id).length })));
-      wrap.innerHTML = items.map(it =>
-        `<button type="button" class="chip ${selectedGroup === it.id ? 'active' : ''}" onclick="selectedGroup=${it.id};renderChips();renderCards()">${esc(it.name)} (${it.count})</button>`
-      ).join('');
-    }
-
-    function renderRoadmap() {
-      const done = getDone();
-      const wrap = document.getElementById('roadmapGrid');
-      wrap.innerHTML = GROUPS.map(g => {
-        const list = LESSONS.filter(x => x.groupId === g.id);
-        const cnt = list.filter(x => done.includes(x.n)).length;
-        const pct = Math.round((cnt / list.length) * 100);
-        return `
-          <button type="button" class="road-card" onclick="selectGroup(${g.id})">
-            <span class="pill pill-g${g.id}">${esc(g.range)}</span>
-            <h3 style="margin:10px 0 5px;font-size:16px">${esc(g.name)}</h3>
-            <p style="margin:0;font-size:13px;color:var(--muted)">${esc(g.desc)}</p>
-            <div class="road-bar"><i style="width:${pct}%;background:${g.color}"></i></div>
-            <div class="road-meta"><span>${cnt}/${list.length} buổi</span><span>${pct}%</span></div>
-          </button>`;
-      }).join('');
-    }
-
-    function renderArchives() {
-      const body = document.getElementById('archiveBody');
-      const withArc = LESSONS.filter(x => x.archive);
-      body.innerHTML = withArc.map(x => `
-        <tr>
-          <td><strong>Buổi ${x.n}</strong></td>
-          <td><span class="mono">${esc(x.archive)}</span><div style="font-size:12px;color:var(--muted);margin-top:3px">${esc(x.title)}</div></td>
-          <td>${fmtKB(x.archiveSize)}</td>
-          <td>${x.unpacked ? `<a class="mono" href="${esc(x.unpacked)}" target="_blank" rel="noopener">${esc(x.unpacked)}</a>` : '<span style="color:var(--muted)">Giải nén từ file .tar.gz</span>'}</td>
-          <td><a class="btn btn-outline btn-sm" href="${esc(x.archive)}" download>Tải xuống ↓</a></td>
-        </tr>
-      `).join('');
-    }
-
-    function renderCards() {
-      const q = norm(document.getElementById('search').value.trim());
-      const st = document.getElementById('statusFilter').value;
-      const done = getDone();
-      const filtered = LESSONS.filter(x => {
-        const isDone = done.includes(x.n);
-        if (selectedGroup !== -1 && x.groupId !== selectedGroup) return false;
-        if (st === 'done' && !isDone) return false;
-        if (st === 'todo' && isDone) return false;
-        if (!q) return true;
-        const hay = norm(`buoi ${x.n} ${x.title} ${x.desc} ${x.group} ${x.file} ${x.tags.join(' ')} ${x.archive}`);
-        return hay.includes(q);
+// Progress reader/writer (compatible with object map or array formats)
+function readProgress() {
+  const map = {};
+  try {
+    const raw = JSON.parse(localStorage.getItem(PROG_KEY) || "{}");
+    if (Array.isArray(raw)) {
+      raw.forEach(item => {
+        const hit = LESSONS.find(l => l.id === Number(item) || l.file === String(item));
+        if (hit) map[hit.id] = true;
       });
-
-      const grid = document.getElementById('grid');
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state"><strong>Không tìm thấy bài giảng phù hợp.</strong><p style="margin:6px 0 12px">Thử đổi từ khóa tìm kiếm hoặc chọn lại nhóm chủ đề.</p><button class="btn btn-soft btn-sm" type="button" onclick="document.getElementById('search').value='';document.getElementById('statusFilter').value='all';selectGroup(-1)">Đặt lại bộ lọc</button></div>`;
-        return;
+    } else if (raw && typeof raw === "object") {
+      if (Array.isArray(raw.completed)) {
+        raw.completed.forEach(item => {
+          const hit = LESSONS.find(l => l.id === Number(item) || l.file === String(item));
+          if (hit) map[hit.id] = true;
+        });
       }
-
-      grid.innerHTML = filtered.map(x => {
-        const isDone = done.includes(x.n);
-        const numStr = String(x.n).padStart(2, '0');
-        return `
-          <article class="lesson-card ${isDone ? 'is-done' : ''}">
-            <div class="card-top">
-              <span class="lesson-num">${numStr}</span>
-              <span class="pill pill-g${x.groupId}">${esc(x.group)}</span>
-            </div>
-            <div>
-              <h3 class="lesson-title">Buổi ${x.n}: ${esc(x.title)}</h3>
-              <p class="lesson-desc">${esc(x.desc)}</p>
-            </div>
-            <div class="tag-row">${x.tags.map(t => `<span class="mini-tag">${esc(t)}</span>`).join('')}</div>
-            <div class="file-row">
-              <span class="mono">${esc(x.file)}</span>
-              <span>${fmtKB(x.size)}</span>
-            </div>
-            <div class="card-actions">
-              <a class="btn btn-sm" href="${esc(x.file)}" onclick="markOpened(${x.n})">Mở bài giảng</a>
-              <button class="btn btn-soft btn-sm" type="button" onclick="openPreview(${x.n})">Xem nhanh</button>
-              ${x.archive ? `<a class="btn btn-outline btn-sm" href="${esc(x.archive)}" download title="Tải mã nguồn mẫu ${esc(x.archive)}">Code mẫu ↓</a>` : ''}
-              <label class="check-label">
-                <input type="checkbox" ${isDone ? 'checked' : ''} onchange="onToggle(${x.n}, this.checked)">
-                Đã học
-              </label>
-            </div>
-          </article>
-        `;
-      }).join('');
+      LESSONS.forEach(l => {
+        if (raw[l.id] || raw[String(l.id)] || raw[l.file] || raw["buoi" + l.id]) map[l.id] = true;
+      });
     }
+  } catch {}
+  return map;
+}
 
-    function onToggle(n, checked) {
-      toggleDone(n, checked);
-      render();
-      toast(checked ? `Đã đánh dấu hoàn thành Buổi ${n}` : `Đã chuyển Buổi ${n} về chưa học`);
+function writeProgress(map) {
+  const out = {};
+  LESSONS.forEach(l => { if (map[l.id]) out[String(l.id)] = true; });
+  try { localStorage.setItem(PROG_KEY, JSON.stringify(out)); } catch {}
+}
+
+let progress = readProgress();
+let activeGroup = "all";
+
+function readTeamsCount() {
+  try {
+    const t = JSON.parse(localStorage.getItem(TEAMS_KEY) || "[]");
+    return Array.isArray(t) ? t.length : 0;
+  } catch { return 0; }
+}
+
+function updateKPIs() {
+  const done = LESSONS.filter(l => progress[l.id]).length;
+  const pct = Math.round((done / LESSONS.length) * 100);
+  $("#kpiDone").textContent = `${done} / ${LESSONS.length}`;
+  $("#kpiPctText").textContent = `${pct}% lộ trình 13 buổi`;
+  $("#kpiBar").style.width = `${pct}%`;
+  $("#kpiTeams").textContent = readTeamsCount();
+}
+
+function renderLessons() {
+  const q = normVi($("#searchInput").value.trim());
+  const st = $("#statusFilter").value;
+
+  const filtered = LESSONS.filter(l => {
+    if (activeGroup !== "all" && l.group !== activeGroup) return false;
+    if (st === "done" && !progress[l.id]) return false;
+    if (st === "todo" && progress[l.id]) return false;
+    if (q) {
+      const hay = normVi([l.id, "buoi " + l.id, l.file, l.groupLabel, l.title, l.desc, l.tags.join(" ")].join(" "));
+      if (!hay.includes(q)) return false;
     }
+    return true;
+  });
 
-    function openPreview(n) {
-      const item = LESSONS.find(x => x.n === Number(n)) || LESSONS[0];
-      previewNum = item.n;
-      markOpened(item.n);
-      const modal = document.getElementById('previewModal');
-      document.getElementById('previewTitle').textContent = `Buổi ${item.n}: ${item.title}`;
-      document.getElementById('previewFrame').src = item.file;
-      document.getElementById('previewOpenTab').href = item.file;
-      document.getElementById('previewSelect').value = String(item.n);
-      document.getElementById('previewMeta').textContent = `File: ${item.file} (${fmtKB(item.size)}) · Nhóm: ${item.group}`;
-      syncPreviewDoneBtn();
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      renderStats();
-    }
+  const showCapstone = (activeGroup === "all" || activeGroup === "project") && st !== "done" &&
+    (!q || normVi("baitaplon20.html 20 bai tap lon do an sql server mysql mongodb dynamodb otp jwt ai docker github team rubric").includes(q));
 
-    function syncPreviewDoneBtn() {
-      const ok = getDone().includes(previewNum);
-      const b = document.getElementById('previewDoneBtn');
-      b.textContent = ok ? '✓ Đã học (bỏ đánh dấu)' : 'Đánh dấu đã học';
-      b.className = ok ? 'btn btn-soft btn-sm' : 'btn btn-teal btn-sm';
-    }
+  $("#countText").textContent = `Hiển thị ${filtered.length} / ${LESSONS.length} bài giảng` + (showCapstone ? " + 1 cổng 20 BTL" : "");
 
-    function togglePreviewDone() {
-      const ok = getDone().includes(previewNum);
-      onToggle(previewNum, !ok);
-      syncPreviewDoneBtn();
-    }
+  const cards = filtered.map(l => {
+    const done = !!progress[l.id];
+    return `<article class="lcard ${done ? "done" : ""}">
+      <div class="lcard-top">
+        <span class="lcard-no mono">BUỔI ${String(l.id).padStart(2, "0")}</span>
+        <span class="badge g-${l.group}">${esc(l.groupLabel)}</span>
+      </div>
+      <h3>${esc(l.title)}</h3>
+      <p class="desc">${esc(l.desc)}</p>
+      <div class="tag-row">${l.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div><a class="file-pill mono" href="${esc(l.file)}">${esc(l.file)}</a></div>
+      <div class="lcard-foot">
+        <label class="chk">
+          <input type="checkbox" data-toggle="${l.id}" ${done ? "checked" : ""} />
+          <span>${done ? "Đã hoàn thành" : "Chưa hoàn thành"}</span>
+        </label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${l.hasBtlLink ? `<a href="baitaplon20.html" class="btn btn-sm btn-accent">20 BTL →</a>` : ""}
+          <a href="${esc(l.file)}" class="btn btn-sm btn-primary">Mở bài →</a>
+        </div>
+      </div>
+    </article>`;
+  });
 
-    function stepPreview(delta) {
-      let next = previewNum + delta;
-      if (next < 1) next = 13;
-      if (next > 13) next = 1;
-      openPreview(next);
-    }
+  if (showCapstone) {
+    cards.push(`<article class="lcard capstone">
+      <div class="lcard-top">
+        <span class="lcard-no mono">TÀI NGUYÊN MỞ RỘNG</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <span class="badge b-new">★ Mới</span>
+          <span class="badge g-project">20 Đề tài</span>
+        </div>
+      </div>
+      <h3>20 Bài tập lớn thực tế — LTDD Nâng cao</h3>
+      <p class="desc">Tổng hợp React Native TS + Node.js + 4 CSDL (SQL Server, MySQL, MongoDB, DynamoDB), OTP/JWT/API Key Proxy, AI, tạo nhóm GitHub, Docker Compose &amp; thang điểm 100.</p>
+      <div class="tag-row">
+        <span class="tag">SQL Server</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">DynamoDB</span>
+        <span class="tag">Rubric 100đ</span>
+      </div>
+      <div><a class="file-pill mono" href="baitaplon20.html">baitaplon20.html</a></div>
+      <div class="lcard-foot">
+        <span style="font-size:12px;color:var(--muted);font-weight:700">Không tính vào /13 buổi</span>
+        <a href="baitaplon20.html" class="btn btn-sm btn-accent">Mở 20 BTL →</a>
+      </div>
+    </article>`);
+  }
 
-    function toggleModalFullscreen() {
-      const shell = document.getElementById('previewShell');
-      const modal = document.getElementById('previewModal');
-      shell.classList.toggle('fullscreen');
-      modal.classList.toggle('has-fs');
-    }
+  if (!cards.length) {
+    $("#lessonsGrid").innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted)">Không tìm thấy bài giảng khớp từ khóa hoặc bộ lọc.</div>`;
+    return;
+  }
+  $("#lessonsGrid").innerHTML = cards.join("");
+}
 
-    function closePreview() {
-      const modal = document.getElementById('previewModal');
-      modal.classList.remove('open', 'has-fs');
-      document.getElementById('previewShell').classList.remove('fullscreen');
-      document.getElementById('previewFrame').src = 'about:blank';
-      document.body.style.overflow = '';
-    }
+// Events
+$("#lessonsGrid").addEventListener("change", (e) => {
+  const id = e.target.dataset.toggle;
+  if (!id) return;
+  if (e.target.checked) progress[id] = true; else delete progress[id];
+  writeProgress(progress);
+  updateKPIs();
+  renderLessons();
+  showToast(e.target.checked ? `Đã hoàn thành Buổi ${id}` : `Đã bỏ đánh dấu Buổi ${id}`);
+});
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.getElementById('previewModal').classList.contains('open')) {
-        closePreview();
-      }
-    });
+$$("#groupChips .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $$("#groupChips .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    activeGroup = btn.dataset.group;
+    renderLessons();
+  });
+});
+$("#searchInput").addEventListener("input", renderLessons);
+$("#statusFilter").addEventListener("change", renderLessons);
 
-    function populatePreviewSelect() {
-      const sel = document.getElementById('previewSelect');
-      sel.innerHTML = LESSONS.map(x => `<option value="${x.n}">Buổi ${x.n} - ${esc(x.file)}</option>`).join('');
-    }
+$("#markAllBtn").addEventListener("click", () => {
+  LESSONS.forEach(l => progress[l.id] = true);
+  writeProgress(progress);
+  updateKPIs();
+  renderLessons();
+  showToast("Đã đánh dấu hoàn thành cả 13 buổi!");
+});
+$("#resetProgBtn").addEventListener("click", () => {
+  if (!confirm("Bạn muốn đặt lại toàn bộ tiến độ 13 buổi học trên trình duyệt này?")) return;
+  progress = {};
+  writeProgress(progress);
+  updateKPIs();
+  renderLessons();
+  showToast("Đã đặt lại tiến độ về 0 / 13");
+});
 
-    function renderStats() {
-      const d = getDone();
-      const pct = Math.round((d.length / LESSONS.length) * 100);
-      document.getElementById('doneCount').textContent = d.length;
-      document.getElementById('todoNote').textContent = d.length === 13 ? 'Hoàn thành toàn bộ khóa học!' : `Còn ${13 - d.length} buổi chưa học`;
-      document.getElementById('percent').textContent = pct + '%';
-      document.getElementById('mainBar').style.width = pct + '%';
+window.addEventListener("storage", (e) => {
+  if (e.key === PROG_KEY) { progress = readProgress(); updateKPIs(); renderLessons(); }
+  if (e.key === TEAMS_KEY) updateKPIs();
+  if (e.key === THEME_KEY) applyTheme(e.newValue === "dark");
+});
 
-      const nxt = nextLesson();
-      const nextBtn = document.getElementById('nextBtn');
-      nextBtn.href = nxt.file;
-      nextBtn.textContent = d.length >= 13 ? 'Ôn lại Buổi 1' : `Học tiếp Buổi ${nxt.n}`;
-
-      const meta = getMeta();
-      const lv = document.getElementById('lastVal');
-      const ln = document.getElementById('lastNote');
-      if (meta.lastOpened && meta.lastOpened.n) {
-        const it = LESSONS.find(x => x.n === Number(meta.lastOpened.n));
-        if (it) {
-          lv.innerHTML = `<a href="${esc(it.file)}">Buổi ${it.n}</a>`;
-          ln.textContent = fmtDate(meta.lastOpened.at);
-        }
-      }
-    }
-
-    function render() {
-      renderStats();
-      renderChips();
-      renderCards();
-      renderRoadmap();
-    }
-
-    initTheme();
-    populatePreviewSelect();
-    renderArchives();
-    render();
-  </script>
+updateKPIs();
+renderLessons();
+</script>
 </body>
 </html>
