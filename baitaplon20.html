@@ -1,0 +1,1822 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>20 Bài tập lớn thực tế — LTDD Nâng cao (React Native TS · Node.js · 4 CSDL)</title>
+<meta name="description" content="Ngân hàng 20 đồ án môn học Lập trình Di động Nâng cao: React Native TypeScript, Node.js, SQL Server, MySQL, MongoDB, DynamoDB, bảo mật OTP/JWT/API key, AI, FlatList/fetch, Team/GitHub, Docker và CI/CD." />
+<style>
+:root{
+  --bg:#f4f7fb;--surface:#ffffff;--surface2:#eef3f9;--ink:#102033;--muted:#52647c;--line:#d5dfec;
+  --primary:#0369a1;--primary-dark:#0c4a6e;--primary-soft:#e0f2fe;
+  --accent:#0f766e;--accent-soft:#ccfbf1;
+  --amber:#b45309;--amber-soft:#fef3c7;
+  --red:#b91c1c;--red-soft:#fee2e2;
+  --violet:#6d28d9;--violet-soft:#ede9fe;
+  --indigo:#3730a3;--indigo-soft:#e0e7ff;
+  --emerald:#047857;--emerald-soft:#d1fae5;
+  --code-bg:#0d1726;--code-ink:#e2e8f0;
+  --shadow:0 10px 28px rgba(12,74,110,.09);
+  --shadow-lg:0 22px 54px rgba(12,74,110,.22);
+  --radius:18px;
+}
+html.dark{
+  --bg:#09121e;--surface:#101c2d;--surface2:#17273c;--ink:#e7f0fa;--muted:#9cb1ca;--line:#243850;
+  --primary:#38bdf8;--primary-dark:#0284c7;--primary-soft:rgba(56,189,248,.16);
+  --accent:#2dd4bf;--accent-soft:rgba(45,212,191,.16);
+  --amber:#fbbf24;--amber-soft:rgba(251,191,36,.16);
+  --red:#f87171;--red-soft:rgba(248,113,113,.16);
+  --violet:#a78bfa;--violet-soft:rgba(167,139,250,.18);
+  --indigo:#818cf8;--indigo-soft:rgba(129,140,248,.18);
+  --emerald:#34d399;--emerald-soft:rgba(52,211,153,.16);
+  --code-bg:#050b14;--code-ink:#e2e8f0;
+  --shadow:0 12px 30px rgba(0,0,0,.35);
+  --shadow-lg:0 24px 56px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.58;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-badge{width:38px;height:38px;border-radius:11px;flex-shrink:0;background:linear-gradient(135deg,#0369a1,#0f766e);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px;box-shadow:0 4px 12px rgba(3,105,161,.28)}
+.brand-text strong{display:block;font-size:14px;font-weight:850;letter-spacing:-.01em;white-space:nowrap}
+.brand-text span{display:block;font-size:11px;color:var(--muted);white-space:nowrap}
+.nav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a,.icon-btn{white-space:nowrap;padding:7px 11px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid transparent;background:transparent;cursor:pointer;transition:.16s ease}
+.nav a:hover,.icon-btn:hover{background:var(--surface2);color:var(--ink)}
+.nav a.active{background:var(--primary-soft);color:var(--primary)}
+.icon-btn{border-color:var(--line);background:var(--surface);width:36px;height:36px;padding:0;display:grid;place-items:center;flex-shrink:0}
+
+/* Container & Hero */
+.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 72px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:30px 26px 26px;background:linear-gradient(130deg,#082f49 0%,#0369a1 52%,#0f766e 100%);color:#fff;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 68%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:750;margin-bottom:14px}
+.hero h1{margin:0;max-width:860px;font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.12;letter-spacing:-.025em;font-weight:900}
+.hero p.lead{margin:12px 0 0;max-width:780px;font-size:clamp(.95rem,1.4vw,1.06rem);color:rgba(255,255,255,.92)}
+.hero-actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:11px;font-size:13.5px;font-weight:750;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:.16s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(12,74,110,.12)}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-hero{background:#fff;color:#0c4a6e;border-color:#fff}
+.btn-hero-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-sm{padding:6px 11px;font-size:12px;border-radius:9px}
+.btn-danger{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,transparent)}
+.pill-row{margin-top:16px;display:flex;flex-wrap:wrap;gap:7px}
+.hero-pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2)}
+
+/* KPI Grid */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.kpi .val{font-size:1.85rem;font-weight:900;letter-spacing:-.03em;color:var(--primary);line-height:1.1}
+.kpi .lbl{margin-top:4px;font-size:13px;font-weight:750}
+.kpi .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* Sections */
+section.block{margin-top:42px;scroll-margin-top:76px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sec-no{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);background:var(--primary-soft);padding:4px 10px;border-radius:999px;margin-bottom:6px}
+.sec-head h2{margin:0;font-size:clamp(1.3rem,2.4vw,1.72rem);font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.sec-head p{margin:5px 0 0;color:var(--muted);font-size:14px;max-width:780px}
+
+/* Cards & Panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+
+/* Filters */
+.toolbar{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.toolbar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.search-box{flex:1;min-width:240px;position:relative}
+.search-box input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:11px;background:var(--bg);font-size:13.5px;outline:none}
+.search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.search-box .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+.select-ctrl{padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);font-size:13px;font-weight:650;cursor:pointer}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:750;border:1px solid var(--line);background:var(--surface2);color:var(--muted);cursor:pointer;transition:.15s}
+.chip:hover{color:var(--ink)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* DB & Status Badges */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.db-sqlserver{background:var(--indigo-soft);color:var(--indigo)}
+.db-mysql{background:var(--primary-soft);color:var(--primary)}
+.db-mongodb{background:var(--emerald-soft);color:var(--emerald)}
+.db-dynamodb{background:var(--amber-soft);color:var(--amber)}
+.lvl-easy{background:var(--accent-soft);color:var(--accent)}
+.lvl-mid{background:var(--primary-soft);color:var(--primary)}
+.lvl-hard{background:var(--red-soft);color:var(--red)}
+.orig-new{background:var(--violet-soft);color:var(--violet)}
+.orig-b13{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+
+/* Project Card Grid */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));gap:14px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;transition:.18s ease;box-shadow:var(--shadow)}
+.pcard:hover{transform:translateY(-2px);border-color:var(--primary)}
+.pcard.selected-for-team{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),var(--shadow)}
+.pcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pcard-code{font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:.03em}
+.pcard h3{margin:0;font-size:16px;font-weight:850;line-height:1.28;letter-spacing:-.01em}
+.pcard p.desc{margin:0;font-size:13px;color:var(--muted);line-height:1.48}
+.pcard-meta{background:var(--surface2);border-radius:11px;padding:9px 11px;font-size:12px;display:flex;flex-direction:column;gap:4px}
+.pcard-meta div{display:flex;gap:6px;line-height:1.4}
+.pcard-meta strong{color:var(--ink);white-space:nowrap}
+.pcard-meta span{color:var(--muted)}
+.pcard-foot{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pcard-foot .btn{flex:1;min-width:120px}
+
+/* Tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+thead th{text-align:left;background:#0c4a6e;color:#fff;padding:11px 12px;font-weight:800;font-size:12px;letter-spacing:.02em;white-space:nowrap}
+html.dark thead th{background:#123452}
+tbody td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;line-height:1.45}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--surface2) 48%,transparent)}
+
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.tab-btn{padding:8px 14px;border-radius:11px;font-size:13px;font-weight:750;border:1px solid var(--line);background:var(--surface2);color:var(--muted);cursor:pointer;transition:.15s}
+.tab-btn.active{background:var(--primary-dark);border-color:var(--primary-dark);color:#fff}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* Code blocks */
+.code-card{border-radius:14px;overflow:hidden;border:1px solid #1e2f46;background:var(--code-bg)}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:#111f33;color:#cbd5e1;font-size:12px;font-weight:700;border-bottom:1px solid #1e2f46}
+.copy-btn{padding:4px 10px;border-radius:7px;border:1px solid #334e70;background:#192c46;color:#e2e8f0;font-size:11.5px;font-weight:700;cursor:pointer}
+.copy-btn:hover{background:#234066}
+pre{margin:0;padding:14px;overflow-x:auto;font-size:12px;line-height:1.58;color:var(--code-ink);white-space:pre}
+
+/* Simulator Boxes */
+.sim-box{background:var(--surface2);border:1px dashed var(--line);border-radius:14px;padding:15px}
+.sim-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.metric .m-val{font-size:1.35rem;font-weight:900;color:var(--primary)}
+.metric .m-lbl{font-size:11.5px;color:var(--muted);font-weight:650}
+.log-box{margin-top:10px;background:var(--code-bg);color:#bae6fd;border-radius:10px;padding:10px 12px;font-size:11.5px;max-height:150px;overflow-y:auto;line-height:1.55;white-space:pre-wrap}
+
+/* Callouts */
+.callout{border-radius:13px;padding:12px 14px;font-size:13px;line-height:1.5;border:1px solid}
+.callout-warn{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 35%,transparent);color:var(--ink)}
+.callout-bad{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 35%,transparent);color:var(--ink)}
+.callout-ok{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent);color:var(--ink)}
+.callout-info{background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 35%,transparent);color:var(--ink)}
+
+/* Form Controls */
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;font-weight:750;color:var(--muted)}
+.field input,.field select,.field textarea{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:13px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(6,16,28,.65);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal{width:100%;max-width:860px;max-height:92vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column}
+.modal-head{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--line);padding:16px 20px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.modal-head h3{margin:4px 0 0;font-size:1.25rem;font-weight:900;line-height:1.25}
+.modal-body{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.modal-foot{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.spec-box{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.spec-box h4{margin:0 0 6px;font-size:12.5px;font-weight:850;color:var(--primary);text-transform:uppercase;letter-spacing:.04em}
+.spec-box p,.spec-box li{margin:0;font-size:13px;line-height:1.5}
+.spec-box ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+
+/* Rubric bar */
+.rubric-row{display:grid;grid-template-columns:1.6fr 95px 1fr 68px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rubric-row:last-child{border-bottom:none}
+.rubric-row input[type=range]{width:100%;accent-color:var(--primary)}
+.score-pill{text-align:center;font-weight:900;font-size:13px;background:var(--primary-soft);color:var(--primary);border-radius:9px;padding:5px 8px}
+
+/* Footer */
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+
+/* Toast */
+.toast{position:fixed;bottom:20px;right:20px;z-index:120;background:#0c4a6e;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:750;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s ease}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* Responsive */
+@media (max-width:960px){
+  .kpis,.grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .grid-2,.grid-3,.spec-grid,.sim-metrics{grid-template-columns:1fr}
+  .cards-grid{grid-template-columns:1fr}
+  .brand-text span{display:none}
+  .rubric-row{grid-template-columns:1fr 74px;gap:6px}
+  .rubric-row .range-wrap{grid-column:1 / -1}
+  .hero{padding:22px 18px}
+}
+@media print{
+  .topbar,.hero-actions,.toolbar,.modal-backdrop,.toast,.no-print{display:none!important}
+  body{background:#fff;color:#000}
+  .panel,.pcard,.kpi{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" title="Quay về cổng học phần LTDD_NANGCAO">
+      <div class="brand-badge">20BTL</div>
+      <div class="brand-text">
+        <strong>LTDD Nâng cao — Đồ án môn học</strong>
+        <span>React Native TS · Node.js · 4 CSDL · Bảo mật · AI · Docker</span>
+      </div>
+    </a>
+    <nav class="nav" aria-label="Điều hướng">
+      <a href="index.html">Trang chủ</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="#de-tai" class="active">20 Đề tài</a>
+      <a href="#kien-truc">4 CSDL</a>
+      <a href="#toi-uu">FlatList/Fetch</a>
+      <a href="#bao-mat">OTP · Key · AI</a>
+      <a href="#nhom-github">Team & GitHub</a>
+      <a href="#docker-ci">Docker & CI</a>
+      <a href="#cham-diem">Thang điểm</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">📚 Tổng hợp từ học phần LTDD_NANGCAO (Buổi 1–13) · Mở rộng DynamoDB & 5 đề tài mới</div>
+    <h1>20 Bài tập lớn thực tế: Full-Stack Mobile từ ý tưởng, bảo mật, AI đến Docker &amp; GitHub nhóm</h1>
+    <p class="lead">Bộ đặc tả đồ án môn học hoàn chỉnh cho nhóm 4–5 sinh viên: Frontend <strong>React Native + TypeScript</strong> (FlatList, fetch, AbortController), Backend <strong>Node.js + Express + TS</strong> cân bằng <strong>SQL Server, MySQL, MongoDB, DynamoDB</strong>, xác thực OTP/email/JWT, bảo vệ API key bên thứ 3, trợ lý AI qua backend proxy, GitHub workflow, Docker Compose và CI/CD.</p>
+    <div class="hero-actions">
+      <a href="#de-tai" class="btn btn-hero">Khám phá 20 đề tài</a>
+      <a href="#nhom-github" class="btn btn-hero-ghost">Tạo nhóm &amp; đăng ký đề tài</a>
+      <a href="#docker-ci" class="btn btn-hero-ghost">Docker Compose 4 CSDL</a>
+    </div>
+    <div class="pill-row">
+      <span class="hero-pill">CRUD đầy đủ (Thêm · Sửa · Xóa · List)</span>
+      <span class="hero-pill">OTP / Email / JWT + SecureStore</span>
+      <span class="hero-pill">3rd-Party API Key Proxy</span>
+      <span class="hero-pill">AI Chatbox / Copilot</span>
+      <span class="hero-pill">FlatList &amp; Fetch Optimizer</span>
+      <span class="hero-pill">100% offline · Xuất CSV / Markdown</span>
+    </div>
+  </section>
+
+  <!-- KPI STRIP -->
+  <div class="kpis">
+    <div class="kpi"><div class="val">20</div><div class="lbl">Đề tài quản lý thực tế</div><div class="sub">15 đề Buổi 13 nâng cấp + 5 đề mới</div></div>
+    <div class="kpi"><div class="val">4 × 5</div><div class="lbl">Backend CSDL cân bằng</div><div class="sub">SQL Server · MySQL · MongoDB · DynamoDB</div></div>
+    <div class="kpi"><div class="val">7</div><div class="lbl">Bước quy trình nhóm</div><div class="sub">Nhóm 4–5 SV · GitHub · Kế hoạch 4 tuần</div></div>
+    <div class="kpi"><div class="val">100</div><div class="lbl">Thang điểm chấm đồ án</div><div class="sub">8 tiêu chí + cảnh báo trừ điểm nặng</div></div>
+  </div>
+
+  <!-- SECTION 01: 20 PROJECT CATALOG -->
+  <section class="block" id="de-tai">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">01 · Ngân hàng đồ án</span>
+        <h2>20 Bài tập lớn quản lý thực tế</h2>
+        <p>Mỗi đề tài đều nêu rõ: <strong>vai trò RBAC</strong>, <strong>CRUD 4 thao tác</strong>, <strong>schema CSDL</strong>, <strong>REST endpoints</strong>, <strong>bảo mật OTP/email/API key</strong>, <strong>tối ưu FlatList/fetch</strong> và <strong>tính năng AI</strong>. Bấm vào từng thẻ để xem đặc tả đầy đủ hoặc sao chép Markdown tạo GitHub Issue.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm" id="viewToggleBtn" type="button">📊 Xem dạng bảng so sánh</button>
+        <button class="btn btn-sm btn-primary" id="exportProjectsCsvBtn" type="button">⬇ Xuất CSV 20 đề tài</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <span class="ico">🔍</span>
+          <input id="searchInput" type="search" placeholder="Tìm không dấu: bao hanh, dat san, dynamo, otp, ai, kho, nhan su, qr..." />
+        </div>
+        <select id="levelFilter" class="select-ctrl" aria-label="Lọc mức độ">
+          <option value="all">Mức độ: Tất cả</option>
+          <option value="Dễ–vừa">Dễ–vừa</option>
+          <option value="Vừa">Vừa</option>
+          <option value="Khó">Khó</option>
+        </select>
+        <select id="originFilter" class="select-ctrl" aria-label="Lọc nguồn đề tài">
+          <option value="all">Nguồn: Tất cả (20)</option>
+          <option value="Buổi 13">Nền tảng Buổi 13 (15)</option>
+          <option value="Mới">Mở rộng mới (5)</option>
+        </select>
+        <button class="btn btn-sm" id="resetFilterBtn" type="button">Đặt lại</button>
+      </div>
+      <div class="toolbar-row">
+        <div class="chip-row" id="dbChips">
+          <button class="chip active" data-db="all">Tất cả (20)</button>
+          <button class="chip" data-db="sqlserver">SQL Server (5)</button>
+          <button class="chip" data-db="mysql">MySQL (5)</button>
+          <button class="chip" data-db="mongodb">MongoDB (5)</button>
+          <button class="chip" data-db="dynamodb">DynamoDB (5)</button>
+        </div>
+        <span id="resultCount" style="font-size:12.5px;font-weight:750;color:var(--muted)">Hiển thị 20 / 20 đề tài</span>
+      </div>
+    </div>
+
+    <div id="projectsGrid" class="cards-grid"></div>
+    <div id="projectsTableWrap" class="table-wrap" style="display:none"></div>
+  </section>
+
+  <!-- SECTION 02: ARCHITECTURE & 4 DATABASES -->
+  <section class="block" id="kien-truc">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">02 · Backend Node.js &amp; 4 CSDL</span>
+        <h2>Kiến trúc Full-Stack &amp; code mẫu kết nối 4 hệ CSDL</h2>
+        <p>Nguyên tắc cốt lõi từ <strong>Buổi 11 &amp; 13</strong>: Ứng dụng React Native <strong>không bao giờ</strong> kết nối thẳng database hoặc chứa mật khẩu/API key bí mật. Mọi luồng dữ liệu phải đi qua <strong>Node.js + Express + TypeScript REST API</strong>.</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:16px">
+      <svg viewBox="0 0 980 215" width="100%" role="img" aria-label="Sơ đồ kiến trúc Full-Stack React Native đến Node.js API, 4 CSDL và Third-party proxy" style="display:block;max-height:220px">
+        <defs>
+          <linearGradient id="gApp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0369a1"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+          <linearGradient id="gApi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#0d9488"/></linearGradient>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+        </defs>
+        <!-- App Box -->
+        <rect x="14" y="42" width="198" height="130" rx="16" fill="url(#gApp)"/>
+        <text x="113" y="72" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">React Native + TS</text>
+        <text x="113" y="94" text-anchor="middle" fill="#e0f2fe" font-size="11.5">FlatList · memo · debounce</text>
+        <text x="113" y="113" text-anchor="middle" fill="#e0f2fe" font-size="11.5">fetch + AbortController</text>
+        <text x="113" y="132" text-anchor="middle" fill="#e0f2fe" font-size="11.5">SecureStore (Refresh JWT)</text>
+        <text x="113" y="153" text-anchor="middle" fill="#fef08a" font-size="10.5" font-weight="700">Chỉ giữ EXPO_PUBLIC_API_URL</text>
+
+        <!-- Arrow 1 -->
+        <line x1="214" y1="107" x2="290" y2="107" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>
+        <text x="252" y="96" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">HTTPS JSON</text>
+        <text x="252" y="124" text-anchor="middle" fill="#64748b" font-size="10">Bearer JWT</text>
+
+        <!-- API Box -->
+        <rect x="296" y="24" width="250" height="166" rx="16" fill="url(#gApi)"/>
+        <text x="421" y="54" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="800">Node.js + Express + TS</text>
+        <text x="421" y="76" text-anchor="middle" fill="#ccfbf1" font-size="11.5">Auth · bcrypt · JWT · OTP</text>
+        <text x="421" y="96" text-anchor="middle" fill="#ccfbf1" font-size="11.5">RBAC Middleware (401 / 403)</text>
+        <text x="421" y="116" text-anchor="middle" fill="#ccfbf1" font-size="11.5">Rate Limit · Input Validation (Zod)</text>
+        <text x="421" y="136" text-anchor="middle" fill="#ccfbf1" font-size="11.5">CRUD Pagination · Repository Pattern</text>
+        <text x="421" y="156" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="700">Giữ .env secret · Proxy API bên thứ 3</text>
+        <text x="421" y="176" text-anchor="middle" fill="#ccfbf1" font-size="10.5">Docker Container (Non-root)</text>
+
+        <!-- Arrow 2A to DBs -->
+        <line x1="548" y1="84" x2="626" y2="54" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="548" y1="100" x2="626" y2="96" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="548" y1="114" x2="626" y2="136" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="548" y1="130" x2="626" y2="176" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- 4 DB Boxes -->
+        <rect x="632" y="16" width="160" height="38" rx="9" fill="#e0e7ff" stroke="#6366f1"/>
+        <text x="712" y="34" text-anchor="middle" fill="#312e81" font-size="11.5" font-weight="800">SQL Server (mssql)</text>
+        <text x="712" y="47" text-anchor="middle" fill="#4338ca" font-size="9.5">5 đề · BTL 01, 03, 13, 14, 18</text>
+
+        <rect x="632" y="64" width="160" height="38" rx="9" fill="#e0f2fe" stroke="#0284c7"/>
+        <text x="712" y="82" text-anchor="middle" fill="#0c4a6e" font-size="11.5" font-weight="800">MySQL (mysql2/promise)</text>
+        <text x="712" y="95" text-anchor="middle" fill="#0369a1" font-size="9.5">5 đề · BTL 02, 04, 07, 12, 17</text>
+
+        <rect x="632" y="112" width="160" height="38" rx="9" fill="#d1fae5" stroke="#059669"/>
+        <text x="712" y="130" text-anchor="middle" fill="#064e3b" font-size="11.5" font-weight="800">MongoDB (mongoose)</text>
+        <text x="712" y="143" text-anchor="middle" fill="#047857" font-size="9.5">5 đề · BTL 05, 09, 11, 15, 19</text>
+
+        <rect x="632" y="160" width="160" height="38" rx="9" fill="#fef3c7" stroke="#d97706"/>
+        <text x="712" y="178" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="800">AWS DynamoDB (SDK v3)</text>
+        <text x="712" y="191" text-anchor="middle" fill="#b45309" font-size="9.5">5 đề · BTL 06, 08, 10, 16, 20</text>
+
+        <!-- Third party column -->
+        <line x1="794" y1="107" x2="818" y2="107" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.5"/>
+        <rect x="820" y="24" width="146" height="166" rx="14" fill="#ede9fe" stroke="#7c3aed"/>
+        <text x="893" y="49" text-anchor="middle" fill="#4c1d95" font-size="12" font-weight="800">API Bên thứ 3</text>
+        <text x="893" y="74" text-anchor="middle" fill="#5b21b6" font-size="11">🤖 AI LLM API</text>
+        <text x="893" y="96" text-anchor="middle" fill="#5b21b6" font-size="11">✉ Email / SMTP</text>
+        <text x="893" y="118" text-anchor="middle" fill="#5b21b6" font-size="11">📱 SMS OTP Gateway</text>
+        <text x="893" y="140" text-anchor="middle" fill="#5b21b6" font-size="11">🗺 Maps / Weather</text>
+        <text x="893" y="162" text-anchor="middle" fill="#5b21b6" font-size="11">💳 QR Pay Sandbox</text>
+        <text x="893" y="180" text-anchor="middle" fill="#6d28d9" font-size="9.5" font-weight="700">Chỉ Backend giữ API Key</text>
+      </svg>
+    </div>
+
+    <div class="tabs" id="dbCodeTabs">
+      <button class="tab-btn active" data-tab="db-sql">SQL Server (mssql)</button>
+      <button class="tab-btn" data-tab="db-mysql">MySQL (mysql2)</button>
+      <button class="tab-btn" data-tab="db-mongo">MongoDB (mongoose)</button>
+      <button class="tab-btn" data-tab="db-dynamo">DynamoDB (SDK v3)</button>
+    </div>
+
+    <div class="tab-pane active" id="db-sql">
+      <div class="grid-2">
+        <div class="code-card">
+          <div class="code-head"><span>repositories/warranty.sqlserver.ts — Tham số hóa &amp; Pagination</span><button class="copy-btn" data-copy="code-sql">Sao chép</button></div>
+          <pre id="code-sql">import sql from "mssql";
+
+const poolPromise = sql.connect({
+  server: process.env.SQLSERVER_HOST!,
+  database: process.env.SQLSERVER_DB!,
+  user: process.env.SQLSERVER_USER!,
+  password: process.env.SQLSERVER_PASSWORD!,
+  options: { encrypt: true, trustServerCertificate: true },
+  pool: { max: 10, min: 0, idleTimeoutMillis: 30000 }
+});
+
+export async function listWarranties(page = 1, limit = 20, q = "") {
+  const pool = await poolPromise;
+  const offset = (page - 1) * limit;
+  const rs = await pool.request()
+    .input("q", sql.NVarChar, `%${q}%`)
+    .input("offset", sql.Int, offset)
+    .input("limit", sql.Int, limit)
+    .query(`
+      SELECT id, serialNo, ngayHetHan, trangThai
+      FROM Warranties
+      WHERE serialNo LIKE @q AND isDeleted = 0
+      ORDER BY id DESC
+      OFFSET @offset ROWS FETCH NEXT @limit ROWS ONLY;
+    `);
+  return rs.recordset;
+}</pre>
+        </div>
+        <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-size:15px">Khi nào chọn SQL Server?</h3>
+          <p style="margin:0;font-size:13px;color:var(--muted)">Mạnh nhất với nghiệp vụ tài chính/kho/giáo dục cần <strong>Transaction ACID chặt</strong>, khóa ngoại, kiểm soát toàn vẹn <code>CHECK</code>/<code>UNIQUE</code>, báo cáo <code>CTE</code>/<code>GROUP BY</code> phức tạp (như <strong>BTL-01, 03, 13, 14, 18</strong>).</p>
+          <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6">
+            <li>Dùng <code>NVARCHAR</code> cho tiếng Việt có dấu, <code>DATETIME2</code> cho mốc giờ chính xác.</li>
+            <li>Luôn dùng <code>.input(...)</code> thay vì cộng chuỗi SQL để chống <strong>SQL Injection</strong>.</li>
+            <li>Phân trang bằng <code>OFFSET ... FETCH NEXT ... ROWS ONLY</code>.</li>
+            <li>Lưu ý: Container SQL Server Docker cần RAM tối thiểu ~2 GB.</li>
+          </ul>
+          <div class="callout callout-info"><strong>CRUD chuẩn REST:</strong> <code>GET /items</code> (list) · <code>GET /items/:id</code> · <code>POST /items</code> (201) · <code>PATCH /items/:id</code> (200) · <code>DELETE /items/:id</code> (204/soft delete).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="db-mysql">
+      <div class="grid-2">
+        <div class="code-card">
+          <div class="code-head"><span>repositories/borrow.mysql.ts — Transaction chống quá số lượng</span><button class="copy-btn" data-copy="code-mysql">Sao chép</button></div>
+          <pre id="code-mysql">import mysql from "mysql2/promise";
+
+export const pool = mysql.createPool({
+  host: process.env.MYSQL_HOST!,
+  user: process.env.MYSQL_USER!,
+  password: process.env.MYSQL_PASSWORD!,
+  database: process.env.MYSQL_DB!,
+  charset: "utf8mb4",
+  connectionLimit: 10
+});
+
+export async function borrowBook(userId: number, bookId: number) {
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+    const [rows] = await conn.execute&lt;any[]&gt;(
+      "SELECT so_luong_con FROM books WHERE id = ? FOR UPDATE", [bookId]
+    );
+    if (!rows[0] || rows[0].so_luong_con &lt;= 0) throw new Error("HET_SACH");
+    await conn.execute(
+      "UPDATE books SET so_luong_con = so_luong_con - 1 WHERE id = ?", [bookId]
+    );
+    await conn.execute(
+      "INSERT INTO borrow_records(user_id, book_id, trang_thai) VALUES (?, ?, 'borrowing')",
+      [userId, bookId]
+    );
+    await conn.commit();
+  } catch (err) {
+    await conn.rollback();
+    throw err;
+  } finally { conn.release(); }
+}</pre>
+        </div>
+        <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-size:15px">Khi nào chọn MySQL?</h3>
+          <p style="margin:0;font-size:13px;color:var(--muted)">Nhẹ hơn SQL Server, dễ chạy Docker trên laptop cấu hình vừa phải, cộng đồng lớn, phù hợp hệ thống đặt lịch, thư viện, nhà trọ, tour, bãi xe (<strong>BTL-02, 04, 07, 12, 17</strong>).</p>
+          <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6">
+            <li>Luôn đặt <code>ENGINE=InnoDB DEFAULT CHARSET=utf8mb4</code> để hỗ trợ transaction &amp; tiếng Việt/emoji.</li>
+            <li>Dùng <code>SELECT ... FOR UPDATE</code> khi đặt lịch khám, giữ chỗ tour, mượn sách để tránh 2 người trừ trùng.</li>
+            <li>Luôn dùng dấu hỏi <code>?</code> (prepared statements) của <code>mysql2/promise</code>.</li>
+            <li>Luôn trả connection trong khối <code>finally { conn.release(); }</code>.</li>
+          </ul>
+          <div class="callout callout-ok"><strong>Tối ưu nhỏ:</strong> Không dùng <code>SELECT *</code> trên danh sách dài — chỉ liệt kê đúng cột hiển thị ở FlatList mobile.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="db-mongo">
+      <div class="grid-2">
+        <div class="code-card">
+          <div class="code-head"><span>repositories/task.mongo.ts — Mongoose Schema, Index &amp; Cursor</span><button class="copy-btn" data-copy="code-mongo">Sao chép</button></div>
+          <pre id="code-mongo">import { Schema, model } from "mongoose";
+
+const taskSchema = new Schema({
+  projectId: { type: Schema.Types.ObjectId, ref: "Project", required: true },
+  tieuDe: { type: String, required: true, trim: true, maxlength: 160 },
+  cot: { type: String, enum: ["todo", "doing", "review", "done"], default: "todo" },
+  assigneeId: { type: Schema.Types.ObjectId, ref: "User" },
+  deadline: Date
+}, { timestamps: true });
+
+// Compound index tăng tốc truy vấn lọc theo dự án + cột
+taskSchema.index({ projectId: 1, cot: 1, createdAt: -1 });
+export const TaskModel = model("Task", taskSchema);
+
+export async function listTasks(projectId: string, cot?: string, limit = 20) {
+  const filter: Record&lt;string, unknown&gt; = { projectId };
+  if (cot) filter.cot = cot;
+  return TaskModel.find(filter)
+    .select("tieuDe cot assigneeId deadline updatedAt") // projection nhẹ
+    .sort({ createdAt: -1 })
+    .limit(Math.min(limit, 50))
+    .lean(); // nhanh hơn vì trả JS object thuần
+}</pre>
+        </div>
+        <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-size:15px">Khi nào chọn MongoDB?</h3>
+          <p style="margin:0;font-size:13px;color:var(--muted)">Linh hoạt với dữ liệu bán cấu trúc/mảng lồng như lớp học, Kanban, hồ sơ thú cưng, lịch sử hội thoại AI, ticket bảo trì (<strong>BTL-05, 09, 11, 15, 19</strong>).</p>
+          <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6">
+            <li>Kết hợp <code>.select(...)</code> và <code>.lean()</code> để giảm băng thông JSON và tăng tốc Node.js.</li>
+            <li>Đặt <code>compound index</code> theo đúng thứ tự trường lọc hay dùng nhất.</li>
+            <li>Không lưu ảnh/PDF dạng base64 vào document — lưu URL (Cloudinary/S3).</li>
+            <li>Triển khai cloud nhanh bằng <strong>MongoDB Atlas</strong> (chuỗi kết nối để ở biến môi trường backend).</li>
+          </ul>
+          <div class="callout callout-warn"><strong>Cảnh báo Buổi 13:</strong> Không commit <code>MONGODB_URI</code> lên GitHub. Local học với Docker volume, staging/demo chuyển sang Atlas + IP allowlist.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="db-dynamo">
+      <div class="grid-2">
+        <div class="code-card">
+          <div class="code-head"><span>repositories/booking.dynamo.ts — Conditional Write chống đặt trùng</span><button class="copy-btn" data-copy="code-dynamo">Sao chép</button></div>
+          <pre id="code-dynamo">import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
+import { DynamoDBDocumentClient, PutCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
+
+const raw = new DynamoDBClient({
+  region: process.env.AWS_REGION || "ap-southeast-1",
+  endpoint: process.env.DYNAMO_ENDPOINT // trỏ http://dynamodb:8000 khi chạy Docker Local
+});
+export const ddb = DynamoDBDocumentClient.from(raw);
+const TABLE = process.env.DYNAMO_TABLE!;
+
+// Khóa slot nguyên tử: 2 người bấm cùng giây thì chỉ 1 người thành công!
+export async function bookCourtSlot(courtId: string, date: string, hour: string, userId: string) {
+  await ddb.send(new PutCommand({
+    TableName: TABLE,
+    Item: {
+      PK: `COURT#${courtId}`,
+      SK: `SLOT#${date}#${hour}`,
+      GSI1PK: `USER#${userId}`,
+      GSI1SK: `DATE#${date}#${hour}`,
+      status: "booked", userId, createdAt: new Date().toISOString()
+    },
+    ConditionExpression: "attribute_not_exists(PK) AND attribute_not_exists(SK)"
+  }));
+}
+
+export async function listBookedSlots(courtId: string, date: string) {
+  const res = await ddb.send(new QueryCommand({
+    TableName: TABLE,
+    KeyConditionExpression: "PK = :pk AND begins_with(SK, :prefix)",
+    ExpressionAttributeValues: { ":pk": `COURT#${courtId}`, ":prefix": `SLOT#${date}#` }
+  }));
+  return res.Items ?? [];
+}</pre>
+        </div>
+        <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-size:15px">Khi nào chọn AWS DynamoDB?</h3>
+          <p style="margin:0;font-size:13px;color:var(--muted)">NoSQL key-value/document siêu nhanh (single-digit ms), mở rộng tốt khi tải ghi đột biến: đơn cà phê, đặt sân, chi tiêu cá nhân, hành trình bưu kiện, mở bán vé sự kiện (<strong>BTL-06, 08, 10, 16, 20</strong>).</p>
+          <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6">
+            <li>Thiết kế <strong>Single-Table (PK + SK + GSI1)</strong> xoay quanh <em>access patterns</em> thay vì chuẩn hóa 3NF.</li>
+            <li>Ưu tiên <strong>Query</strong> theo PK + <code>begins_with(SK)</code>; hạn chế tối đa <code>Scan</code> toàn bảng.</li>
+            <li>Dùng <code>ConditionExpression</code> / <code>TransactWriteItems</code> chống đặt trùng &amp; trừ tồn vé nguyên tử.</li>
+            <li>Học miễn phí local bằng Docker image <code>amazon/dynamodb-local</code> (không cần thẻ tín dụng!).</li>
+          </ul>
+          <div class="callout callout-info"><strong>Phân trang:</strong> Dùng cặp <code>Limit</code> + <code>ExclusiveStartKey</code> (từ <code>LastEvaluatedKey</code>) nối thẳng với <code>onEndReached</code> của FlatList.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: FRONTEND OPTIMIZATION -->
+  <section class="block" id="toi-uu">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">03 · Tối ưu Frontend (React Native + TypeScript)</span>
+        <h2>Tối ưu Data, <code>FlatList</code>, <code>fetch</code> &amp; <code>useEffect</code></h2>
+        <p>Kế thừa kỹ thuật từ <strong>Buổi 1, 6, 10</strong>: xử lý đủ 3 trạng thái <em>loading / error / empty</em>, hủy request cũ bằng <code>AbortController</code>, debounce ô tìm kiếm 300ms và ảo hóa danh sách hàng nghìn dòng.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="code-card">
+        <div class="code-head"><span>hooks/useDebouncedFetch.ts — Chống race condition &amp; dội API</span><button class="copy-btn" data-copy="code-fetch">Sao chép</button></div>
+        <pre id="code-fetch">import { useEffect, useState } from "react";
+
+export function useSearchProducts&lt;T&gt;(apiBase: string, q: string) {
+  const [data, setData] = useState&lt;T[]&gt;([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState&lt;string | null&gt;(null);
+
+  useEffect(() =&gt; {
+    const ctrl = new AbortController();
+    const timer = setTimeout(async () =&gt; {
+      setLoading(true); setError(null);
+      try {
+        const res = await fetch(`${apiBase}/products?q=${encodeURIComponent(q)}&amp;limit=20`, {
+          signal: ctrl.signal
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setData(await res.json());
+      } catch (e: unknown) {
+        if ((e as Error).name !== "AbortError") setError("Không tải được dữ liệu");
+      } finally {
+        setLoading(false);
+      }
+    }, 300); // Debounce 300ms
+    return () =&gt; { clearTimeout(timer); ctrl.abort(); };
+  }, [apiBase, q]);
+
+  return { data, loading, error };
+}</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-head"><span>components/OptimizedList.tsx — Cấu hình FlatList chuẩn</span><button class="copy-btn" data-copy="code-flatlist">Sao chép</button></div>
+        <pre id="code-flatlist">import React, { useCallback } from "react";
+import { FlatList, RefreshControl } from "react-native";
+
+const ROW_HEIGHT = 84; // Chiều cao cố định để bỏ qua bước đo đạc
+const ItemCard = React.memo(({ item, onPress }: { item: Product; onPress: (id: string) =&gt; void }) =&gt; {
+  return /* UI thẻ gọn, ảnh thumbnail đã resize */;
+});
+
+export function OptimizedList({ items, onRefresh, refreshing, loadMore, onOpen }: Props) {
+  const renderItem = useCallback(
+    ({ item }: { item: Product }) =&gt; &lt;ItemCard item={item} onPress={onOpen} /&gt;,
+    [onOpen]
+  );
+  return (
+    &lt;FlatList
+      data={items}
+      keyExtractor={(item) =&gt; item.id}
+      renderItem={renderItem}
+      getItemLayout={(_, index) =&gt; ({ length: ROW_HEIGHT, offset: ROW_HEIGHT * index, index })}
+      initialNumToRender={10}
+      maxToRenderPerBatch={8}
+      windowSize={7}
+      removeClippedSubviews
+      onEndReached={loadMore}
+      onEndReachedThreshold={0.4}
+      refreshControl={&lt;RefreshControl refreshing={refreshing} onRefresh={onRefresh} /&gt;}
+    /&gt;
+  );
+}</pre>
+      </div>
+    </div>
+
+    <!-- Interactive FlatList / Fetch Simulator -->
+    <div class="panel" style="margin-top:14px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+        <div>
+          <h3 style="margin:0;font-size:15.5px">🧪 Live Simulator: So sánh <code>fetch</code> &amp; <code>FlatList</code> chưa tối ưu vs đã tối ưu</h3>
+          <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted)">Gõ nhanh một cụm từ (ví dụ: <em>may lanh samsung</em>) để đo số lần gọi API, request bị hủy và số row phải mount trên danh sách <strong>5.000 bản ghi</strong>.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <label style="font-size:12.5px;font-weight:750;display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="optToggle" checked /> Bật tối ưu (Debounce 300ms + AbortController + FlatList)
+          </label>
+          <button class="btn btn-sm" id="simResetBtn" type="button">Đặt lại</button>
+        </div>
+      </div>
+      <div class="search-box">
+        <span class="ico">⌨️</span>
+        <input id="simSearchInput" type="text" placeholder="Gõ liên tục nhiều ký tự tại đây để test debounce &amp; hủy request..." />
+      </div>
+      <div class="sim-metrics">
+        <div class="metric"><div class="m-val" id="simKeys">0</div><div class="m-lbl">Số lần gõ phím</div></div>
+        <div class="metric"><div class="m-val" id="simCalls">0</div><div class="m-lbl">Request gửi lên backend</div></div>
+        <div class="metric"><div class="m-val" id="simAborts">0</div><div class="m-lbl">Request cũ đã abort</div></div>
+        <div class="metric"><div class="m-val" id="simMounted">18 / 5.000</div><div class="m-lbl">Row đang mount (RAM)</div></div>
+        <div class="metric"><div class="m-val" id="simPayload">~12 KB</div><div class="m-lbl">Payload / lượt tải (projection)</div></div>
+        <div class="metric"><div class="m-val" id="simSaved">100%</div><div class="m-lbl">Hiệu quả giảm tải API</div></div>
+      </div>
+      <div class="log-box mono" id="simLog">[Sẵn sàng] Hãy gõ vào ô tìm kiếm để quan sát luồng fetch...</div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: SECURITY, OTP, API KEY, AI -->
+  <section class="block" id="bao-mat">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">04 · Bảo mật, OTP/Email, Token, KeyAPI &amp; AI</span>
+        <h2>Giải pháp bảo mật thực chiến &amp; Proxy API bên thứ 3 / AI</h2>
+        <p>Kế thừa <strong>Buổi 2, 9 &amp; 12</strong>: Xác thực OTP/email có khóa chống dò mã, Access/Refresh JWT lưu <code>expo-secure-store</code>, không đặt khóa bí mật ở <code>EXPO_PUBLIC_*</code>, và lọc dữ liệu nhạy cảm trước khi gọi AI.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <!-- Lab 1: OTP -->
+      <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <h3 style="margin:0;font-size:15px">🔐 Lab 1: Xác thực OTP (mô phỏng)</h3>
+          <span class="badge lvl-mid">Cooldown 60s</span>
+        </div>
+        <p style="margin:0;font-size:12.5px;color:var(--muted)">Bấm gửi mã demo (hiển thị ngay tại chỗ, không gửi SMS thật). Nhập sai <strong>5 lần</strong> sẽ tự khóa phiên để chống brute-force.</p>
+        <div style="display:flex;gap:7px">
+          <button class="btn btn-sm btn-primary" id="otpSendBtn" type="button">Gửi mã OTP</button>
+          <span id="otpHint" class="mono" style="font-size:12px;align-self:center;color:var(--accent);font-weight:800"></span>
+        </div>
+        <div style="display:flex;gap:7px">
+          <input id="otpInput" type="text" maxlength="6" placeholder="Nhập 6 chữ số" style="flex:1;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg)" />
+          <button class="btn btn-sm" id="otpVerifyBtn" type="button">Kiểm tra</button>
+        </div>
+        <div id="otpStatus" class="callout callout-info" style="font-size:12px">Trạng thái: Chưa phát hành OTP. (Số lần sai: 0/5)</div>
+      </div>
+
+      <!-- Lab 2: API Key Leak Auditor -->
+      <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <h3 style="margin:0;font-size:15px">🔑 Lab 2: Kiểm tra chỗ đặt API Key</h3>
+          <span class="badge lvl-hard">Bảo mật</span>
+        </div>
+        <p style="margin:0;font-size:12.5px;color:var(--muted)">Thử chọn nơi lưu khóa AI / SMS / Email / Maps / DynamoDB để thấy rủi ro thực tế khi đóng gói APK/IPA.</p>
+        <select id="keyPlaceSelect" class="select-ctrl">
+          <option value="expo">App RN: EXPO_PUBLIC_AI_KEY="sk-live-..."</option>
+          <option value="async">App RN: Lưu Refresh Token trong AsyncStorage</option>
+          <option value="github">Commit file .env thật lên GitHub repo</option>
+          <option value="secure">Backend .env + Proxy API + SecureStore (Chuẩn)</option>
+        </select>
+        <div id="keyVerdict" class="callout callout-bad" style="font-size:12px">
+          <strong>NGUY HIỂM CAO:</strong> Mọi biến <code>EXPO_PUBLIC_*</code> bị nhúng thẳng vào bundle JS — bất kỳ ai giải nén APK đều đọc được key và rút tiền tài khoản của nhóm.
+        </div>
+        <div class="mono" style="font-size:11px;background:var(--code-bg);color:#93c5fd;padding:9px;border-radius:9px" id="keySnippet" style="white-space:pre-wrap;overflow-x:auto">// SAI: App gọi thẳng OpenAI/Gemini/SMS
+fetch("https://api.provider.com", { headers: { Authorization: process.env.EXPO_PUBLIC_AI_KEY } })</div>
+      </div>
+
+      <!-- Lab 3: AI Guard & Context Slicer -->
+      <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <h3 style="margin:0;font-size:15px">🤖 Lab 3: Bộ lọc AI &amp; Cắt ngữ cảnh</h3>
+          <span class="badge orig-new">Buổi 12</span>
+        </div>
+        <div class="field">
+          <label for="aiPromptInput">Nội dung người dùng gửi (thử chèn OTP, email, token giả)</label>
+          <input id="aiPromptInput" type="text" value="Mình tên An, email an@example.com, OTP là 482910, pass: 123456. Hỏi lịch học?" />
+        </div>
+        <div class="field">
+          <label for="aiWindowRange">Số tin nhắn lịch sử gửi kèm (<code>.slice(-N)</code>): <strong id="aiWindowVal">6</strong> tin</label>
+          <input id="aiWindowRange" type="range" min="2" max="20" value="6" />
+        </div>
+        <div id="aiSanitized" class="mono" style="font-size:11.5px;background:var(--surface2);border:1px solid var(--line);padding:8px 10px;border-radius:9px;word-break:break-word"></div>
+        <div id="aiTokenInfo" style="font-size:12px;color:var(--muted)"></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="panel">
+        <h3 style="margin:0 0 8px;font-size:15px">✅ Checklist xác thực &amp; bảo mật bắt buộc cho mọi đồ án</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.65">
+          <li><strong>Mật khẩu:</strong> Băm bằng <code>bcrypt</code> (cost ≥ 10), tuyệt đối không lưu plain-text hoặc MD5.</li>
+          <li><strong>JWT kép:</strong> Access Token ngắn (15 phút) + Refresh Token (7 ngày) lưu trong <code>expo-secure-store</code> (Keychain/Keystore).</li>
+          <li><strong>Phân quyền ở Backend:</strong> Trả <code>401</code> khi chưa đăng nhập, <code>403</code> khi sai role hoặc xem bản ghi của user khác (không chỉ ẩn nút ở UI!).</li>
+          <li><strong>Xác thực dữ liệu đầu vào:</strong> Validate bằng <code>zod</code>/<code>joi</code>; ép giá tiền, điểm thi, hạn mức ở backend (không tin body client).</li>
+          <li><strong>OTP/Email/SMS:</strong> Băm OTP trước khi lưu, đặt TTL hết hạn 5 phút, cooldown gửi lại 60 giây, giới hạn tối đa 5 lần nhập sai.</li>
+          <li><strong>Rate limiting:</strong> Dùng <code>express-rate-limit</code> cho <code>/auth/*</code>, <code>/otp/*</code> và <code>/ai/*</code> để chống spam và cạn quota.</li>
+        </ul>
+      </div>
+      <div class="code-card">
+        <div class="code-head"><span>backend/middleware/auth.ts — RBAC &amp; AI Proxy mẫu</span><button class="copy-btn" data-copy="code-auth">Sao chép</button></div>
+        <pre id="code-auth">import jwt from "jsonwebtoken";
+import { Request, Response, NextFunction } from "express";
+
+export function requireAuth(req: Request, res: Response, next: NextFunction) {
+  const token = req.headers.authorization?.replace("Bearer ", "");
+  if (!token) return res.status(401).json({ error: "Chưa đăng nhập" });
+  try {
+    (req as any).user = jwt.verify(token, process.env.JWT_ACCESS_SECRET!);
+    return next();
+  } catch { return res.status(401).json({ error: "Token hết hạn/không hợp lệ" }); }
+}
+
+export const allowRoles = (...roles: string[]) =&gt;
+  (req: Request, res: Response, next: NextFunction) =&gt; {
+    const role = (req as any).user?.role;
+    if (!roles.includes(role)) return res.status(403).json({ error: "Không đủ quyền" });
+    return next();
+  };
+
+// Gọi AI qua backend: không lộ AI_API_KEY xuống app React Native
+app.post("/api/ai/ask", requireAuth, aiRateLimiter, async (req, res) =&gt; {
+  const cleanPrompt = stripSensitiveData(String(req.body.prompt || "").slice(0, 800));
+  const reply = await callProvider(process.env.AI_API_KEY!, SYSTEM_PROMPT, cleanPrompt);
+  res.json({ reply, disclaimer: "AI có thể sai sót, vui lòng kiểm chứng." });
+});</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: TEAM, GITHUB WORKFLOW & TEAM BUILDER -->
+  <section class="block" id="nhom-github">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">05 · Tổ chức Group, Team &amp; GitHub Workflow</span>
+        <h2>Hướng dẫn tạo nhóm 4–5 sinh viên, quy trình 7 bước &amp; đăng ký đề tài</h2>
+        <p>Kế thừa quy trình từ <strong>Buổi 13</strong>: chia vai rõ ràng, tạo GitHub Repo/Issues/Projects/Branch Protection, giữ lịch sử commit cân bằng giữa mọi thành viên và xuất ngay bảng phân công nhóm nộp LMS.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px">
+      <div class="panel">
+        <h3 style="margin:0 0 10px;font-size:15px">👥 Cơ cấu chuẩn 5 vai trò trong nhóm</h3>
+        <div class="table-wrap" style="border-radius:11px">
+          <table style="min-width:460px">
+            <thead><tr><th>Vai trò</th><th>Trách nhiệm chính</th><th>Sản phẩm chứng minh</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. Trưởng nhóm / PM</strong></td><td>Chốt MVP, tạo Issues/Projects, họp tuần, tổng hợp báo cáo &amp; điều phối demo</td><td>Bảng Kanban cập nhật, README, slide demo</td></tr>
+              <tr><td><strong>2. Mobile (RN + TS)</strong></td><td>Thiết kế màn hình, điều hướng, FlatList tối ưu, gọi API + loading/error/empty</td><td>App TypeScript chạy thật trên điện thoại</td></tr>
+              <tr><td><strong>3. Backend + CSDL</strong></td><td>Node.js API CRUD, schema SQL/MySQL/Mongo/Dynamo, index, phân trang, dữ liệu seed</td><td>API chạy được + tài liệu endpoint</td></tr>
+              <tr><td><strong>4. Auth + Bảo mật + AI</strong></td><td>bcrypt, JWT kép, OTP/email, SecureStore, RBAC, proxy ẩn keyAI/3rd-party</td><td>Luồng login/OTP + checklist bảo mật</td></tr>
+              <tr><td><strong>5. QA / Jest + DevOps</strong></td><td>Test Jest/RNTL, mock API/AI, GitHub Actions CI, Dockerfile, docker-compose, cloud</td><td>CI xanh, Docker chạy trên máy khác</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-info" style="margin-top:10px;font-size:12.5px"><strong>Nhóm 4 người:</strong> Gộp vai trò <em>Trưởng nhóm/PM</em> kiêm 1 mảng kỹ thuật nhẹ hơn (Mobile hoặc QA/DevOps).</div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-head"><span>terminal — Quy trình tạo Team Repo &amp; Git hằng ngày</span><button class="copy-btn" data-copy="code-git">Sao chép</button></div>
+        <pre id="code-git"># 1. Khởi tạo repo chung (trưởng nhóm) + bảo vệ nhánh main trên GitHub Settings
+# Bật: Require PR before merging | 1 approval | Require CI pass | Block force push
+git clone https://github.com/team-ltdd/btl-nhom01.git
+cd btl-nhom01
+git checkout -b develop &amp;&amp; git push -u origin develop
+
+# 2. Mỗi thành viên làm 1 Issue trên 1 nhánh riêng (feature-*)
+git checkout develop &amp;&amp; git pull origin develop
+git checkout -b feature/auth-otp-jwt
+
+# 3. Commit theo quy ước: feat | fix | docs | test | chore
+git add .
+git commit -m "feat(auth): them gui va xac thuc OTP qua email"
+git push -u origin feature/auth-otp-jwt
+
+# 4. Mở Pull Request: feature/* -&gt; develop
+# Mô tả PR gồm: Đã sửa gì · Cách test · Ảnh chụp UI (nếu có) · Closes #12
+# Không đẩy .env, node_modules, android/build! Chỉ đẩy .env.example
+
+# 5. Xử lý xung đột merge (khi 2 người sửa cùng dòng)
+git fetch origin &amp;&amp; git merge origin/develop
+# Mở file conflict, chọn code đúng, chạy npm test rồi commit &amp; push</pre>
+      </div>
+    </div>
+
+    <!-- 7 steps + 4 week plan compact -->
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="panel">
+        <h3 style="margin:0 0 8px;font-size:15px">🧭 Quy trình 7 bước làm đồ án (Buổi 13)</h3>
+        <ol style="margin:0;padding-left:18px;font-size:13px;line-height:1.62">
+          <li><strong>Chọn đề &amp; chốt MVP:</strong> ghi rõ chức năng làm trong 4 tuần &amp; phần KHÔNG làm.</li>
+          <li><strong>Phân tích &amp; wireframe:</strong> liệt kê vai trò, vẽ luồng màn hình chính.</li>
+          <li><strong>Thiết kế CSDL &amp; REST API:</strong> schema/PK-SK, bảng endpoint, mã lỗi 400/401/403/404.</li>
+          <li><strong>Chia việc trên GitHub:</strong> tạo Issues gắn nhãn (<code>frontend</code>, <code>backend</code>, <code>auth</code>, <code>docker</code>, <code>test</code>) + GitHub Projects.</li>
+          <li><strong>Code theo nhánh feature:</strong> commit đều từng người, mở PR có review mới merge.</li>
+          <li><strong>Kiểm thử &amp; tích hợp sớm:</strong> ghép app với API thật ngay từ tuần 2, CI chạy tự động.</li>
+          <li><strong>Docker, Cloud &amp; Demo 10 phút:</strong> kiểm chứng chạy lại trên máy thành viên khác.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 8px;font-size:15px">🗓 Kế hoạch 4 tuần &amp; kịch bản báo cáo 10 phút</h3>
+        <div class="table-wrap" style="border-radius:11px">
+          <table style="min-width:440px">
+            <thead><tr><th>Tuần</th><th>Mốc bàn giao chính</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Tuần 1</strong></td><td>Chốt đề, ERD/PK-SK, bảng API, repo + Issues + Projects + phân vai</td></tr>
+              <tr><td><strong>Tuần 2</strong></td><td>Backend CRUD + CSDL + Auth JWT/OTP + seed data; app dựng khung &amp; login thật</td></tr>
+              <tr><td><strong>Tuần 3</strong></td><td>Tích hợp API thật, tối ưu FlatList/fetch, proxy AI/3rd-party, test Jest + CI xanh</td></tr>
+              <tr><td><strong>Tuần 4</strong></td><td>Docker Compose, deploy cloud HTTPS, README + <code>.env.example</code>, tập demo 10 phút</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:8px 0 0;font-size:12px;color:var(--muted)"><strong>Demo 10p:</strong> 1:30 giới thiệu MVP · 3:30 demo luồng chính · 1:30 kiến trúc &amp; JWT · 1:30 lịch sử commit/PR · 1:00 lỗi khó nhất · 1:00 hướng mở rộng.</p>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE TEAM BUILDER -->
+    <div class="panel" id="teamBuilderPanel">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+        <div>
+          <h3 style="margin:0;font-size:16px">🛠 Công cụ tạo Group / Team &amp; Đăng ký đề tài (lưu tự động trên trình duyệt)</h3>
+          <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted)">Bấm <strong>"Chọn cho nhóm"</strong> trên bất kỳ đề tài nào ở Mục 01 hoặc chọn trực tiếp tại đây. Có cảnh báo trùng đề tài giữa các nhóm và xuất <strong>CSV / Markdown</strong> nộp GitHub/LMS.</p>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn btn-sm" id="copyTeamsMdBtn" type="button">📋 Sao chép Markdown</button>
+          <button class="btn btn-sm btn-primary" id="exportTeamsCsvBtn" type="button">⬇ Xuất CSV (Excel)</button>
+        </div>
+      </div>
+
+      <form id="teamForm" style="display:flex;flex-direction:column;gap:12px;background:var(--surface2);padding:14px;border-radius:14px;border:1px solid var(--line)">
+        <div class="grid-3">
+          <div class="field">
+            <label for="tName">Tên nhóm *</label>
+            <input id="tName" type="text" required placeholder="VD: Nhóm 01 — Mobile Dev" />
+          </div>
+          <div class="field">
+            <label for="tTopic">Đề tài đăng ký (01–20) *</label>
+            <select id="tTopic" required></select>
+          </div>
+          <div class="field">
+            <label for="tRepo">Link GitHub Repo (tùy chọn)</label>
+            <input id="tRepo" type="url" placeholder="https://github.com/org/repo" />
+          </div>
+        </div>
+        <div class="grid-3" id="memberInputs">
+          <div class="field"><label>Thành viên 1 (Trưởng nhóm / PM) *</label><input name="m1" type="text" required placeholder="MSSV - Họ tên" /></div>
+          <div class="field"><label>Thành viên 2 (Mobile RN + TS)</label><input name="m2" type="text" placeholder="MSSV - Họ tên" /></div>
+          <div class="field"><label>Thành viên 3 (Backend + CSDL)</label><input name="m3" type="text" placeholder="MSSV - Họ tên" /></div>
+          <div class="field"><label>Thành viên 4 (Auth + Bảo mật + AI)</label><input name="m4" type="text" placeholder="MSSV - Họ tên" /></div>
+          <div class="field"><label>Thành viên 5 (QA/Jest + DevOps)</label><input name="m5" type="text" placeholder="MSSV - Họ tên" /></div>
+          <div class="field" style="justify-content:flex-end">
+            <button type="submit" class="btn btn-accent">＋ Lưu nhóm đăng ký</button>
+          </div>
+        </div>
+        <div id="dupWarn" class="callout callout-warn" style="display:none;font-size:12.5px"></div>
+      </form>
+
+      <div id="teamsList" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: DOCKER, COMPOSE 4 DBS, CODE OPT & CI/CD -->
+  <section class="block" id="docker-ci">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">06 · Docker, Cloud, Tối ưu Code &amp; CI/CD</span>
+        <h2>Dockerfile, <code>docker-compose.yml</code> cho cả 4 hệ CSDL &amp; GitHub Actions</h2>
+        <p>Đảm bảo mọi thành viên chỉ cần chạy đúng một lệnh <code>docker compose up --build</code> là dựng xong Backend Node.js + Database kèm Volume giữ dữ liệu bền vững.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px">
+      <div class="code-card">
+        <div class="code-head"><span>backend/Dockerfile — Multi-stage Node.js TypeScript (nhẹ, non-root)</span><button class="copy-btn" data-copy="code-dockerfile">Sao chép</button></div>
+        <pre id="code-dockerfile"># Stage 1: Build TypeScript
+FROM node:22-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY tsconfig.json ./
+COPY src ./src
+RUN npm run build
+
+# Stage 2: Runtime gọn nhẹ
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+COPY package*.json ./
+RUN npm ci --omit=dev &amp;&amp; npm cache clean --force
+COPY --from=builder /app/dist ./dist
+USER node
+EXPOSE 3000
+CMD ["node", "dist/server.js"]</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-head"><span>.github/workflows/ci.yml — Chặn merge khi Lint/Type/Test đỏ</span><button class="copy-btn" data-copy="code-ci">Sao chép</button></div>
+        <pre id="code-ci">name: CI Check
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [develop]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm test -- --ci
+      - name: Check no .env tracked
+        run: test ! -f .env || (echo "LO FILE .env!" &amp;&amp; exit 1)</pre>
+      </div>
+    </div>
+
+    <div class="tabs" id="dockerTabs">
+      <button class="tab-btn active" data-tab="dk-sql">Compose: SQL Server</button>
+      <button class="tab-btn" data-tab="dk-mysql">Compose: MySQL</button>
+      <button class="tab-btn" data-tab="dk-mongo">Compose: MongoDB</button>
+      <button class="tab-btn" data-tab="dk-dynamo">Compose: DynamoDB Local</button>
+    </div>
+
+    <div class="tab-pane active" id="dk-sql">
+      <div class="code-card">
+        <div class="code-head"><span>docker-compose.sqlserver.yml (BTL 01, 03, 13, 14, 18)</span><button class="copy-btn" data-copy="c-dk-sql">Sao chép</button></div>
+        <pre id="c-dk-sql">services:
+  api:
+    build: ./backend
+    ports: ["3000:3000"]
+    env_file: .env
+    environment:
+      SQLSERVER_HOST: sqlserver
+    depends_on: [sqlserver]
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SQLSERVER_PASSWORD}
+    ports: ["1433:1433"]
+    volumes:
+      - mssql_data:/var/opt/mssql
+volumes:
+  mssql_data:</pre>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="dk-mysql">
+      <div class="code-card">
+        <div class="code-head"><span>docker-compose.mysql.yml (BTL 02, 04, 07, 12, 17)</span><button class="copy-btn" data-copy="c-dk-mysql">Sao chép</button></div>
+        <pre id="c-dk-mysql">services:
+  api:
+    build: ./backend
+    ports: ["3000:3000"]
+    env_file: .env
+    environment:
+      MYSQL_HOST: mysql
+    depends_on: [mysql]
+  mysql:
+    image: mysql:8.0
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DB}
+    ports: ["3306:3306"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+volumes:
+  mysql_data:</pre>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="dk-mongo">
+      <div class="code-card">
+        <div class="code-head"><span>docker-compose.mongo.yml (BTL 05, 09, 11, 15, 19)</span><button class="copy-btn" data-copy="c-dk-mongo">Sao chép</button></div>
+        <pre id="c-dk-mongo">services:
+  api:
+    build: ./backend
+    ports: ["3000:3000"]
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/ltdd_app
+    depends_on: [mongo]
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes:
+      - mongo_data:/data/db
+volumes:
+  mongo_data:</pre>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="dk-dynamo">
+      <div class="code-card">
+        <div class="code-head"><span>docker-compose.dynamodb.yml (BTL 06, 08, 10, 16, 20)</span><button class="copy-btn" data-copy="c-dk-dynamo">Sao chép</button></div>
+        <pre id="c-dk-dynamo">services:
+  api:
+    build: ./backend
+    ports: ["3000:3000"]
+    env_file: .env
+    environment:
+      DYNAMO_ENDPOINT: http://dynamodb:8000
+      AWS_REGION: ap-southeast-1
+    depends_on: [dynamodb]
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath /home/dynamodblocal/data"
+    ports: ["8000:8000"]
+    volumes:
+      - dynamo_data:/home/dynamodblocal/data
+volumes:
+  dynamo_data:</pre>
+      </div>
+    </div>
+
+    <div class="callout callout-warn" style="margin-top:12px">
+      <strong>Lưu ý kết nối từ điện thoại thật (Buổi 13):</strong> Trên điện thoại, <code>localhost</code> chính là điện thoại — không phải máy tính chạy Docker. Hãy dùng <strong>IP LAN máy tính</strong> (vd: <code>EXPO_PUBLIC_API_URL=http://192.168.1.10:3000</code>) khi test cùng Wi-Fi, hoặc URL <strong>HTTPS cloud</strong> khi demo chính thức! Lệnh nhanh: <code>docker compose up --build</code> · <code>docker compose ps</code> · <code>docker compose logs -f api</code> · <code>docker compose down</code>.
+    </div>
+  </section>
+
+  <!-- SECTION 07: RUBRIC 100 POINTS -->
+  <section class="block" id="cham-diem">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">07 · Thang điểm &amp; Phiếu chấm đồ án</span>
+        <h2>Bảng chấm tương tác — 100 điểm (theo chuẩn Buổi 13)</h2>
+        <p>Kéo thanh trượt để chấm thử cho từng nhóm; tick các mục vi phạm nặng để thấy điểm trừ tự động và xuất ngay file <strong>CSV bảng điểm</strong>.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm" id="resetRubricBtn" type="button">Đặt lại điểm</button>
+        <button class="btn btn-sm btn-primary" id="exportRubricCsvBtn" type="button">⬇ Xuất CSV bảng điểm</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel" id="rubricRows"></div>
+      <div class="panel" style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface2);padding:16px;border-radius:14px;border:1px solid var(--line)">
+          <div>
+            <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase">Tổng điểm sau trừ</div>
+            <div style="font-size:2.6rem;font-weight:950;color:var(--primary);line-height:1" id="totalScoreVal">85</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:12px;color:var(--muted)">Quy đổi thang 10</div>
+            <div style="font-size:1.5rem;font-weight:900;color:var(--accent)" id="score10Val">8.5 / 10</div>
+            <span class="badge lvl-mid" id="gradeLabel">Giỏi</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rubricGroupInput">Tên nhóm / Mã đề tài đang chấm</label>
+          <input id="rubricGroupInput" type="text" placeholder="VD: Nhóm 01 — BTL-06 (DynamoDB)" />
+        </div>
+
+        <div class="callout callout-bad" style="display:flex;flex-direction:column;gap:7px">
+          <strong style="color:var(--red)">⚠ Tiêu chí trừ điểm nặng (mỗi lỗi trừ gợi ý để răn đe):</strong>
+          <label style="font-size:12.5px;display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" class="penalty-cb" data-pen="15" data-label="Lộ secret (.env, API key, chuỗi CSDL)" /> <span><strong>-15đ:</strong> Lộ secret — đẩy <code>.env</code>, khóa AI/SMS/AWS, chuỗi DB lên GitHub hoặc nhúng trong app.</span></label>
+          <label style="font-size:12.5px;display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" class="penalty-cb" data-pen="15" data-label="Commit dồn 1 người" /> <span><strong>-15đ:</strong> Commit dồn một người — không chứng minh được phân việc nhóm thực chất.</span></label>
+          <label style="font-size:12.5px;display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" class="penalty-cb" data-pen="10" data-label="Docker Compose không chạy được" /> <span><strong>-10đ:</strong> <code>docker compose up</code> không chạy được trên máy khác khi kiểm tra.</span></label>
+          <label style="font-size:12.5px;display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" class="penalty-cb" data-pen="15" data-label="Dữ liệu hardcode giả trong app" /> <span><strong>-15đ:</strong> Dữ liệu giả cứng trong app thay vì gọi API/CSDL thật.</span></label>
+          <label style="font-size:12.5px;display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" class="penalty-cb" data-pen="10" data-label="Thiếu phân quyền backend" /> <span><strong>-10đ:</strong> Chỉ ẩn nút ở UI thay vì phân quyền backend; xem được dữ liệu người khác.</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>Ngân hàng 20 Bài tập lớn — LTDD Nâng cao</strong> · Xây dựng trực tiếp trên khung kiến thức Buổi 1–13 của <code>LTDD_NANGCAO.zip</code> (bổ sung AWS DynamoDB &amp; 5 đề mở rộng).</div>
+    <div style="display:flex;gap:12px"><a href="index.html">← Trang chủ</a><a href="dashboard.html">Dashboard</a><a href="#de-tai">Lên đầu ↑</a></div>
+  </footer>
+</main>
+
+<!-- DETAIL MODAL -->
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div id="modalBadges" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></div>
+        <h3 id="modalTitle">Tên đề tài</h3>
+      </div>
+      <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Đóng">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <div style="display:flex;gap:7px">
+        <button class="btn btn-sm" id="prevProjBtn" type="button">← Đề trước</button>
+        <button class="btn btn-sm" id="nextProjBtn" type="button">Đề sau →</button>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn btn-sm" id="copyMdBtn" type="button">📋 Sao chép Markdown (Issue)</button>
+        <button class="btn btn-sm btn-accent" id="pickForTeamBtn" type="button">＋ Chọn đề tài cho nhóm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Đã sao chép!</div>
+
+<script>
+const PROJECTS = [{"id": 1, "code": "BTL-01", "title": "Quản lý điện máy và bảo hành", "origin": "Buổi 13", "level": "Vừa", "db": "SQL Server", "dbKey": "sqlserver", "dbDriver": "mssql", "domain": "Bán lẻ & Dịch vụ", "summary": "Quản lý danh mục điện máy, đơn bán, phiếu bảo hành điện tử theo số seri/QR và nhắc hạn bảo hành tự động.", "roles": ["Khách hàng (xem sản phẩm, tra cứu seri)", "Nhân viên (tạo đơn, lập phiếu bảo hành)", "Admin (quản lý kho, hãng, thống kê)"], "crud": {"create": "Tạo đơn bán, kích hoạt phiếu bảo hành theo số seri, thêm thiết bị mới", "read": "Danh sách sản phẩm/phiếu bảo hành phân trang, lọc theo hãng, trạng thái & tìm seri", "update": "Cập nhật tiến độ sửa chữa (tiếp nhận → kiểm tra → hoàn tất → trả máy)", "delete": "Hủy/xóa mềm phiếu bảo hành nhập sai (chỉ Admin, có audit log)"}, "schema": "Users(id INT IDENTITY, hoTen NVARCHAR, email, role)\nProducts(id, sku, tenSP, hang, baoHanhThang, gia DECIMAL)\nOrders(id, userId FK, tongTien, ngayTao DATETIME2)\nWarranties(id, serialNo UNIQUE, productId FK, orderId FK, ngayHetHan, trangThai)", "endpoints": ["POST /api/auth/login | /api/auth/verify-otp", "GET /api/products?page=1&limit=20&q=", "POST /api/warranties (Bearer + staff/admin)", "GET /api/warranties/lookup/:serial", "PATCH /api/warranties/:id/status", "DELETE /api/warranties/:id (admin)", "POST /api/ai/diagnose (proxy AI ẩn key)"], "security": "JWT Access (15p) + Refresh (7d) lưu trong SecureStore; xác thực OTP/email khi khách kích hoạt bảo hành; middleware RBAC kiểm tra role ở backend; tham số hóa truy vấn SQL (@param) chống SQL Injection.", "thirdParty": "SMTP/Resend gửi email phiếu bảo hành điện tử, SMS OTP gateway (sandbox), AI API chẩn đoán lỗi sơ bộ.", "aiFeature": "Trợ lý AI gợi ý nguyên nhân lỗi phổ biến theo triệu chứng (vd: máy lạnh không lạnh, nháy đèn) & hướng dẫn kiểm tra an toàn trước khi mang bảo hành.", "optimization": "FlatList sản phẩm dùng getItemLayout + windowSize=7 + React.memo cho card; debounce 300ms khi gõ số seri; INDEX trên Warranties(serialNo) và Products(tenSP); AbortController hủy request tìm kiếm cũ.", "highlight": "Tra cứu bảo hành bằng mã QR/seri & cảnh báo sắp hết hạn trước 30 ngày."}, {"id": 2, "code": "BTL-02", "title": "Thư viện mượn – trả sách", "origin": "Buổi 13", "level": "Dễ–vừa", "db": "MySQL", "dbKey": "mysql", "dbDriver": "mysql2/promise", "domain": "Giáo dục", "summary": "Tìm kiếm đầu sách, đặt mượn – trả – gia hạn, tự động tính phí phạt quá hạn và quản lý lượt mượn theo độc giả.", "roles": ["Độc giả (tìm sách, mượn/gia hạn sách của mình)", "Thủ thư (duyệt mượn/trả, thu phí phạt, nhập sách)", "Admin (thống kê, cấu hình hạn mức)"], "crud": {"create": "Thêm đầu sách, tạo phiếu mượn nhiều cuốn (Transaction)", "read": "Tìm sách theo tên/tác giả/thể loại (FULLTEXT/LIKE + phân trang), xem lịch sử mượn", "update": "Duyệt trả sách, gia hạn thêm 7 ngày, cập nhật số lượng tồn", "delete": "Xóa/ẩn đầu sách ngừng lưu hành khi không còn phiếu đang mượn"}, "schema": "users(id, ho_ten, email, ma_the, role) -- InnoDB, utf8mb4\nbooks(id, isbn UNIQUE, tieu_de, tac_gia, the_loai, so_luong_con)\nborrow_records(id, user_id FK, book_id FK, ngay_muon, han_tra, ngay_tra, phi_phat, trang_thai)", "endpoints": ["POST /api/auth/register | /api/auth/email-otp", "GET /api/books?category=&q=&page=1&limit=20", "POST /api/borrows (Transaction trừ so_luong_con)", "PATCH /api/borrows/:id/renew", "PATCH /api/borrows/:id/return (librarian)", "DELETE /api/books/:id (admin)", "POST /api/ai/recommend-books"], "security": "Khóa logic ở backend: chặn độc giả mượn mới khi đang có sách quá hạn; mỗi người chỉ đọc được /borrows/me; bcrypt mật khẩu + refresh token xoay vòng; prepared statements mysql2.", "thirdParty": "Email API gửi thông báo nhắc hạn trả sách trước 2 ngày; Google Books API (proxy qua backend) lấy ảnh bìa & ISBN.", "aiFeature": "AI gợi ý sách liên quan theo mục tiêu học tập/sở thích đọc của độc giả từ chính danh mục sách đang còn trong kho thư viện.", "optimization": "Cache ảnh bìa sách thumbnail kích thước nhỏ; FlatList onEndReached phân trang cursor; debounce tìm kiếm; pool mysql2 giới hạn connectionLimit=10.", "highlight": "Transaction MySQL chống mượn vượt tồn kho và tự động tính phí phạt quá hạn."}, {"id": 3, "code": "BTL-03", "title": "Kho hàng thực phẩm và hạn sử dụng (FEFO)", "origin": "Buổi 13", "level": "Vừa", "db": "SQL Server", "dbKey": "sqlserver", "dbDriver": "mssql", "domain": "Kho vận & Bán lẻ", "summary": "Quản lý nhập – xuất kho thực phẩm theo lô hàng (batch), áp dụng nguyên tắc xuất trước hết hạn trước (FEFO) và cảnh báo cận date.", "roles": ["Nhân viên kho (nhập lô, xuất kho, kiểm kê)", "Quản lý kho (duyệt hủy lô, xem báo cáo tồn)", "Admin (phân quyền chi nhánh, cấu hình ngưỡng cảnh báo)"], "crud": {"create": "Tạo sản phẩm, ghi phiếu nhập theo lô (số lô, NSX, HSD, SL)", "read": "Xem tồn kho tổng hợp & chi tiết lô sắp hết hạn (7/15/30 ngày)", "update": "Điều chỉnh số lượng kiểm kê, xuất kho theo FEFO, chuyển trạng thái hủy", "delete": "Xóa mềm phiếu nháp chưa duyệt (phiếu đã hạch toán cấm xóa)"}, "schema": "Users(id, email, role)\nProducts(id, sku, tenHang, nhomHang, nguongTonThap)\nBatches(id, productId FK, maLo, hanSuDung DATE, soLuongCon INT, viTriKe)\nStockMoves(id, batchId FK, loai NVARCHAR, soLuong INT, userId FK, thoiGian DATETIME2)", "endpoints": ["POST /api/auth/login", "GET /api/batches/expiring?days=15", "POST /api/stock-moves/import", "POST /api/stock-moves/export-fefo (Transaction)", "PUT /api/products/:id", "DELETE /api/stock-moves/draft/:id", "POST /api/ai/forecast-restock"], "security": "Chặn xuất kho lô đã hết hạn ở Service layer; JWT + Refresh token lưu SecureStore; OTP xác nhận khi quản lý duyệt hủy lô giá trị cao; log lịch sử nhập/xuất bất biến.", "thirdParty": "Email/Webhook gửi cảnh báo sáng hằng ngày khi có lô cận hạn; dịch vụ xuất CSV/Excel chia sẻ qua Sharing.shareAsync.", "aiFeature": "AI phân tích tốc độ xuất 30 ngày gần nhất để cảnh báo nguy cơ tồn đọng cận date và đề xuất lượng nhập bổ sung theo tuần.", "optimization": "Index tổng hợp Batches(productId, hanSuDung) giúp truy vấn FEFO siêu nhanh; gom nhóm batch bằng SQL SUM/GROUP BY ở backend thay vì kéo hết về app.", "highlight": "Tự động chọn lô xuất theo FEFO và chặn xuất hàng quá hạn ngay ở backend."}, {"id": 4, "code": "BTL-04", "title": "Đặt lịch khám phòng khám đa khoa", "origin": "Buổi 13", "level": "Vừa", "db": "MySQL", "dbKey": "mysql", "dbDriver": "mysql2/promise", "domain": "Y tế", "summary": "Xem lịch trống bác sĩ theo chuyên khoa, đặt/hủy/đổi lịch khám, gửi xác nhận email/OTP và xem lại lịch sử khám cá nhân.", "roles": ["Bệnh nhân (chỉ xem & đặt lịch của mình)", "Lễ tân (xác nhận check-in, điều phối lịch)", "Bác sĩ/Admin (khai báo ca trực, ghi chú sau khám)"], "crud": {"create": "Đặt lịch khám mới kèm chọn khung giờ và chuyên khoa", "read": "Xem danh sách bác sĩ, khung giờ trống theo ngày, lịch sử khám cá nhân", "update": "Đổi giờ khám, check-in tại quầy, cập nhật trạng thái hoàn tất/hủy", "delete": "Xóa mềm lịch nháp hoặc hủy lịch trước 4 giờ theo quy định"}, "schema": "users(id, ho_ten, email, sdt, role)\ndoctors(id, ho_ten, chuyen_khoa, phong)\nschedules(id, doctor_id FK, ngay, gio_bat_dau, trang_thai)\nappointments(id, user_id FK, doctor_id FK, ngay, gio_bat_dau, trieu_chung, trang_thai, UNIQUE(doctor_id, ngay, gio_bat_dau))", "endpoints": ["POST /api/auth/request-otp | /api/auth/verify-otp", "GET /api/doctors?specialty=&page=1", "GET /api/doctors/:id/slots?date=2027-01-10", "POST /api/appointments (UNIQUE + Transaction)", "PATCH /api/appointments/:id/cancel", "DELETE /api/appointments/:id (admin)", "POST /api/ai/triage-summary"], "security": "Tuân thủ bảo vệ dữ liệu cá nhân: không ghi triệu chứng/OTP vào Analytics log; bệnh nhân chỉ truy cập đúng appointments của mình; UNIQUE constraint chống race condition đặt trùng giờ.", "thirdParty": "Email API (gửi vé hẹn/nhắc lịch), SMS OTP xác thực số điện thoại bệnh nhân khi đặt lần đầu.", "aiFeature": "AI tóm tắt mô tả triệu chứng thành câu hỏi gợi ý cho bác sĩ & khuyến cáo chuyên khoa phù hợp (luôn kèm miễn trừ y tế, không chẩn đoán thay bác sĩ).", "optimization": "Tách API trả khung giờ trống nhẹ (chỉ id + gio + available); SectionList/FlatList nhóm lịch theo ngày; React.memo tránh re-render khi tick chọn giờ.", "highlight": "UNIQUE(doctor_id, ngay, gio_bat_dau) + Transaction chặn tuyệt đối đặt trùng giờ."}, {"id": 5, "code": "BTL-05", "title": "Quản lý lớp học, điểm danh & bài tập", "origin": "Buổi 13", "level": "Dễ–vừa", "db": "MongoDB", "dbKey": "mongodb", "dbDriver": "mongoose", "domain": "Giáo dục", "summary": "Quản lý danh sách lớp, điểm danh nhanh theo buổi, giao/nộp bài tập, gửi thông báo và thống kê tỷ lệ chuyên cần.", "roles": ["Sinh viên (xem lịch, điểm danh mã PIN/QR, xem bài tập)", "Giảng viên (mở buổi, điểm danh, giao bài, xuất CSV)", "Admin (quản lý học kỳ, lớp, tài khoản)"], "crud": {"create": "Tạo lớp học, mở buổi điểm danh mới, đăng bài tập & thông báo", "read": "Danh sách sinh viên phân trang, bảng chuyên cần theo buổi/học kỳ", "update": "Đánh dấu có mặt/trễ/vắng có phép, cập nhật điểm bài tập", "delete": "Xóa thông báo/bài tập nháp hoặc gỡ sinh viên khỏi lớp (Admin/GV)"}, "schema": "users {hoTen, email, role}\nclasses {maLop, tenLop, giangVienId, sinhVienIds[]}\nsessions {classId, buoiSo, ngay, maPin, hetHanLuc}\nattendances {sessionId, sinhVienId, trangThai, thoiGian}\nassignments {classId, tieuDe, hanNop}", "endpoints": ["POST /api/auth/login | /api/auth/refresh", "GET /api/classes/my", "POST /api/classes/:id/sessions", "POST /api/sessions/:id/check-in (PIN)", "PUT /api/attendances/:id (GV)", "DELETE /api/assignments/:id", "POST /api/ai/generate-quiz"], "security": "Chặn sinh viên tự đổi trạng thái điểm danh của bạn khác; mã PIN buổi học hết hạn sau 5 phút ở server; xuất file CSV chuyên cần xin quyền đúng chuẩn (Buổi 3).", "thirdParty": "Email API gửi thông báo hạn nộp bài; dịch vụ chia sẻ file thiết bị (Sharing.shareAsync) xuất báo cáo chuyên cần.", "aiFeature": "AI hỗ trợ giảng viên tạo nhanh 5 câu trắc nghiệm ôn tập từ nội dung tóm tắt của buổi học để sinh viên luyện tập trên app.", "optimization": "Compound index {sessionId:1, sinhVienId:1} unique; FlatList danh sách 100+ SV tối ưu switch toggle từng dòng bằng React.memo + useCallback; optimistic UI khi điểm danh.", "highlight": "Điểm danh nhanh cả lớp & tự động thống kê chuyên cần theo phần trăm buổi vắng."}, {"id": 6, "code": "BTL-06", "title": "Bán hàng & điều phối đơn quán cà phê / trà sữa", "origin": "Buổi 13", "level": "Vừa", "db": "DynamoDB", "dbKey": "dynamodb", "dbDriver": "@aws-sdk/lib-dynamodb", "domain": "F&B", "summary": "Thực đơn số có tùy chọn size/topping, đặt món, theo dõi trạng thái pha chế theo thời gian thực và báo cáo doanh thu ngày.", "roles": ["Khách hàng (đặt món, xem trạng thái đơn của mình)", "Nhân viên pha chế (nhận đơn, chuyển trạng thái)", "Chủ quán (chỉnh menu, xem doanh thu)"], "crud": {"create": "Thêm món vào thực đơn, tạo đơn hàng kèm topping/ghi chú", "read": "Xem menu theo nhóm, danh sách đơn theo trạng thái (Query GSI1), doanh thu ngày", "update": "Chuyển trạng thái chờ → pha chế → xong → đã giao (kiểm tra luồng hợp lệ)", "delete": "Ngừng bán/xóa món, hủy đơn khi còn ở trạng thái 'chờ'"}, "schema": "CafeOrdersTable (Single-Table DynamoDB)\nPK='MENU#CAT'     SK='ITEM#id'\nPK='ORDER#date'   SK='TS#orderId'\nGSI1PK='STATUS#pending'  GSI1SK='TS#orderId'\nPK='USER#uid'     SK='ORDER#orderId'", "endpoints": ["POST /api/auth/login | /api/auth/verify-otp", "GET /api/menu?category=tra-sua", "POST /api/orders (tính tiền ở server)", "GET /api/orders?status=pending&limit=25", "PATCH /api/orders/:id/status", "DELETE /api/menu/:id (owner)", "POST /api/ai/suggest-combo"], "security": "Tuyệt đối KHÔNG tin giá tiền gửi từ app React Native — backend tự truy vấn giá món/topping rồi tính tổng; AWS IAM key chỉ lưu ở backend/.env, không đưa vào app.", "thirdParty": "Webhook cổng thanh toán QR sandbox (VietQR/demo), Email biên lai đơn hàng, Push notification báo 'Món đã xong'.", "aiFeature": "AI gợi ý combo đồ uống theo khung giờ (sáng/chiều/tối), thời tiết hoặc gu ít ngọt/không caffeine dựa trên menu đang bán.", "optimization": "Dùng DynamoDB Query theo PK/GSI1 thay vì Scan toàn bảng; phân trang bằng LastEvaluatedKey (cursor); cache thực đơn bằng ETag/TTL 5 phút.", "highlight": "Thiết kế Single-Table DynamoDB tốc độ đọc/ghi đơn hàng cao & state-machine trạng thái đơn."}, {"id": 7, "code": "BTL-07", "title": "Quản lý phòng trọ và hóa đơn điện nước", "origin": "Buổi 13", "level": "Vừa", "db": "MySQL", "dbKey": "mysql", "dbDriver": "mysql2/promise", "domain": "Bất động sản", "summary": "Quản lý tòa nhà/phòng trọ, hợp đồng người thuê, chốt chỉ số điện nước, tính tiền bậc thang và phát hành hóa đơn tháng.", "roles": ["Người thuê (chỉ xem hợp đồng & hóa đơn phòng mình)", "Chủ trọ (chốt điện nước, tạo hóa đơn, xác nhận đóng tiền)", "Admin (nhiều dãy trọ, biểu giá điện nước)"], "crud": {"create": "Tạo phòng, hợp đồng thuê, nhập chỉ số điện nước & phát hành hóa đơn tháng", "read": "Danh sách phòng (trống/đã thuê), lọc hóa đơn chưa thanh toán theo tháng", "update": "Cập nhật chỉ số sửa nhầm, đánh dấu đã thanh toán, thanh lý hợp đồng", "delete": "Xóa phòng chưa từng có hợp đồng hoặc hủy hóa đơn nháp"}, "schema": "users(id, ho_ten, email, role)\nrooms(id, ma_phong, gia_thue, trang_thai)\ntenants(id, room_id FK, user_id FK, ngay_vao, tien_coc)\nmeter_readings(id, room_id FK, thang, dien_cu, dien_moi, nuoc_cu, nuoc_moi)\ninvoices(id, room_id FK, thang, tien_dien, tien_nuoc, tong_tien, da_tra)", "endpoints": ["POST /api/auth/login | /api/auth/email-otp", "GET /api/rooms?status=occupied", "POST /api/meters (check moi >= cu)", "POST /api/invoices/generate (bậc thang)", "PATCH /api/invoices/:id/pay", "DELETE /api/rooms/:id", "POST /api/ai/explain-bill"], "security": "Ngăn người thuê phòng A đổi ID xem hóa đơn phòng B (check tenant.userId === req.user.id); OTP xác thực ký nhận hợp đồng điện tử; ẩn thông tin CCCD khỏi log.", "thirdParty": "Email API gửi hóa đơn PDF/HTML tháng kèm mã QR thanh toán sandbox; dịch vụ chia sẻ ảnh/PDF trên máy.", "aiFeature": "AI giải thích ngắn gọn vì sao tiền điện/nước tháng này tăng mạnh so với trung bình 3 tháng trước và gợi ý kiểm tra rò rỉ/tiết kiệm.", "optimization": "Index UNIQUE(room_id, thang) trên invoices; dùng SQL aggregate trả thống kê doanh thu/công nợ; FlatList thẻ phòng có màu trạng thái memo hóa.", "highlight": "Tự động tính điện bậc thang chính xác ở backend & chặn nhập chỉ số mới nhỏ hơn cũ."}, {"id": 8, "code": "BTL-08", "title": "Đặt sân thể thao theo khung giờ", "origin": "Buổi 13", "level": "Dễ–vừa", "db": "DynamoDB", "dbKey": "dynamodb", "dbDriver": "@aws-sdk/lib-dynamodb", "domain": "Thể thao & Giải trí", "summary": "Tra cứu sân bóng/cầu lông/pickleball trống theo khung giờ, đặt/hủy lịch online, áp giá giờ cao điểm và quản lý lịch sân.", "roles": ["Khách chơi (xem lịch trống, đặt/hủy sân của mình)", "Chủ sân/Nhân viên (khóa bảo trì, duyệt cọc, check-in)", "Admin (quản lý cụm sân, khung giá)"], "crud": {"create": "Tạo sân mới, đặt slot khung giờ (ConditionExpression attribute_not_exists)", "read": "Ma trận khung giờ theo ngày/sân, lịch đặt cá nhân phân trang", "update": "Khóa giờ bảo trì, xác nhận nhận cọc, đổi giờ đặt", "delete": "Hủy đặt trước giờ chơi quy định (nhả slot nguyên tử)"}, "schema": "SportBookingTable (DynamoDB)\nPK='COURT#id'    SK='SLOT#YYYY-MM-DD#HH:00'\nGSI1PK='USER#uid' GSI1SK='DATE#ts'\nPK='COURT#META'  SK='COURT#id'", "endpoints": ["POST /api/auth/request-otp | /api/auth/verify-otp", "GET /api/courts?sport=badminton", "GET /api/courts/:id/slots?date=2027-01-12", "POST /api/bookings (ConditionExpression)", "PATCH /api/bookings/:id/confirm", "DELETE /api/bookings/:id", "POST /api/ai/find-slot"], "security": "Khóa slot bằng DynamoDB ConditionExpression chống 2 người đặt đồng thời; JWT + kiểm tra chủ sở hữu khi hủy; giới hạn số slot chưa cọc tối đa/user chống spam.", "thirdParty": "Email/SMS xác nhận đặt sân, thanh toán tiền cọc QR sandbox, Maps API hiển thị chỉ đường đến cụm sân (key gọi qua backend nếu có).", "aiFeature": "AI hiểu câu hỏi tự nhiên ('tìm 2 tiếng sân cầu lông tối thứ 6 giá dưới 200k') rồi chuyển thành bộ lọc gọi API trả khung giờ trống.", "optimization": "Query đúng một partition COURT#id theo prefix SK='SLOT#2027-01-12#' — độ trễ vài ms; FlatList ngang cho dải ngày + lưới slot tối ưu memo.", "highlight": "Conditional Write nguyên tử trên DynamoDB triệt tiêu hoàn toàn lỗi đặt trùng sân."}, {"id": 9, "code": "BTL-09", "title": "Quản lý công việc nhóm Kanban (Sprint & Task)", "origin": "Buổi 13", "level": "Vừa", "db": "MongoDB", "dbKey": "mongodb", "dbDriver": "mongoose", "domain": "Năng suất & Quản trị", "summary": "Bảng công việc Todo / In Progress / Review / Done, phân công thành viên, hạn chót, bình luận, lọc việc theo người phụ trách.", "roles": ["Thành viên (chỉ xem & cập nhật task trong dự án được mời)", "Trưởng nhóm (tạo dự án, mời/xóa thành viên, duyệt Done)", "Admin (quản trị hệ thống)"], "crud": {"create": "Tạo dự án, thêm task có ưu tiên/deadline, gửi bình luận", "read": "Xem board Kanban, lọc task theo assignee/status/nhãn, lịch sử bình luận", "update": "Chuyển cột trạng thái, đổi người phụ trách, sửa mô tả", "delete": "Xóa task/bình luận theo quyền (chỉ người tạo hoặc trưởng nhóm)"}, "schema": "users {hoTen, email, role}\nprojects {ten, ownerId, members[{userId, role}]}\ntasks {projectId, tieuDe, cot, assigneeId, labels[], deadline, order}\ncomments {taskId, userId, noiDung, createdAt}", "endpoints": ["POST /api/auth/register | /api/auth/login", "GET /api/projects/my", "GET /api/projects/:id/tasks?assignee=&status=", "POST /api/projects/:id/tasks", "PATCH /api/tasks/:id/move", "DELETE /api/tasks/:id", "POST /api/ai/sprint-summary"], "security": "Middleware isProjectMember kiểm tra user thuộc members[] của dự án trước mọi truy vấn; chống XSS khi render ghi chú/markdown; refresh token lưu SecureStore.", "thirdParty": "Email mời thành viên bằng link token hết hạn 24h; GitHub Webhook (tùy chọn) tự cập nhật trạng thái task khi PR merge.", "aiFeature": "AI chia nhỏ 1 yêu cầu lớn thành danh sách subtasks gợi ý và tóm tắt báo cáo tiến độ tuần (task trễ, blocker) cho trưởng nhóm.", "optimization": "Compound index {projectId:1, cot:1, order:1}; FlatList từng cột sử dụng paging và Memo card; chỉ gửi delta field khi move task thay vì toàn object.", "highlight": "Hỗ trợ lọc đa tiêu chí & tóm tắt báo cáo tiến độ Sprint bằng AI ngay trên mobile."}, {"id": 10, "code": "BTL-10", "title": "Theo dõi chi tiêu cá nhân & ngân sách gia đình", "origin": "Buổi 13", "level": "Dễ–vừa", "db": "DynamoDB", "dbKey": "dynamodb", "dbDriver": "@aws-sdk/lib-dynamodb", "domain": "Tài chính cá nhân", "summary": "Ghi chép thu – chi theo danh mục, đặt hạn mức ngân sách tháng, cảnh báo vượt trần và đồng bộ nhóm gia đình tùy chọn.", "roles": ["Thành viên cá nhân (dữ liệu riêng tuyệt đối)", "Trưởng hộ gia đình (tạo nhóm chia sẻ ngân sách, mời qua email OTP)", "Admin (quản lý danh mục mặc định hệ thống)"], "crud": {"create": "Ghi giao dịch thu/chi, tạo danh mục tùy chỉnh, thiết lập ngân sách tháng", "read": "Danh sách giao dịch theo tháng (phân trang), tổng hợp biểu đồ thu/chi", "update": "Sửa số tiền/ghi chú/danh mục giao dịch, chỉnh hạn mức ngân sách", "delete": "Xóa giao dịch (tự tính lại bộ tổng kết tháng trong TransactWrite)"}, "schema": "ExpenseTrackerTable (DynamoDB)\nPK='USER#uid'  SK='TX#2027-01#ts#id'\nPK='USER#uid'  SK='BUDGET#2027-01#cat'\nPK='USER#uid'  SK='SUMMARY#2027-01' (cộng dồn nguyên tử)", "endpoints": ["POST /api/auth/login | /api/auth/verify-otp", "GET /api/transactions?month=2027-01&cursor=", "POST /api/transactions (TransactWrite)", "PUT /api/budgets/:month/:cat", "DELETE /api/transactions/:id", "GET /api/reports/monthly?month=2027-01", "POST /api/ai/categorize-expense"], "security": "Dữ liệu tài chính riêng tư: mỗi request bắt buộc PK lấy từ req.user.id (KHÔNG lấy userId từ body/query); bật mã hóa SecureStore; cấm gửi tên ngân hàng/STK thật vào AI.", "thirdParty": "Email gửi báo cáo tổng kết chi tiêu cuối tháng; xuất CSV qua thiết bị (Sharing.shareAsync).", "aiFeature": "AI tự động phân loại ghi chú tự nhiên ('bún bò sáng 45k') sang danh mục Ăn uống + số tiền và đưa gợi ý cắt giảm khi sắp vượt ngân sách.", "optimization": "Duy trì item SUMMARY#YYYY-MM cộng dồn giúp mở dashboard không cần Query lại hàng nghìn giao dịch; phân trang bằng LastEvaluatedKey.", "highlight": "DynamoDB TransactWriteItems đồng bộ giao dịch và tổng kết ngân sách tức thì."}, {"id": 11, "code": "BTL-11", "title": "Quản lý thú cưng và lịch tiêm chủng", "origin": "Buổi 13", "level": "Dễ–vừa", "db": "MongoDB", "dbKey": "mongodb", "dbDriver": "mongoose", "domain": "Thú y & Đời sống", "summary": "Hồ sơ thú cưng, nhật ký cân nặng/sức khỏe, lịch tiêm vắc-xin – tẩy giun định kỳ và đặt hẹn khám phòng khám thú y.", "roles": ["Chủ nuôi (quản lý thú của mình, đặt hẹn)", "Bác sĩ thú y (xem lịch hẹn, ghi mũi tiêm đã thực hiện)", "Admin (quản lý danh mục vắc-xin, khung giờ)"], "crud": {"create": "Tạo hồ sơ thú cưng, ghi nhận mũi tiêm, thêm bản ghi sức khỏe/cân nặng", "read": "Danh sách thú cưng, lịch tiêm sắp đến/quá hạn, biểu đồ cân nặng", "update": "Cập nhật hồ sơ, xác nhận đã tiêm & tự tính ngày nhắc mũi tiếp theo", "delete": "Xóa hồ sơ thú cưng hoặc hủy lịch hẹn khám"}, "schema": "users {hoTen, email, role}\npets {ownerId, ten, loai, giong, ngaySinh, canNang}\nvaccinations {petId, tenVacXin, ngayTiem, ngayNhacTiep, trangThai}\nhealthLogs {petId, ngay, ghiChu, canNang}\nappointments {petId, ownerId, ngayHen}", "endpoints": ["POST /api/auth/register | /api/auth/login", "GET /api/pets/my", "POST /api/pets", "POST /api/pets/:id/vaccinations", "PATCH /api/vaccinations/:id/done", "DELETE /api/pets/:id", "POST /api/ai/pet-care-tips"], "security": "Kiểm tra ownerId trên mọi thao tác xem/sửa/xóa hồ sơ thú cưng; JWT + SecureStore; ảnh đại diện thú upload qua signed URL/giới hạn dung lượng ở backend.", "thirdParty": "Email nhắc lịch tiêm trước 3 ngày; Cloudinary/S3 presigned URL (key giữ ở backend) để lưu ảnh thú cưng nhẹ.", "aiFeature": "AI gợi ý lịch tiêm cơ bản & lưu ý dinh dưỡng theo loài (chó/mèo), độ tuổi và cân nặng (luôn kèm nhắc hỏi bác sĩ thú y thật).", "optimization": "Index vaccinations(ngayNhacTiep, trangThai); resize/nén ảnh thumbnail phía server trước khi trả về FlatList để tránh tràn bộ nhớ.", "highlight": "Tự tính tuổi & tạo lịch nhắc tiêm định kỳ tiếp theo ngay khi hoàn tất mũi tiêm."}, {"id": 12, "code": "BTL-12", "title": "Quản lý tour du lịch địa phương & đặt chỗ", "origin": "Buổi 13", "level": "Vừa", "db": "MySQL", "dbKey": "mysql", "dbDriver": "mysql2/promise", "domain": "Du lịch", "summary": "Danh sách tour/điểm đến địa phương, giữ chỗ an toàn, quản lý lịch trình chi tiết, hủy đặt hoàn suất và đánh giá sau chuyến.", "roles": ["Du khách (xem tour, đặt/hủy chỗ, đánh giá)", "Hướng dẫn viên (xem đoàn, điểm danh khách tour mình)", "Admin (tạo tour, quản lý giá & suất tối đa)"], "crud": {"create": "Tạo tour & lịch khởi hành, đặt chỗ, gửi đánh giá sau khi đi xong", "read": "Tìm tour theo điểm đến/giá/số ngày (phân trang), xem chi tiết lịch trình", "update": "Cập nhật số chỗ còn lại khi đặt/hủy, đổi trạng thái tour, duyệt review", "delete": "Xóa mềm tour ngừng mở bán khi không còn khách đặt"}, "schema": "users(id, ho_ten, email, role)\ntours(id, ten_tour, diem_den, gia, so_cho_toi_da, so_cho_con, ngay_di)\nitineraries(id, tour_id FK, ngay_thu, noi_dung)\nbookings(id, tour_id FK, user_id FK, so_khach, tong_tien, trang_thai)\nreviews(id, tour_id FK, user_id FK, sao, binh_luan)", "endpoints": ["GET /api/tours?dest=&maxPrice=&page=1", "GET /api/tours/:id", "POST /api/bookings (SELECT ... FOR UPDATE)", "PATCH /api/bookings/:id/cancel (hoàn suất)", "POST /api/tours/:id/reviews", "DELETE /api/tours/:id (admin)", "POST /api/ai/itinerary-planner"], "security": "Khóa hàng SELECT ... FOR UPDATE trong MySQL Transaction chống bán quá số chỗ; chỉ cho phép đánh giá khi user có booking trạng thái 'completed'; API key bản đồ/thời tiết giấu ở backend.", "thirdParty": "Weather API (proxy backend) báo thời tiết điểm đến, Maps API, Email gửi vé điện tử & mã QR check-in đoàn.", "aiFeature": "AI lập lịch trình gợi ý 2–3 ngày theo ngân sách, sở thích (biển, ẩm thực, nghỉ dưỡng) kết hợp các tour sẵn có trong database.", "optimization": "Tách API danh sách tour gọn (không kéo mảng itineraries dài); caching ảnh điểm đến; FlatList pagination + pull-to-refresh.", "highlight": "Transaction FOR UPDATE chống overbooking & hoàn lại suất tự động khi hủy đúng hạn."}, {"id": 13, "code": "BTL-13", "title": "Quản lý nhà thuốc và truy vết lô thuốc", "origin": "Buổi 13", "level": "Khó", "db": "SQL Server", "dbKey": "sqlserver", "dbDriver": "mssql", "domain": "Y tế & Bán lẻ", "summary": "Quản lý danh mục thuốc theo hoạt chất, lô – hạn dùng, bán hàng quầy lẻ, cảnh báo tồn thấp và truy vết lô đã bán.", "roles": ["Dược sĩ (bán hàng, tư vấn, xem tồn lô hợp lệ)", "Quản lý (nhập hàng, thu hồi lô, xem báo cáo doanh thu)", "Admin (phân quyền chi nhánh, audit log)"], "crud": {"create": "Thêm thuốc, nhập lô mới, lập hóa đơn bán lẻ chi tiết từng lô", "read": "Tìm thuốc theo tên/hoạt chất/mã vạch, truy vết hóa đơn theo mã lô", "update": "Khóa/thu hồi lô lỗi, điều chỉnh ngưỡng tồn tối thiểu", "delete": "Cấm xóa cứng hóa đơn/lô đã giao dịch; chỉ hủy mềm có lý do"}, "schema": "Medicines(id, maThuoc, tenThuoc, hoatChat, donVi, canKeDon BIT, tonToiThieu)\nMedBatches(id, medicineId FK, maLo, hanDung DATE, soLuongCon, trangThai)\nSales(id, userId FK, tongTien, ngayBan)\nSaleItems(id, saleId FK, batchId FK, soLuong, donGia)", "endpoints": ["POST /api/auth/login | /api/auth/verify-otp", "GET /api/medicines?q=&active=", "POST /api/sales (chặn lô hết hạn/thu hồi)", "GET /api/batches/:code/trace", "PATCH /api/batches/:id/recall (manager)", "DELETE /api/medicines/:id (soft delete)", "POST /api/ai/interaction-check"], "security": "Kiểm soát nghiêm ngặt ở backend: cấm bán lô đã hết hạn hoặc đang bị thu hồi; mọi thao tác thu hồi/sửa giá đều ghi bảng AuditLogs & yêu cầu xác thực OTP lại.", "thirdParty": "Email cảnh báo tức thì khi lô dưới ngưỡng tồn hoặc sắp hết hạn; xuất CSV báo cáo truy vết lô (Sharing.shareAsync).", "aiFeature": "AI tra cứu tóm tắt nhóm hoạt chất & cảnh báo tương tác thuốc phổ biến để dược sĩ tham khảo nhanh (ghi rõ: không thay thế phác đồ/y lệnh bác sĩ).", "optimization": "Index Medicines(tenThuoc, hoatChat) & MedBatches(medicineId, hanDung); tránh N+1 query bằng JOIN/SQL CTE; debounce 300ms khi gõ hoạt chất.", "highlight": "Chặn bán lô hết hạn ở tầng Transaction SQL & truy vết toàn bộ hóa đơn theo mã lô."}, {"id": 14, "code": "BTL-14", "title": "Hệ thống thi trắc nghiệm TestOnline theo môn/chương", "origin": "Buổi 13", "level": "Khó", "db": "SQL Server", "dbKey": "sqlserver", "dbDriver": "mssql", "domain": "Giáo dục & EdTech", "summary": "Ngân hàng câu hỏi theo môn/chương, tạo đề theo ma trận chương, làm bài đếm giờ, backend tự chấm và xem lại lịch sử.", "roles": ["Sinh viên (vào phòng thi, làm bài & xem điểm của mình)", "Giảng viên (soạn câu hỏi, cấu hình ma trận đề, xuất bảng điểm)", "Admin (quản lý môn học, tài khoản)"], "crud": {"create": "Tạo môn/chương/câu hỏi (hoặc import JSON/CSV), phát đề, tạo phiên thi", "read": "Lọc ngân hàng câu hỏi theo chương/mức độ, danh sách ca thi & kết quả lớp", "update": "Sửa câu hỏi (không ảnh hưởng đề đã chốt), lưu nháp đáp án, nộp bài", "delete": "Xóa mềm câu hỏi chưa nằm trong đề thi đã phát"}, "schema": "Subjects(id, maMon, tenMon) | Chapters(id, subjectId FK, tenChuong)\nQuestions(id, chapterId FK, noiDung, dapAnA..D, dapAnDung, giaiThich)\nExams(id, subjectId FK, thoiLuongPhut, maTranJSON)\nAttempts(id, examId FK, userId FK, startAt, endAt, diem DECIMAL)\nAttemptAnswers(attemptId, questionId, chon)", "endpoints": ["POST /api/auth/login | /api/auth/verify-otp", "GET /api/exams/available", "POST /api/attempts/start (KHÔNG trả dapAnDung)", "PUT /api/attempts/:id/answer (auto-save)", "POST /api/attempts/:id/submit (backend chấm)", "DELETE /api/questions/:id (lecturer)", "POST /api/ai/explain-question"], "security": "Chống lộ đáp án tuyệt đối: projection API khi thi loại bỏ cột dapAnDung và giaiThich; đếm giờ kết thúc (endAt) kiểm chứng tại server; RBAC tách biệt SV và GV.", "thirdParty": "Email gửi phiếu xác nhận điểm thi/mã bài nộp; xuất bảng điểm CSV/Excel cho giảng viên.", "aiFeature": "Sau khi sinh viên nộp bài, AI giải thích chi tiết tại sao đáp án chọn bị sai và gợi ý phần lý thuyết chương cần ôn lại (chặn gọi AI khi đang làm bài!).", "optimization": "Tải câu hỏi một lần khi start attempt và cache cục bộ; FlatList số câu hỏi điều hướng nhanh bằng getItemLayout; debounce auto-save tránh dội API.", "highlight": "Thiết kế ma trận đề theo chương, chống gian lận thời gian & chống lộ đáp án ở API."}, {"id": 15, "code": "BTL-15", "title": "Trợ lý AI hỏi đáp tài liệu & quản trị người dùng", "origin": "Buổi 13", "level": "Khó", "db": "MongoDB", "dbKey": "mongodb", "dbDriver": "mongoose", "domain": "AI & EdTech", "summary": "Quản lý kho tài liệu học tập, chat hỏi đáp bám sát tài liệu có lưu lịch sử, giới hạn hạn mức token/lượt và trang quản trị.", "roles": ["Người dùng (đăng nhập, chọn tài liệu, chat hỏi đáp)", "Biên tập viên (tải/cập nhật tài liệu, gắn thẻ môn)", "Admin (cấu hình quota lượt/ngày, khóa tài khoản, xem log sử dụng)"], "crud": {"create": "Tải lên metadata/nội dung tài liệu, tạo cuộc hội thoại mới, gửi câu hỏi", "read": "Tìm tài liệu theo từ khóa, xem danh sách hội thoại & tin nhắn phân trang", "update": "Đổi tên hội thoại, cập nhật nội dung tài liệu, chỉnh quota user", "delete": "Xóa hội thoại cũ hoặc tài liệu ngừng sử dụng"}, "schema": "users {hoTen, email, quotaPerDay, role}\ndocuments {tieuDe, monHoc, noiDungRutGon, tags[]}\nconversations {userId, docId, tieuDe}\nmessages {convId, role, text, tokensUsed, createdAt}\nusageLogs {userId, date, count}", "endpoints": ["POST /api/auth/login | /api/auth/refresh", "GET /api/documents?tag=&page=1", "POST /api/conversations", "GET /api/conversations/:id/messages?before=", "POST /api/chat (streaming/SSE + rate-limit)", "DELETE /api/conversations/:id", "GET /api/admin/usage (admin)"], "security": "Khóa API AI chỉ nằm trong biến môi trường Backend (cấm EXPO_PUBLIC_AI_KEY); lọc bỏ chuỗi giống mật khẩu/OTP/token trước khi gửi AI; rate-limit theo user + ngày.", "thirdParty": "LLM Provider API (OpenAI/Gemini/Claude qua backend proxy); Email API gửi cảnh báo đạt 80% quota.", "aiFeature": "Core RAG/Context-grounded AI: system prompt ép AI chỉ trả lời dựa trên tài liệu đã chọn, trích dẫn nguồn, cắt lịch sử giữ N tin nhắn gần nhất & cảnh báo ảo giác.", "optimization": "FlatList đảo ngược (inverted) cho khung chat phân trang theo cursor; tách component bong bóng chat memo hóa; hủy stream bằng AbortController khi rời màn hình.", "highlight": "Kiến trúc AI Chatbox chuẩn production: backend giấu key, rate limit, streaming & test mock."}, {"id": 16, "code": "BTL-16", "title": "Quản lý giao nhận & vận đơn bưu kiện (Logistics)", "origin": "Mới", "level": "Khó", "db": "DynamoDB", "dbKey": "dynamodb", "dbDriver": "@aws-sdk/lib-dynamodb", "domain": "Logistics & Giao vận", "summary": "Tạo vận đơn, điều phối tài xế, ghi nhận mốc hành trình tốc độ cao theo thời gian thực và xác thực giao hàng bằng OTP người nhận.", "roles": ["Khách hàng (tạo đơn, theo dõi hành trình)", "Shipper (nhận đơn, cập nhật trạng thái, xác nhận OTP)", "Điều phối/Admin (phân tuyến, xử lý khiếu nại)"], "crud": {"create": "Tạo vận đơn mới, thêm sự kiện hành trình (lấy hàng → trung chuyển → giao)", "read": "Tra cứu mã vận đơn theo hành trình thời gian, lọc đơn theo shipper/trạng thái", "update": "Gán shipper, cập nhật tọa độ/trạng thái giao hàng, xác nhận OTP hoàn tất", "delete": "Hủy vận đơn khi chưa lấy hàng (ConditionExpression status='created')"}, "schema": "LogisticsTable (DynamoDB + TTL)\nPK='PARCEL#code'  SK='META'\nPK='PARCEL#code'  SK='EVT#2027-01-01T08:15Z'\nGSI1PK='DRIVER#uid' GSI1SK='STATUS#shipping#ts'\nPK='OTP#code'     (TTL tự xóa sau 10 phút)", "endpoints": ["POST /api/auth/login | /api/auth/refresh", "POST /api/parcels", "GET /api/parcels/:code/tracking", "POST /api/parcels/:code/events (shipper)", "POST /api/parcels/:code/confirm-delivery (OTP)", "DELETE /api/parcels/:code", "POST /api/ai/eta-risk"], "security": "Xác thực bàn giao bằng OTP ngẫu nhiên lưu băm + TTL tự hủy trên DynamoDB; shipper chỉ thấy đơn được giao qua GSI1PK='DRIVER#uid'; khóa API bản đồ/SMS giấu trên server.", "thirdParty": "SMS/Email OTP người nhận; Geocoding/Maps API (backend proxy); Webhook cập nhật đối tác vận chuyển.", "aiFeature": "AI đánh giá nguy cơ giao trễ dựa trên lịch sử kẹt tuyến/số lần giao thất bại và soạn nhanh tin nhắn lịch sự hẹn lại khách.", "optimization": "Tối ưu chi phí đọc DynamoDB bằng Query timeline theo SK prefix 'EVT#'; dùng TTL tự dọn mã OTP cũ; FlatList hiển thị vận đơn dài phân trang cursor.", "highlight": "Thiết kế DynamoDB event-log hiệu năng cao + TTL OTP tự hủy & điều phối shipper."}, {"id": 17, "code": "BTL-17", "title": "Quản lý bãi giữ xe thông minh & vé tháng", "origin": "Mới", "level": "Vừa", "db": "MySQL", "dbKey": "mysql", "dbDriver": "mysql2/promise", "domain": "Vận hành đô thị", "summary": "Quản lý lượt xe vào/ra theo biển số, cấp/gia hạn vé tháng, tính tiền gửi theo khung giờ, đối soát ca trực và báo cáo lấp đầy.", "roles": ["Chủ xe (xem vé tháng, lịch sử gửi & gia hạn)", "Bảo vệ (check-in/out xe, thu phí ca)", "Admin (bảng giá, đối soát doanh thu ca)"], "crud": {"create": "Ghi lượt xe vào bãi, đăng ký vé tháng mới, mở ca trực", "read": "Danh sách xe đang trong bãi, tìm theo biển số, tra cứu vé tháng hết hạn", "update": "Check-out xe & chốt phí, gia hạn vé tháng, đóng ca trực", "delete": "Hủy vé tháng chưa kích hoạt hoặc đánh dấu xóa mềm vé trùng"}, "schema": "users(id, ho_ten, email, role)\nmonthly_passes(id, bien_so UNIQUE, user_id FK, loai_xe, het_han DATE, trang_thai)\nparking_logs(id, bien_so, loai_xe, gio_vao, gio_ra, so_tien, ca_id FK, nhan_vien_id FK)\nshifts(id, user_id FK, bat_dau, ket_thuc, tong_thu)", "endpoints": ["POST /api/auth/login", "GET /api/parking/active?q=", "POST /api/parking/check-in", "POST /api/parking/check-out (tính phí)", "POST /api/passes | PUT /api/passes/:id/renew", "DELETE /api/passes/:id (admin)", "POST /api/ai/read-plate (OCR proxy)"], "security": "Không cho phép bảo vệ tự sửa tổng tiền của vé đã check-out; kiểm tra JWT + ca trực đang mở; API key OCR/thanh toán QR lưu hoàn toàn phía backend.", "thirdParty": "QR Payment sandbox (tạo mã thanh toán gia hạn vé tháng), Email xuất biên lai, OCR API nhận diện biển số (tùy chọn mock/proxy).", "aiFeature": "AI hỗ trợ trích xuất biển số từ ảnh mô phỏng (qua backend proxy) và dự báo khung giờ bãi sắp quá tải theo dữ liệu 4 tuần trước.", "optimization": "Index biển số + trang_thai chưa check-out để check-out dưới 50ms; FlatList danh sách xe đang đỗ kèm debounce 300ms khi gõ 4 số cuối biển.", "highlight": "Tự động phân biệt vé tháng/vé lượt, đối soát tiền mặt cuối ca & OCR biển số."}, {"id": 18, "code": "BTL-18", "title": "Quản lý nhân sự, chấm công & nghỉ phép (HRM)", "origin": "Mới", "level": "Khó", "db": "SQL Server", "dbKey": "sqlserver", "dbDriver": "mssql", "domain": "Doanh nghiệp (ERP)", "summary": "Hồ sơ nhân viên, chấm công theo ca/vị trí, quy trình gửi và duyệt đơn nghỉ phép nhiều cấp, tính tổng hợp công tháng.", "roles": ["Nhân viên (chấm công, gửi/hủy đơn của mình, xem bảng công)", "Quản lý phòng (duyệt đơn phòng ban mình)", "HR/Admin (quản lý hồ sơ, chốt công, xuất CSV)"], "crud": {"create": "Tạo hồ sơ nhân viên, bản ghi chấm công vào/ra, đơn nghỉ phép", "read": "Danh bạ nhân viên phân trang, bảng công tháng, danh sách đơn chờ duyệt", "update": "Duyệt/từ chối đơn phép (kèm lý do), điều chỉnh ca trực", "delete": "Hủy đơn nghỉ phép khi đang chờ duyệt (chỉ chính chủ)"}, "schema": "Departments(id, tenPhong) | Shifts(id, gioVao, gioRa)\nEmployees(id, maNV UNIQUE, deptId FK, hoTen, email, role, phepConLai DECIMAL)\nAttendances(id, empId FK, ngay DATE, gioIn, gioOut, trangThai)\nLeaveRequests(id, empId FK, tuNgay, denNgay, lyDo, trangThai, nguoiDuyetId)", "endpoints": ["POST /api/auth/login | /api/auth/verify-otp", "GET /api/employees?deptId=&page=1", "POST /api/attendances/check-in | /check-out", "POST /api/leaves (check phepConLai)", "PATCH /api/leaves/:id/decision (mgr/hr)", "DELETE /api/leaves/:id (chính chủ)", "POST /api/ai/hr-assistant"], "security": "Phân quyền chặt theo phòng ban: quản lý phòng A không duyệt/xem được đơn phòng B; Transaction trừ ngày phép khi duyệt; email OTP khi đổi mật khẩu hoặc xem phiếu công nhạy cảm.", "thirdParty": "Email thông báo khi đơn nghỉ phép được duyệt/từ chối; xuất bảng công CSV/Excel (Sharing.shareAsync).", "aiFeature": "Trợ lý AI nội bộ trả lời câu hỏi về quy chế nghỉ phép, tính số ngày phép còn lại & tóm tắt báo cáo đi trễ theo phòng ban (không gửi lương/CCCD).", "optimization": "Index Attendances(empId, ngay) unique; tổng hợp công tháng bằng SQL CTE + GROUP BY tại backend; cache danh sách phòng ban ở client.", "highlight": "Workflow duyệt phép nhiều cấp, kiểm soát phạm vi phòng ban & Transaction ngày phép."}, {"id": 19, "code": "BTL-19", "title": "Quản lý thiết bị phòng máy & tài sản nội bộ", "origin": "Mới", "level": "Vừa", "db": "MongoDB", "dbKey": "mongodb", "dbDriver": "mongoose", "domain": "Giáo dục & Doanh nghiệp", "summary": "Quản lý danh mục máy tính/máy chiếu theo phòng, lịch sử bàn giao – bảo trì, quét mã QR báo hỏng và theo dõi tiến độ sửa chữa.", "roles": ["Người dùng/GV (xem thiết bị phòng, gửi phiếu báo hỏng)", "Kỹ thuật viên (nhận ticket, cập nhật vật tư/tiến độ)", "Admin (quản lý tài sản, phòng, thống kê chi phí bảo trì)"], "crud": {"create": "Thêm thiết bị mới kèm mã tài sản/QR, tạo phiếu báo hỏng/bảo trì", "read": "Danh sách thiết bị theo phòng/trạng thái, lịch sử bảo trì từng máy", "update": "Điều chuyển phòng, chuyển trạng thái ticket (mới → đang sửa → xong)", "delete": "Thanh lý/xóa mềm tài sản hoặc xóa ticket nháp"}, "schema": "users {hoTen, email, role} | rooms {maPhong, toaNha}\nassets {maTaiSan UNIQUE, roomId, loai, cauHinh, tinhTrang}\ntickets {assetId, reporterId, assigneeId, moTa, mucDoUuTien, trangThai, lichSu[]}\nmaintenanceLogs {assetId, chiPhi, ngay}", "endpoints": ["POST /api/auth/login | /api/auth/refresh", "GET /api/assets?roomId=&status=&page=1", "GET /api/assets/qr/:code", "POST /api/tickets", "PATCH /api/tickets/:id/status (tech/admin)", "DELETE /api/tickets/:id (draft/admin)", "POST /api/ai/triage-ticket"], "security": "Chống đổi mã thiết bị trái phép; JWT + Refresh lưu SecureStore; ảnh chụp lỗi nén & giới hạn kích thước tại backend, không lưu base64 khổng lồ vào MongoDB.", "thirdParty": "Email thông báo kỹ thuật viên khi có ticket khẩn cấp; QR generator/scanner trên mobile; xuất báo cáo kiểm kê CSV.", "aiFeature": "AI tự động phân loại mức độ ưu tiên ticket báo hỏng (khẩn cấp / cao / thường) dựa trên mô tả lỗi và gợi ý bước kiểm tra phần cứng ban đầu.", "optimization": "Index assets(roomId, tinhTrang) & tickets(trangThai, mucDoUuTien); phân trang danh sách thiết bị hàng nghìn máy bằng cursor; memo hóa item card.", "highlight": "Quét mã QR báo sự cố tức thì & AI tự xếp mức độ ưu tiên xử lý cho kỹ thuật viên."}, {"id": 20, "code": "BTL-20", "title": "Quản lý đặt vé sự kiện, hội thảo & check-in QR", "origin": "Mới", "level": "Khó", "db": "DynamoDB", "dbKey": "dynamodb", "dbDriver": "@aws-sdk/lib-dynamodb", "domain": "Sự kiện & Cộng đồng", "summary": "Đăng tải sự kiện/hội thảo, mở bán vé chịu tải cao chống bán lố, phát hành vé QR qua email/OTP và quét check-in tại cổng.", "roles": ["Khán giả (xem sự kiện, đặt vé, xem mã QR của mình)", "Ban tổ chức/Check-in (quét QR, xem sĩ số real-time)", "Admin (duyệt sự kiện, quản trị doanh thu & khóa vé)"], "crud": {"create": "Tạo sự kiện & hạng vé, đặt vé (TransactWrite trừ tồn nguyên tử)", "read": "Danh sách sự kiện sắp diễn ra, vé của tôi, thống kê check-in thời gian thực", "update": "Sửa thông tin sự kiện, xác nhận check-in QR một lần (chống dùng lại)", "delete": "Hủy sự kiện/hủy vé chưa check-in (hoàn lại soLuongCon)"}, "schema": "EventsTable (DynamoDB)\nPK='EVENT#id'   SK='META' (soLuongCon)\nPK='EVENT#id'   SK='TICKET#ticketId' (daCheckIn BOOL)\nGSI1PK='USER#uid' GSI1SK='EVENT#date#ticketId'\nGSI2PK='STATUS#published' GSI2SK='START#isoDate'", "endpoints": ["POST /api/auth/request-otp | /api/auth/verify-otp", "GET /api/events?status=published&cursor=", "POST /api/events/:id/buy (TransactWrite)", "GET /api/tickets/my", "POST /api/tickets/:id/check-in (chống quét 2 lần)", "DELETE /api/tickets/:id (hoàn vé)", "POST /api/ai/event-assistant"], "security": "Mã QR vé ký bằng HMAC-SHA256 từ secret server (không dùng ID thô dễ đoán); ConditionExpression 'daCheckIn = false' chặn 2 người quét chung 1 vé; rate-limit chống bot ôm vé.", "thirdParty": "Email gửi vé QR điện tử, cổng thanh toán QR sandbox (webhook xác thực chữ ký), AI API tạo mô tả sự kiện & giải đáp FAQ.", "aiFeature": "AI hỗ trợ ban tổ chức tạo nhanh nội dung giới thiệu & timeline sự kiện, đồng thời đóng vai trợ lý FAQ trả lời câu hỏi địa điểm/quy định cho khán giả.", "optimization": "TransactWriteItems + GSI2 Query tránh Scan; cập nhật số vé đã check-in bằng atomic ADD; cache thông tin sự kiện công khai (TTL 60s) giảm tải mở bán.", "highlight": "Chịu tải mở bán vé nguyên tử bằng DynamoDB ConditionExpression & QR ký HMAC chống giả mạo."}];
+
+const RUBRIC = [
+  { id: "mvp", name: "1. Chức năng & MVP CRUD chạy được", max: 25, val: 22 },
+  { id: "fe", name: "2. Mobile RN TypeScript & Tối ưu FlatList/Fetch", max: 15, val: 13 },
+  { id: "be", name: "3. Backend Node.js API + CSDL (4 hệ)", max: 15, val: 13 },
+  { id: "sec", name: "4. Xác thực OTP/Email, JWT & Bảo mật API Key", max: 10, val: 8 },
+  { id: "git", name: "5. GitHub nhóm (Issues/PR/Review/Commit đều)", max: 10, val: 8 },
+  { id: "dk", name: "6. Docker Compose & Triển khai Cloud/Staging", max: 10, val: 8 },
+  { id: "ci", name: "7. Kiểm thử (Jest/RNTL), Tối ưu code & CI/CD", max: 10, val: 8 },
+  { id: "doc", name: "8. Báo cáo, README & Demo 10 phút", max: 5, val: 5 }
+];
+
+// Utils
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const normVi = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+
+let toastTimer;
+function showToast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+async function copyText(txt, okMsg = "Đã sao chép vào clipboard!") {
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast(okMsg);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    showToast(okMsg);
+  }
+}
+
+function downloadCsv(filename, rows) {
+  const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showToast("Đã xuất file " + filename);
+}
+
+// Theme sync with index.html & dashboard.html (key: rn13-theme-v1)
+const THEME_KEY = "rn13-theme-v1";
+function applyTheme(dark) {
+  document.documentElement.classList.toggle("dark", dark);
+  $("#themeBtn").textContent = dark ? "☀️" : "🌙";
+}
+try {
+  const saved = localStorage.getItem(THEME_KEY);
+  applyTheme(saved === "dark" || (saved === null && window.matchMedia("(prefers-color-scheme: dark)").matches));
+} catch { applyTheme(false); }
+$("#themeBtn").addEventListener("click", () => {
+  const next = !document.documentElement.classList.contains("dark");
+  applyTheme(next);
+  try { localStorage.setItem(THEME_KEY, next ? "dark" : "light"); } catch {}
+});
+
+// State
+let activeDb = "all";
+let viewMode = "grid";
+let activeModalId = null;
+const TEAMS_KEY = "ltdd-btl20-teams-v1";
+let teams = [];
+try { teams = JSON.parse(localStorage.getItem(TEAMS_KEY) || "[]"); } catch { teams = []; }
+
+function saveTeams() {
+  try { localStorage.setItem(TEAMS_KEY, JSON.stringify(teams)); } catch {}
+}
+
+function lvlClass(lv) {
+  if (lv === "Dễ–vừa") return "lvl-easy";
+  if (lv === "Khó") return "lvl-hard";
+  return "lvl-mid";
+}
+
+function getFilteredProjects() {
+  const q = normVi($("#searchInput").value.trim());
+  const lv = $("#levelFilter").value;
+  const orig = $("#originFilter").value;
+  return PROJECTS.filter(p => {
+    if (activeDb !== "all" && p.dbKey !== activeDb) return false;
+    if (lv !== "all" && p.level !== lv) return false;
+    if (orig !== "all" && p.origin !== orig) return false;
+    if (q) {
+      const hay = normVi([p.code, p.title, p.domain, p.db, p.dbDriver, p.summary, p.schema, p.security, p.aiFeature, p.thirdParty, p.highlight].join(" "));
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderProjects() {
+  const list = getFilteredProjects();
+  const pickedIds = new Set(teams.map(t => Number(t.topicId)));
+  $("#resultCount").textContent = `Hiển thị ${list.length} / ${PROJECTS.length} đề tài`;
+
+  if (viewMode === "grid") {
+    $("#projectsGrid").style.display = "grid";
+    $("#projectsTableWrap").style.display = "none";
+    if (!list.length) {
+      $("#projectsGrid").innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted)">Không tìm thấy đề tài khớp bộ lọc. Hãy thử xóa từ khóa hoặc bấm Đặt lại.</div>`;
+      return;
+    }
+    $("#projectsGrid").innerHTML = list.map(p => {
+      const picked = pickedIds.has(p.id);
+      return `<article class="pcard ${picked ? "selected-for-team" : ""}">
+        <div class="pcard-top">
+          <span class="pcard-code mono">${esc(p.code)} · ${esc(p.domain)}</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <span class="badge db-${p.dbKey}">${esc(p.db)}</span>
+            <span class="badge ${lvlClass(p.level)}">${esc(p.level)}</span>
+            <span class="badge ${p.origin === "Mới" ? "orig-new" : "orig-b13"}">${p.origin === "Mới" ? "Mới" : "Buổi 13"}</span>
+          </div>
+        </div>
+        <h3>${esc(p.title)}</h3>
+        <p class="desc">${esc(p.summary)}</p>
+        <div class="pcard-meta">
+          <div><strong>Điểm nhấn:</strong><span>${esc(p.highlight)}</span></div>
+          <div><strong>AI:</strong><span>${esc(p.aiFeature.slice(0, 92))}${p.aiFeature.length > 92 ? "…" : ""}</span></div>
+          <div><strong>Driver:</strong><span class="mono">${esc(p.dbDriver)}</span></div>
+        </div>
+        <div class="pcard-foot">
+          <button class="btn btn-sm btn-primary" type="button" data-open="${p.id}">Xem đặc tả</button>
+          <button class="btn btn-sm" type="button" data-pick="${p.id}">${picked ? "✓ Đã chọn" : "Chọn cho nhóm"}</button>
+        </div>
+      </article>`;
+    }).join("");
+  } else {
+    $("#projectsGrid").style.display = "none";
+    $("#projectsTableWrap").style.display = "block";
+    $("#projectsTableWrap").innerHTML = `<table>
+      <thead><tr><th>Mã</th><th>Tên đề tài</th><th>CSDL (Node.js)</th><th>Mức độ</th><th>Nguồn</th><th>Điểm nhấn kỹ thuật</th><th>Thao tác</th></tr></thead>
+      <tbody>${list.map(p => `<tr>
+        <td class="mono"><strong>${esc(p.code)}</strong></td>
+        <td><strong>${esc(p.title)}</strong><div style="font-size:11.5px;color:var(--muted)">${esc(p.domain)}</div></td>
+        <td><span class="badge db-${p.dbKey}">${esc(p.db)}</span><div class="mono" style="font-size:10.5px;color:var(--muted);margin-top:3px">${esc(p.dbDriver)}</div></td>
+        <td><span class="badge ${lvlClass(p.level)}">${esc(p.level)}</span></td>
+        <td>${esc(p.origin)}</td>
+        <td style="font-size:12px">${esc(p.highlight)}</td>
+        <td><button class="btn btn-sm btn-primary" type="button" data-open="${p.id}">Chi tiết</button></td>
+      </tr>`).join("")}</tbody>
+    </table>`;
+  }
+}
+
+// Filters
+$$("#dbChips .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $$("#dbChips .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    activeDb = btn.dataset.db;
+    renderProjects();
+  });
+});
+$("#searchInput").addEventListener("input", renderProjects);
+$("#levelFilter").addEventListener("change", renderProjects);
+$("#originFilter").addEventListener("change", renderProjects);
+$("#resetFilterBtn").addEventListener("click", () => {
+  $("#searchInput").value = "";
+  $("#levelFilter").value = "all";
+  $("#originFilter").value = "all";
+  activeDb = "all";
+  $$("#dbChips .chip").forEach(c => c.classList.toggle("active", c.dataset.db === "all"));
+  renderProjects();
+});
+$("#viewToggleBtn").addEventListener("click", () => {
+  viewMode = viewMode === "grid" ? "table" : "grid";
+  $("#viewToggleBtn").textContent = viewMode === "grid" ? "📊 Xem dạng bảng so sánh" : "🗂 Xem dạng thẻ chi tiết";
+  renderProjects();
+});
+
+// Export 20 projects CSV
+$("#exportProjectsCsvBtn").addEventListener("click", () => {
+  const rows = [["Mã", "Tên đề tài", "Lĩnh vực", "CSDL", "Driver Node.js", "Mức độ", "Nguồn", "Điểm nhấn", "Bảo mật/OTP", "API Bên thứ 3", "Tính năng AI", "Tối ưu FlatList/Fetch"]];
+  PROJECTS.forEach(p => rows.push([p.code, p.title, p.domain, p.db, p.dbDriver, p.level, p.origin, p.highlight, p.security, p.thirdParty, p.aiFeature, p.optimization]));
+  downloadCsv("20_BaiTapLon_LTDD_NangCao.csv", rows);
+});
+
+// Modal logic
+function buildMarkdown(p) {
+  return [
+    `# [${p.code}] ${p.title}`,
+    `- **Lĩnh vực:** ${p.domain} | **Mức độ:** ${p.level} | **Nguồn:** ${p.origin}`,
+    `- **Stack:** React Native + TypeScript (Frontend) · Node.js + Express + TS (Backend) · **${p.db}** (\`${p.dbDriver}\`)`,
+    ``,
+    `## Mô tả bài toán`,
+    p.summary,
+    ``,
+    `## Vai trò người dùng (RBAC)`,
+    ...p.roles.map(r => `- ${r}`),
+    ``,
+    `## Chức năng CRUD`,
+    `- **Thêm (Create):** ${p.crud.create}`,
+    `- **Xem / Danh sách (Read):** ${p.crud.read}`,
+    `- **Sửa (Update):** ${p.crud.update}`,
+    `- **Xóa (Delete):** ${p.crud.delete}`,
+    ``,
+    `## Thiết kế dữ liệu (${p.db})`,
+    "```",
+    p.schema,
+    "```",
+    ``,
+    `## REST Endpoints chính`,
+    ...p.endpoints.map(e => `- \`${e}\``),
+    ``,
+    `## Bảo mật, OTP/Email & API Key bên thứ 3`,
+    `- ${p.security}`,
+    `- **Tích hợp bên thứ 3:** ${p.thirdParty}`,
+    ``,
+    `## Tối ưu Data / FlatList / Fetch`,
+    `- ${p.optimization}`,
+    ``,
+    `## Tính năng AI tích hợp`,
+    `- ${p.aiFeature}`
+  ].join("\n");
+}
+
+function openModal(id) {
+  const p = PROJECTS.find(x => x.id === Number(id));
+  if (!p) return;
+  activeModalId = p.id;
+  $("#modalBadges").innerHTML = `
+    <span class="badge orig-b13 mono">${esc(p.code)}</span>
+    <span class="badge db-${p.dbKey}">${esc(p.db)} (${esc(p.dbDriver)})</span>
+    <span class="badge ${lvlClass(p.level)}">${esc(p.level)}</span>
+    <span class="badge ${p.origin === "Mới" ? "orig-new" : "orig-b13"}">${esc(p.origin)}</span>`;
+  $("#modalTitle").textContent = p.title;
+  $("#modalBody").innerHTML = `
+    <p style="margin:0;font-size:14px;color:var(--muted)">${esc(p.summary)}</p>
+    <div class="callout callout-ok" style="font-size:13px"><strong>⭐ Điểm nhấn nghiệp vụ:</strong> ${esc(p.highlight)}</div>
+    <div class="spec-grid">
+      <div class="spec-box"><h4>Phân quyền người dùng (RBAC)</h4><ul>${p.roles.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
+      <div class="spec-box"><h4>Chức năng CRUD đầy đủ</h4><ul>
+        <li><strong>Create:</strong> ${esc(p.crud.create)}</li>
+        <li><strong>Read:</strong> ${esc(p.crud.read)}</li>
+        <li><strong>Update:</strong> ${esc(p.crud.update)}</li>
+        <li><strong>Delete:</strong> ${esc(p.crud.delete)}</li>
+      </ul></div>
+    </div>
+    <div class="code-card">
+      <div class="code-head"><span>Thiết kế dữ liệu — ${esc(p.db)} (${esc(p.dbDriver)})</span></div>
+      <pre>${esc(p.schema)}</pre>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-box"><h4>REST Endpoints mẫu</h4><ul>${p.endpoints.map(e => `<li class="mono" style="font-size:11.5px">${esc(e)}</li>`).join("")}</ul></div>
+      <div class="spec-box"><h4>Bảo mật, OTP / Email &amp; KeyAPI</h4><p>${esc(p.security)}</p><p style="margin-top:6px"><strong>Dịch vụ bên thứ 3:</strong> ${esc(p.thirdParty)}</p></div>
+      <div class="spec-box"><h4>Tối ưu Data / FlatList / Fetch</h4><p>${esc(p.optimization)}</p></div>
+      <div class="spec-box"><h4>Tính năng AI tích hợp (qua proxy)</h4><p>${esc(p.aiFeature)}</p></div>
+    </div>`;
+  $("#prevProjBtn").disabled = p.id === 1;
+  $("#nextProjBtn").disabled = p.id === PROJECTS.length;
+  $("#detailModal").classList.add("open");
+}
+
+function closeModal() {
+  $("#detailModal").classList.remove("open");
+  activeModalId = null;
+}
+
+document.addEventListener("click", (e) => {
+  const openBtn = e.target.closest("[data-open]");
+  if (openBtn) return openModal(openBtn.dataset.open);
+  const pickBtn = e.target.closest("[data-pick]");
+  if (pickBtn) {
+    $("#tTopic").value = pickBtn.dataset.pick;
+    checkDupTopic();
+    $("#teamBuilderPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    showToast(`Đã chọn đề tài BTL-${String(pickBtn.dataset.pick).padStart(2, "0")} vào form nhóm`);
+    return;
+  }
+  const copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn) {
+    const src = document.getElementById(copyBtn.dataset.copy);
+    if (src) copyText(src.textContent);
+  }
+});
+
+$("#closeModalBtn").addEventListener("click", closeModal);
+$("#detailModal").addEventListener("click", (e) => { if (e.target.id === "detailModal") closeModal(); });
+$("#prevProjBtn").addEventListener("click", () => { if (activeModalId > 1) openModal(activeModalId - 1); });
+$("#nextProjBtn").addEventListener("click", () => { if (activeModalId < PROJECTS.length) openModal(activeModalId + 1); });
+$("#copyMdBtn").addEventListener("click", () => {
+  const p = PROJECTS.find(x => x.id === activeModalId);
+  if (p) copyText(buildMarkdown(p), "Đã sao chép đặc tả Markdown!");
+});
+$("#pickForTeamBtn").addEventListener("click", () => {
+  if (!activeModalId) return;
+  const id = activeModalId;
+  closeModal();
+  $("#tTopic").value = String(id);
+  checkDupTopic();
+  $("#teamBuilderPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  showToast(`Đã chọn BTL-${String(id).padStart(2, "0")} cho nhóm`);
+});
+document.addEventListener("keydown", (e) => {
+  if (!$("#detailModal").classList.contains("open")) return;
+  if (e.key === "Escape") closeModal();
+  if (e.key === "ArrowLeft" && activeModalId > 1) openModal(activeModalId - 1);
+  if (e.key === "ArrowRight" && activeModalId < PROJECTS.length) openModal(activeModalId + 1);
+});
+
+// Tab groups helper
+function wireTabs(containerId) {
+  const box = document.getElementById(containerId);
+  const btns = $$(".tab-btn", box);
+  const ids = btns.map(b => b.dataset.tab);
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ids.forEach(id => document.getElementById(id).classList.toggle("active", id === btn.dataset.tab));
+    });
+  });
+}
+wireTabs("dbCodeTabs");
+wireTabs("dockerTabs");
+
+// Simulator: FlatList & Fetch Optimizer
+let simState = { keys: 0, calls: 0, aborts: 0, timer: null, inflight: false };
+function updateSimUI() {
+  const opt = $("#optToggle").checked;
+  $("#simKeys").textContent = simState.keys;
+  $("#simCalls").textContent = simState.calls;
+  $("#simAborts").textContent = simState.aborts;
+  $("#simMounted").textContent = opt ? "18 / 5.000" : "5.000 / 5.000";
+  $("#simPayload").textContent = opt ? "~12 KB" : "~1.4 MB";
+  const pct = simState.keys ? Math.max(0, Math.round((1 - simState.calls / simState.keys) * 100)) : (opt ? 100 : 0);
+  $("#simSaved").textContent = pct + "%";
+}
+function simLog(line) {
+  const box = $("#simLog");
+  box.innerHTML += "\n" + esc(line);
+  box.scrollTop = box.scrollHeight;
+}
+$("#simSearchInput").addEventListener("input", (e) => {
+  const opt = $("#optToggle").checked;
+  const val = e.target.value;
+  simState.keys += 1;
+  if (opt) {
+    if (simState.timer) clearTimeout(simState.timer);
+    if (simState.inflight) {
+      simState.aborts += 1;
+      simLog(`[AbortController] Đã hủy request cũ trước khi gửi "${val}"`);
+    }
+    simState.timer = setTimeout(() => {
+      simState.calls += 1;
+      simState.inflight = true;
+      simLog(`[GET optim] /api/products?q=${val}&limit=20 (chỉ 12 KB)`);
+      setTimeout(() => { simState.inflight = false; }, 180);
+      updateSimUI();
+    }, 300);
+  } else {
+    simState.calls += 1;
+    simLog(`[GET thô] /api/products?q=${val} (kéo 5.000 dòng — KHÔNG debounce, KHÔNG abort!)`);
+  }
+  updateSimUI();
+});
+$("#optToggle").addEventListener("change", updateSimUI);
+$("#simResetBtn").addEventListener("click", () => {
+  simState = { keys: 0, calls: 0, aborts: 0, timer: null, inflight: false };
+  $("#simSearchInput").value = "";
+  $("#simLog").textContent = "[Sẵn sàng] Hãy gõ vào ô tìm kiếm để quan sát luồng fetch...";
+  updateSimUI();
+});
+
+// Lab 1: OTP Simulator
+let otp = { code: null, tries: 0, locked: false, cooldown: 0, cdTimer: null };
+function renderOtpStatus(msg, kind = "info") {
+  const el = $("#otpStatus");
+  el.className = "callout callout-" + kind;
+  el.textContent = msg;
+}
+$("#otpSendBtn").addEventListener("click", () => {
+  if (otp.cooldown > 0) return;
+  otp.code = String(Math.floor(100000 + Math.random() * 900000));
+  otp.tries = 0; otp.locked = false; otp.cooldown = 60;
+  $("#otpHint").textContent = `Demo OTP: ${otp.code}`;
+  renderOtpStatus("Đã phát hành OTP demo (hiệu lực 5 phút, tối đa 5 lần sai).", "info");
+  clearInterval(otp.cdTimer);
+  $("#otpSendBtn").disabled = true;
+  $("#otpSendBtn").textContent = `Gửi lại (${otp.cooldown}s)`;
+  otp.cdTimer = setInterval(() => {
+    otp.cooldown -= 1;
+    if (otp.cooldown <= 0) {
+      clearInterval(otp.cdTimer);
+      $("#otpSendBtn").disabled = false;
+      $("#otpSendBtn").textContent = "Gửi mã OTP";
+    } else {
+      $("#otpSendBtn").textContent = `Gửi lại (${otp.cooldown}s)`;
+    }
+  }, 1000);
+});
+$("#otpVerifyBtn").addEventListener("click", () => {
+  if (!otp.code) return renderOtpStatus("Hãy bấm 'Gửi mã OTP' trước.", "warn");
+  if (otp.locked) return renderOtpStatus("Phiên OTP đã bị khóa do nhập sai 5 lần! Đợi hết cooldown rồi gửi lại.", "bad");
+  const val = $("#otpInput").value.trim();
+  if (val === otp.code) {
+    renderOtpStatus("✅ Xác thực OTP thành công! Server cấp Access Token (15p) + Refresh Token (7d) vào SecureStore.", "ok");
+    otp.code = null;
+  } else {
+    otp.tries += 1;
+    if (otp.tries >= 5) {
+      otp.locked = true;
+      renderOtpStatus("🔒 Đã nhập sai 5/5 lần — phiên OTP bị khóa tự động để chống brute-force.", "bad");
+    } else {
+      renderOtpStatus(`Sai mã OTP (${otp.tries}/5 lần). Vui lòng thử lại.`, "warn");
+    }
+  }
+});
+
+// Lab 2: API Key Leak Auditor
+const KEY_CASES = {
+  expo: {
+    cls: "bad",
+    msg: "NGUY HIỂM CAO: Mọi biến EXPO_PUBLIC_* bị nhúng thẳng vào bundle JS — bất kỳ ai giải nén APK đều đọc được key và rút tiền tài khoản của nhóm.",
+    code: "// SAI: App gọi thẳng AI/SMS bằng EXPO_PUBLIC_AI_KEY\nfetch('https://api.provider.com', { headers: { Authorization: process.env.EXPO_PUBLIC_AI_KEY } })"
+  },
+  async: {
+    cls: "warn",
+    msg: "RỦI RO TRUNG BÌNH–CAO: AsyncStorage không mã hóa ở mức hệ điều hành. Hãy chuyển sang expo-secure-store (Keychain/Keystore) cho Refresh Token.",
+    code: "// RỦI RO: AsyncStorage.setItem('refreshToken', token)\n// ĐÚNG:   await SecureStore.setItemAsync('refreshToken', token)"
+  },
+  github: {
+    cls: "bad",
+    msg: "VI PHẠM NẶNG (trừ 15đ): Đẩy file .env lên GitHub làm lộ khóa vĩnh viễn trong git history — phải xoay (rotate) toàn bộ key ngay lập tức!",
+    code: "# .gitignore bắt buộc phải có:\n.env\n.env.local\n# Chỉ commit .env.example với giá trị mẫu giả"
+  },
+  secure: {
+    cls: "ok",
+    msg: "CHUẨN PRODUCTION: App chỉ biết URL backend HTTPS và giữ JWT ở SecureStore. Mọi secret (AI, Email, SMS, DB) nằm an toàn ở .env backend / Cloud Secrets.",
+    code: "// App RN -> Backend Proxy (ẩn hoàn toàn API Key)\nawait fetch(`${EXPO_PUBLIC_API_URL}/api/ai/ask`, {\n  method: 'POST', headers: { Authorization: `Bearer ${accessToken}` }\n})"
+  }
+};
+$("#keyPlaceSelect").addEventListener("change", (e) => {
+  const c = KEY_CASES[e.target.value];
+  $("#keyVerdict").className = "callout callout-" + c.cls;
+  $("#keyVerdict").textContent = c.msg;
+  $("#keySnippet").textContent = c.code;
+});
+
+// Lab 3: AI PII Filter & Context Window
+function updateAiLab() {
+  const raw = $("#aiPromptInput").value;
+  const n = Number($("#aiWindowRange").value);
+  $("#aiWindowVal").textContent = n;
+  const sanitized = raw
+    .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "[EMAIL_DA_AN]")
+    .replace(/(otp|pin)\s*(la|là|:)?\s*\d{4,6}/gi, "[OTP_DA_AN]")
+    .replace(/(pass|password|mat\s*khau)\s*[:=]?\s*\S+/gi, "[MAT_KHAU_DA_AN]")
+    .replace(/Bearer\s+[A-Za-z0-9._-]+/gi, "[TOKEN_DA_AN]");
+  $("#aiSanitized").textContent = "Gửi tới AI: " + sanitized;
+  const est = n * 95 + Math.ceil(sanitized.length / 3);
+  const fullEst = 40 * 95 + Math.ceil(sanitized.length / 3);
+  $("#aiTokenInfo").textContent = `Ước tính ~${est} token/lượt (giảm ${Math.max(0, Math.round((1 - est / fullEst) * 100))}% so với gửi cả 40 tin lịch sử).`;
+}
+$("#aiPromptInput").addEventListener("input", updateAiLab);
+$("#aiWindowRange").addEventListener("input", updateAiLab);
+updateAiLab();
+
+// Team Builder
+$("#tTopic").innerHTML = PROJECTS.map(p => `<option value="${p.id}">${esc(p.code)} — ${esc(p.title)} (${esc(p.db)})</option>`).join("");
+function checkDupTopic() {
+  const tid = Number($("#tTopic").value);
+  const dup = teams.find(t => Number(t.topicId) === tid);
+  const w = $("#dupWarn");
+  if (dup) {
+    w.style.display = "block";
+    w.textContent = `⚠ Lưu ý: Đề tài này đã được nhóm "${dup.name}" đăng ký. Giảng viên có thể cho phép trùng tối đa 2 nhóm hoặc yêu cầu đổi đề tài khác.`;
+  } else {
+    w.style.display = "none";
+  }
+}
+$("#tTopic").addEventListener("change", checkDupTopic);
+
+function renderTeams() {
+  const box = $("#teamsList");
+  if (!teams.length) {
+    box.innerHTML = `<div style="font-size:13px;color:var(--muted);padding:8px 0">Chưa có nhóm nào đăng ký trên trình duyệt này. Điền biểu mẫu phía trên để tạo danh sách nhóm thực tế.</div>`;
+    renderProjects();
+    return;
+  }
+  box.innerHTML = `<div class="table-wrap"><table>
+    <thead><tr><th>Nhóm</th><th>Đề tài &amp; CSDL</th><th>Thành viên (4–5 vai trò)</th><th>Repo GitHub</th><th>Xóa</th></tr></thead>
+    <tbody>${teams.map((t, idx) => {
+      const p = PROJECTS.find(x => x.id === Number(t.topicId)) || PROJECTS[0];
+      return `<tr>
+        <td><strong>${esc(t.name)}</strong></td>
+        <td><strong>${esc(p.code)}</strong> · ${esc(p.title)}<div><span class="badge db-${p.dbKey}" style="margin-top:3px">${esc(p.db)}</span></div></td>
+        <td style="font-size:12px">${t.members.filter(Boolean).map((m, i) => `<div><strong>${i+1}.</strong> ${esc(m)}</div>`).join("")}</td>
+        <td style="font-size:12px">${t.repo ? `<a href="${esc(t.repo)}" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:underline">Mở Repo</a>` : "—"}</td>
+        <td><button class="btn btn-sm btn-danger" type="button" data-del-team="${idx}">Xóa</button></td>
+      </tr>`;
+    }).join("")}</tbody>
+  </table></div>`;
+  renderProjects();
+}
+$("#teamForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const members = [fd.get("m1"), fd.get("m2"), fd.get("m3"), fd.get("m4"), fd.get("m5")].map(x => String(x || "").trim());
+  teams.push({
+    name: $("#tName").value.trim(),
+    topicId: Number($("#tTopic").value),
+    repo: $("#tRepo").value.trim(),
+    members
+  });
+  saveTeams();
+  e.target.reset();
+  checkDupTopic();
+  renderTeams();
+  showToast("Đã lưu nhóm vào danh sách!");
+});
+$("#teamsList").addEventListener("click", (e) => {
+  const del = e.target.closest("[data-del-team]");
+  if (!del) return;
+  teams.splice(Number(del.dataset.delTeam), 1);
+  saveTeams();
+  checkDupTopic();
+  renderTeams();
+});
+$("#copyTeamsMdBtn").addEventListener("click", () => {
+  if (!teams.length) return showToast("Chưa có nhóm nào để sao chép!");
+  const lines = [
+    "| Nhóm | Mã đề | Đề tài | CSDL | Thành viên (PM → QA/DevOps) | Repo |",
+    "| --- | --- | --- | --- | --- | --- |",
+    ...teams.map(t => {
+      const p = PROJECTS.find(x => x.id === Number(t.topicId)) || PROJECTS[0];
+      return `| ${t.name} | ${p.code} | ${p.title} | ${p.db} | ${t.members.filter(Boolean).join("; ")} | ${t.repo || "—"} |`;
+    })
+  ];
+  copyText(lines.join("\n"), "Đã sao chép bảng phân nhóm Markdown!");
+});
+$("#exportTeamsCsvBtn").addEventListener("click", () => {
+  if (!teams.length) return showToast("Chưa có nhóm nào để xuất CSV!");
+  const rows = [["Tên nhóm", "Mã đề", "Tên đề tài", "CSDL", "PM", "Mobile RN", "Backend+DB", "Auth+AI", "QA+DevOps", "Repo GitHub"]];
+  teams.forEach(t => {
+    const p = PROJECTS.find(x => x.id === Number(t.topicId)) || PROJECTS[0];
+    rows.push([t.name, p.code, p.title, p.db, ...t.members, t.repo]);
+  });
+  downloadCsv("DangKy_Nhom_20_BTL_LTDD.csv", rows);
+});
+
+// Rubric 100 pts
+function renderRubric() {
+  $("#rubricRows").innerHTML = RUBRIC.map(r => `
+    <div class="rubric-row">
+      <div style="font-size:13px;font-weight:750">${esc(r.name)}</div>
+      <div style="font-size:11.5px;color:var(--muted);text-align:right">Tối đa ${r.max}đ</div>
+      <div class="range-wrap"><input type="range" min="0" max="${r.max}" value="${r.val}" data-rub="${r.id}" aria-label="${esc(r.name)}" /></div>
+      <div class="score-pill mono" id="rv-${r.id}">${r.val}đ</div>
+    </div>`).join("");
+  calcRubric();
+}
+function calcRubric() {
+  const raw = RUBRIC.reduce((s, r) => s + r.val, 0);
+  const pen = $$(".penalty-cb:checked").reduce((s, cb) => s + Number(cb.dataset.pen), 0);
+  const net = Math.max(0, raw - pen);
+  $("#totalScoreVal").textContent = net;
+  $("#score10Val").textContent = (net / 10).toFixed(1) + " / 10";
+  const lbl = $("#gradeLabel");
+  if (net >= 90) { lbl.textContent = "Xuất sắc"; lbl.className = "badge lvl-easy"; }
+  else if (net >= 80) { lbl.textContent = "Giỏi"; lbl.className = "badge lvl-mid"; }
+  else if (net >= 65) { lbl.textContent = "Khá"; lbl.className = "badge orig-new"; }
+  else if (net >= 50) { lbl.textContent = "Đạt"; lbl.className = "badge db-dynamodb"; }
+  else { lbl.textContent = "Cần bổ sung"; lbl.className = "badge lvl-hard"; }
+}
+$("#rubricRows").addEventListener("input", (e) => {
+  const id = e.target.dataset.rub;
+  if (!id) return;
+  const r = RUBRIC.find(x => x.id === id);
+  r.val = Number(e.target.value);
+  $("#rv-" + id).textContent = r.val + "đ";
+  calcRubric();
+});
+$$(".penalty-cb").forEach(cb => cb.addEventListener("change", calcRubric));
+$("#resetRubricBtn").addEventListener("click", () => {
+  const defaults = [22, 13, 13, 8, 8, 8, 8, 5];
+  RUBRIC.forEach((r, i) => r.val = defaults[i]);
+  $$(".penalty-cb").forEach(cb => cb.checked = false);
+  renderRubric();
+});
+$("#exportRubricCsvBtn").addEventListener("click", () => {
+  const grp = $("#rubricGroupInput").value.trim() || "ChuaDatTenNhom";
+  const rows = [["Nhóm / Đề tài", grp], ["Tiêu chí", "Điểm đạt", "Điểm tối đa"]];
+  RUBRIC.forEach(r => rows.push([r.name, r.val, r.max]));
+  const pens = $$(".penalty-cb:checked");
+  pens.forEach(cb => rows.push(["TRỪ: " + cb.dataset.label, -Number(cb.dataset.pen), 0]));
+  rows.push(["TỔNG ĐIỂM (thang 100)", $("#totalScoreVal").textContent, 100]);
+  rows.push(["ĐIỂM QUY ĐỔI (thang 10)", $("#score10Val").textContent, "10 / 10"]);
+  downloadCsv(`BangDiem_${normVi(grp).replace(/[^a-z0-9]+/g,"_")}.csv`, rows);
+});
+
+// Active nav highlight on scroll
+const secLinks = $$("header.nav a[href^='#'], .nav a[href^='#']");
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    secLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+  });
+}, { rootMargin: "-35% 0px -55% 0px" });
+$$("section.block").forEach(s => observer.observe(s));
+
+// Init
+renderProjects();
+renderTeams();
+renderRubric();
+</script>
+</body>
+</html>
